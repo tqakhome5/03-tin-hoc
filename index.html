@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Tin học 6 — Cổng Học Tập Lớp 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script src="assets/common.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .topic-pill.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.55);
+    }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-sky-200 dark:selection:bg-sky-900">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/25">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+            <path d="M8 20h8M12 16v4"></path>
+            <path d="M8 10l2 2-2 2M13 13h3"></path>
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight truncate group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
+            Tin học 6 <span class="text-sky-600 dark:text-sky-400">· 6A03</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 truncate">Kết nối tri thức với cuộc sống</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span>🔗</span><span class="hidden sm:inline">Chia sẻ</span>
+        </button>
+        <button type="button" id="themeToggle"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-indigo-600 to-violet-700 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/20">
+      <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-14 w-48 h-48 rounded-full bg-cyan-300/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide">
+            <span>💻 Học liệu tương tác Lớp 6A03</span>
+            <span>•</span>
+            <span>6 Chủ đề · 17 Bài học</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            Học Tin học 6 cực dễ hiểu —<br class="hidden sm:inline" /> Chạm là hiểu, luyện là đạt 10!
+          </h1>
+
+          <p class="text-sm sm:text-base text-sky-100 max-w-2xl leading-relaxed">
+            Gọn nhẹ, ít chữ, bám sát sách giáo khoa <strong>Tin học 6 (Kết nối tri thức)</strong>. Từ <strong>dãy bit 0–1</strong>, <strong>mạng Internet</strong>, <strong>5 quy tắc an toàn</strong> đến <strong>sơ đồ khối thuật toán</strong> &amp; <strong>Scratch</strong> — tất cả đều có mô phỏng bấm thử ngay!
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="tin-hoc-tong-quan-on-thi.html"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/30 transition active:scale-95">
+              <span>🏆 Trung tâm Tổng quan &amp; Ôn thi 10 điểm</span>
+              <span>▶</span>
+            </a>
+            <button type="button" onclick="speakPortalIntro()"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold text-sm transition">
+              <span>🔊</span><span>Nghe giới thiệu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG MINH HOẠ NHỊ PHÂN & THUẬT TOÁN -->
+        <div class="lg:col-span-4 flex justify-center">
+          <svg viewBox="0 0 260 200" class="w-full max-w-[260px] drop-shadow-lg" role="img" aria-label="Minh hoạ Tin học 6 với mã nhị phân, mạng và thuật toán">
+            <defs>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+            </defs>
+            <!-- Màn hình laptop -->
+            <rect x="30" y="18" width="200" height="126" rx="14" fill="url(#screenGrad)" stroke="#7dd3fc" stroke-width="3"/>
+            <!-- Thanh tiêu đề -->
+            <circle cx="48" cy="34" r="4" fill="#fb7185"/>
+            <circle cx="62" cy="34" r="4" fill="#fbbf24"/>
+            <circle cx="76" cy="34" r="4" fill="#34d399"/>
+            <text x="198" y="38" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">TIN6_6A03</text>
+            <!-- Dãy bit -->
+            <rect x="44" y="48" width="172" height="24" rx="6" fill="#0284c7" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1"/>
+            <text x="130" y="64" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700" font-family="monospace">01000011 01000001</text>
+            <!-- 3 biểu tượng khối: Mạng, An toàn, Thuật toán -->
+            <rect x="44" y="82" width="52" height="48" rx="8" fill="#6366f1" fill-opacity="0.35" stroke="#a5b4fc" stroke-width="1.2"/>
+            <text x="70" y="104" text-anchor="middle" font-size="16">🌐</text>
+            <text x="70" y="122" text-anchor="middle" fill="#e0e7ff" font-size="9" font-weight="700">Internet</text>
+
+            <rect x="104" y="82" width="52" height="48" rx="8" fill="#10b981" fill-opacity="0.32" stroke="#6ee7b7" stroke-width="1.2"/>
+            <text x="130" y="104" text-anchor="middle" font-size="16">🛡️</text>
+            <text x="130" y="122" text-anchor="middle" fill="#d1fae5" font-size="9" font-weight="700">An toàn</text>
+
+            <rect x="164" y="82" width="52" height="48" rx="8" fill="#f59e0b" fill-opacity="0.32" stroke="#fcd34d" stroke-width="1.2"/>
+            <text x="190" y="104" text-anchor="middle" font-size="16">🔀</text>
+            <text x="190" y="122" text-anchor="middle" fill="#fef3c7" font-size="9" font-weight="700">Thuật toán</text>
+
+            <!-- Đế laptop -->
+            <path d="M16 150 h228 l-14 20 H30 Z" fill="#e2e8f0" fill-opacity="0.92"/>
+            <rect x="106" y="153" width="48" height="5" rx="2.5" fill="#94a3b8"/>
+            <text x="130" y="190" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="600">6 Chủ đề · 4 Mô phỏng · 25 Câu thi thử</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ĐIỂM NỔI BẬT TRUNG TÂM ÔN THI -->
+    <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="tin-hoc-tong-quan-on-thi.html#tab-mindmap"
+        class="group rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-900/50 text-xl">🗺️</span>
+          <span class="text-xs font-bold text-sky-600 dark:text-sky-400 group-hover:translate-x-0.5 transition">Mở ngay →</span>
+        </div>
+        <h2 class="font-bold text-sm sm:text-base">Mind Map SVG 6 Chủ đề</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chạm từng nhánh để xem tóm tắt siêu gọn và nghe đọc giọng nói.</p>
+      </a>
+
+      <a href="tin-hoc-tong-quan-on-thi.html#tab-sim"
+        class="group rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-xl">🎮</span>
+          <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition">Thử ngay →</span>
+        </div>
+        <h2 class="font-bold text-sm sm:text-base">4 Mô phỏng Tin học</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Vẽ Pixel 8×8 ra bit 0–1, Đổi đơn vị B→TB, Mạng &amp; Email, Chạy Sơ đồ khối.</p>
+      </a>
+
+      <a href="tin-hoc-tong-quan-on-thi.html#tab-traps"
+        class="group rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/50 text-xl">🃏</span>
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:translate-x-0.5 transition">Lật thẻ →</span>
+        </div>
+        <h2 class="font-bold text-sm sm:text-base">Bẫy hay ra thi &amp; 16 Flashcard</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">So sánh hay nhầm (Thông tin vs Dữ liệu, Web vs Website...) + thẻ lật 2 mặt.</p>
+      </a>
+
+      <a href="tin-hoc-tong-quan-on-thi.html#tab-exam"
+        class="group rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between mb-2">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-xl">📝</span>
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:translate-x-0.5 transition">Thi thử →</span>
+        </div>
+        <h2 class="font-bold text-sm sm:text-base">Tự luận 9–10 &amp; Đề thi 25 câu</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chấm thang điểm 10 tự động, giải thích từng câu và nút làm lại câu sai.</p>
+      </a>
+    </section>
+
+    <!-- LỘ TRÌNH 6 CHỦ ĐỀ — 17 BÀI HỌC -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">📚 Lộ trình 6 Chủ đề — 17 Bài học</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chọn chủ đề để lọc nhanh. Mỗi bài đều đã có tóm tắt, thẻ lật &amp; câu hỏi trong Trung tâm Ôn thi.</p>
+        </div>
+      </div>
+
+      <!-- Bộ lọc chủ đề -->
+      <div id="topicFilters" class="flex flex-wrap gap-2">
+        <button type="button" data-topic="all" class="topic-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 transition">
+          Tất cả (17 bài)
+        </button>
+        <button type="button" data-topic="1" class="topic-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          CĐ1: Máy tính (3)
+        </button>
+        <button type="button" data-topic="2" class="topic-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          CĐ2: Mạng &amp; Internet (2)
+        </button>
+        <button type="button" data-topic="3" class="topic-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          CĐ3: Web &amp; Email (3)
+        </button>
+        <button type="button" data-topic="4" class="topic-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          CĐ4: An toàn mạng (1)
+        </button>
+        <button type="button" data-topic="5" class="topic-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          CĐ5: Ứng dụng Tin học (5)
+        </button>
+        <button type="button" data-topic="6" class="topic-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          CĐ6: Thuật toán &amp; Scratch (3)
+        </button>
+      </div>
+
+      <!-- Danh sách Chủ đề & Bài học (render từ JS cho gọn, dễ mở rộng khi thêm bài giảng 5 phút) -->
+      <div id="topicsContainer" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>Học liệu tương tác <strong>Tin học 6 — Lớp 6A03</strong> · Bộ sách <em>Kết nối tri thức với cuộc sống</em></div>
+      <div class="flex items-center gap-3">
+        <a href="tin-hoc-tong-quan-on-thi.html" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">Trung tâm Ôn thi 10 điểm</a>
+        <span>•</span>
+        <span>Học vui, hiểu sâu, thi nhẹ tênh!</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TOPICS_DATA = [
+      {
+        id: '1',
+        title: 'Chủ đề 1. Máy tính và cộng đồng',
+        icon: '🖥️',
+        accent: 'from-sky-500 to-blue-600',
+        badge: 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
+        pages: 'SGK tr. 5–15',
+        lessons: [
+          { num: 1, name: 'Thông tin và dữ liệu', key: 'Phân biệt Thông tin, Dữ liệu và Vật mang tin.', url: null },
+          { num: 2, name: 'Xử lí thông tin', key: '4 hoạt động: Thu nhận → Lưu trữ → Xử lí → Truyền thông tin.', url: null },
+          { num: 3, name: 'Thông tin trong máy tính', key: 'Dãy bit 0–1, đơn vị đo B · KB · MB · GB · TB (1024).', url: null }
+        ]
+      },
+      {
+        id: '2',
+        title: 'Chủ đề 2. Mạng máy tính và Internet',
+        icon: '🌐',
+        accent: 'from-indigo-500 to-violet-600',
+        badge: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300',
+        pages: 'SGK tr. 16–22',
+        lessons: [
+          { num: 4, name: 'Mạng máy tính', key: '3 thành phần: Thiết bị đầu cuối, Thiết bị kết nối, Phần mềm mạng.', url: null },
+          { num: 5, name: 'Internet', key: '4 đặc điểm: Toàn cầu, Tương tác, Dễ tiếp cận, Không chủ sở hữu.', url: null }
+        ]
+      },
+      {
+        id: '3',
+        title: 'Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin',
+        icon: '🔎',
+        accent: 'from-cyan-500 to-teal-600',
+        badge: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/50 dark:text-cyan-300',
+        pages: 'SGK tr. 23–36',
+        lessons: [
+          { num: 6, name: 'Mạng thông tin toàn cầu', key: 'Siêu văn bản, Trang web, Website, Trang chủ, WWW và Trình duyệt.', url: null },
+          { num: 7, name: 'Tìm kiếm thông tin trên Internet', key: 'Máy tìm kiếm, chọn Từ khoá ngắn gọn, đặt trong ngoặc kép "...".', url: null },
+          { num: 8, name: 'Thư điện tử', key: 'Cấu trúc <tên đăng nhập>@<địa chỉ máy chủ>, ưu & nhược điểm Email.', url: null }
+        ]
+      },
+      {
+        id: '4',
+        title: 'Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số',
+        icon: '🛡️',
+        accent: 'from-rose-500 to-pink-600',
+        badge: 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300',
+        pages: 'SGK tr. 37–41',
+        lessons: [
+          { num: 9, name: 'An toàn thông tin trên Internet', key: '5 quy tắc vàng: Giữ an toàn · Không gặp gỡ · Đừng chấp nhận · Kiểm tra · Hãy nói ra.', url: null }
+        ]
+      },
+      {
+        id: '5',
+        title: 'Chủ đề 5. Ứng dụng tin học',
+        icon: '📝',
+        accent: 'from-amber-500 to-orange-600',
+        badge: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+        pages: 'SGK tr. 42–62',
+        lessons: [
+          { num: 10, name: 'Sơ đồ tư duy', key: 'Chủ đề chính, chủ đề nhánh, từ khoá & hình ảnh (MindMaple Lite).', url: null },
+          { num: 11, name: 'Định dạng văn bản', key: 'Định dạng đoạn (Home → Paragraph), trang (Page Layout → Page Setup) & In.', url: null },
+          { num: 12, name: 'Trình bày thông tin ở dạng bảng', key: 'Tạo bảng (Insert → Table), chèn/xoá hàng cột, gộp ô.', url: null },
+          { num: 13, name: 'Thực hành: Tìm kiếm và thay thế', key: 'Home → Editing → Find / Replace (đổi kem dưa hấu → kem xoài).', url: null },
+          { num: 14, name: 'Thực hành tổng hợp: Hoàn thiện sổ lưu niệm', key: 'Tổng hợp nội dung, tạo trang bìa và hoàn thiện sổ lưu niệm lớp 6A.', url: null }
+        ]
+      },
+      {
+        id: '6',
+        title: 'Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính',
+        icon: '🧩',
+        accent: 'from-emerald-500 to-green-600',
+        badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+        pages: 'SGK tr. 63–74',
+        lessons: [
+          { num: 15, name: 'Thuật toán', key: 'Đầu vào, Đầu ra, mô tả liệt kê và 5 hình quy ước Sơ đồ khối.', url: null },
+          { num: 16, name: 'Các cấu trúc điều khiển', key: 'Tuần tự, Rẽ nhánh (dạng thiếu & dạng đủ), Lặp (luôn có điều kiện dừng).', url: null },
+          { num: 17, name: 'Chương trình máy tính', key: 'Chuyển thuật toán sang khối lệnh Scratch để máy tính thực hiện.', url: null }
+        ]
+      }
+    ];
+
+    function renderTopics(filterId) {
+      const container = document.getElementById('topicsContainer');
+      const list = filterId === 'all' ? TOPICS_DATA : TOPICS_DATA.filter(t => t.id === filterId);
+
+      container.innerHTML = list.map(topic => `
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${topic.accent} text-white text-xl shadow-sm">${topic.icon}</span>
+              <div>
+                <h3 class="font-extrabold text-base sm:text-lg">${topic.title}</h3>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${topic.pages} · ${topic.lessons.length} bài học</div>
+              </div>
+            </div>
+            <a href="tin-hoc-tong-quan-on-thi.html#topic-${topic.id}"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 dark:bg-sky-900/40 dark:hover:bg-sky-900/70 text-sky-700 dark:text-sky-300 transition">
+              <span>⚡ Ôn nhanh Chủ đề ${topic.id}</span>
+            </a>
+          </div>
+
+          <div class="p-4 sm:p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${topic.lessons.map(lesson => `
+              <div class="rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 flex flex-col justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-700 transition">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${topic.badge}">Bài ${lesson.num}</span>
+                    ${lesson.url
+                      ? '<span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">● Sẵn sàng</span>'
+                      : '<span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">Bài 5 phút: Sắp ra mắt</span>'}
+                  </div>
+                  <h4 class="font-bold text-sm sm:text-base leading-snug">${lesson.name}</h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${lesson.key}</p>
+                </div>
+
+                <div class="pt-1 flex items-center gap-2">
+                  ${lesson.url
+                    ? `<a href="${lesson.url}" class="w-full text-center px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white transition">Học ngay ▶</a>`
+                    : `<a href="tin-hoc-tong-quan-on-thi.html#topic-${topic.id}" class="w-full text-center px-3 py-2 rounded-xl text-xs font-bold border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-sky-700 dark:text-sky-300 transition">Ôn trọng tâm tại Trung tâm ▶</a>`}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function speakPortalIntro() {
+      startTTS(
+        'portal-intro',
+        'Giới thiệu Cổng học tập Tin học 6',
+        'Chào mừng các bạn lớp 6A03 đến với Cổng học tập Tin học 6 Kết nối tri thức với cuộc sống! Toàn bộ 6 chủ đề và 17 bài học đều đã được tổng hợp trong Trung tâm Tổng quan và Ôn thi 10 điểm, kèm sơ đồ tư duy tương tác, 4 mô phỏng thực hành, 16 thẻ lật flashcard và đề thi thử 25 câu chấm điểm tự động. Bấm vào nút màu vàng để bắt đầu ôn thi ngay nhé!'
+      );
+    }
+
+    document.getElementById('topicFilters').addEventListener('click', function (e) {
+      const btn = e.target.closest('.topic-pill');
+      if (!btn) return;
+      document.querySelectorAll('.topic-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTopics(btn.getAttribute('data-topic'));
+    });
+
+    renderTopics('all');
+  </script>
+</body>
+</html>

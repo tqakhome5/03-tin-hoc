@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Trung tâm Tổng quan &amp; Ôn thi 10 điểm — Tin học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script src="assets/common.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.6);
+    }
+    .mm-node { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; transform-box: fill-box; transform-origin: center; }
+    .mm-node:hover { filter: brightness(1.07); }
+    .mm-node.selected rect, .mm-node.selected ellipse { stroke-width: 3.5; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7)); }
+    .flashcard { perspective: 1000px; cursor: pointer; }
+    .flashcard-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+    .flow-active { stroke: #ef4444 !important; stroke-width: 3.5 !important; filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.55)); }
+    .net-node { cursor: pointer; transition: opacity 0.2s, filter 0.2s; }
+    .net-node:hover { filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.65)); }
+    .pixel-cell { transition: background-color 0.1s ease, transform 0.1s ease; }
+    .pixel-cell:active { transform: scale(0.92); }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html"
+          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 transition shrink-0">
+          <span>←</span><span class="hidden sm:inline">Cổng môn</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold truncate">🏆 Trung tâm Tổng quan &amp; Ôn thi 10 điểm — Tin học 6</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Lớp 6A03 · Kết nối tri thức với cuộc sống · 6 Chủ đề (17 bài)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')"
+          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span>🔗</span><span class="hidden sm:inline">Chia sẻ</span>
+        </button>
+        <button type="button" id="themeToggle"
+          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Tối</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- THANH 5 TAB -->
+    <div class="max-w-6xl mx-auto px-4 pb-2.5 overflow-x-auto">
+      <nav class="flex items-center gap-2 min-w-max" role="tablist" aria-label="Các khu vực ôn thi Tin học 6">
+        <button type="button" data-tab="mindmap" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition">
+          🗺️ 1. Mind Map &amp; Nguyên lý
+        </button>
+        <button type="button" data-tab="sim" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          🎮 2. 4 Mô phỏng Tin học
+        </button>
+        <button type="button" data-tab="traps" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          🃏 3. Bẫy thi &amp; 16 Flashcard
+        </button>
+        <button type="button" data-tab="essay" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          ✍️ 4. Tự luận 9–10 điểm
+        </button>
+        <button type="button" data-tab="exam" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          📝 5. Đề thi thử (25 câu)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: MIND MAP SVG & 4 NGUYÊN LÝ GỐC                               -->
+    <!-- =================================================================== -->
+    <section id="panel-mindmap" class="tab-panel space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">🗺️ Sơ đồ tư duy toàn chương trình Tin học 6</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chạm vào bất kỳ <strong>Chủ đề (1 → 6)</strong> trên sơ đồ SVG để mở bảng tóm tắt siêu gọn + nút nghe đọc.</p>
+          </div>
+          <button type="button" onclick="speakCurrentTopic()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+            <span>🔊</span><span>Nghe đọc Chủ đề đang chọn</span>
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <!-- MIND MAP SVG -->
+          <div class="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 overflow-x-auto">
+            <svg viewBox="0 0 680 420" class="w-full min-w-[520px] h-auto" role="img" aria-label="Sơ đồ tư duy 6 Chủ đề Tin học 6">
+              <!-- Đường nối từ tâm tới 6 chủ đề -->
+              <g fill="none" stroke-width="4" stroke-linecap="round" opacity="0.85">
+                <path d="M340 210 C250 180, 210 85, 165 75" stroke="#0ea5e9"/>
+                <path d="M340 210 C245 210, 210 210, 165 210" stroke="#6366f1"/>
+                <path d="M340 210 C250 240, 210 335, 165 345" stroke="#14b8a6"/>
+                <path d="M340 210 C430 180, 470 85, 515 75" stroke="#f43f5e"/>
+                <path d="M340 210 C435 210, 470 210, 515 210" stroke="#f59e0b"/>
+                <path d="M340 210 C430 240, 470 335, 515 345" stroke="#10b981"/>
+              </g>
+
+              <!-- Tâm: TIN HỌC 6 -->
+              <g>
+                <ellipse cx="340" cy="210" rx="74" ry="44" fill="#1e293b" stroke="#38bdf8" stroke-width="3.5"/>
+                <text x="340" y="205" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">TIN HỌC 6</text>
+                <text x="340" y="224" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="600">6 Chủ đề · 17 Bài</text>
+              </g>
+
+              <!-- Chủ đề 1 -->
+              <g id="mm-1" class="mm-node selected" onclick="selectMindMapTopic(1)">
+                <rect x="14" y="34" width="190" height="82" rx="16" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                <text x="109" y="59" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="700">CHỦ ĐỀ 1 (Bài 1–3)</text>
+                <text x="109" y="79" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">🖥️ Máy tính &amp; cộng đồng</text>
+                <text x="109" y="99" text-anchor="middle" fill="#bae6fd" font-size="10.5">Thông tin · Xử lí · Bit 0–1</text>
+              </g>
+
+              <!-- Chủ đề 2 -->
+              <g id="mm-2" class="mm-node" onclick="selectMindMapTopic(2)">
+                <rect x="14" y="169" width="190" height="82" rx="16" fill="#4f46e5" stroke="#c7d2fe" stroke-width="2"/>
+                <text x="109" y="194" text-anchor="middle" fill="#e0e7ff" font-size="11" font-weight="700">CHỦ ĐỀ 2 (Bài 4–5)</text>
+                <text x="109" y="214" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">🌐 Mạng &amp; Internet</text>
+                <text x="109" y="234" text-anchor="middle" fill="#c7d2fe" font-size="10.5">3 thành phần · 4 đặc điểm</text>
+              </g>
+
+              <!-- Chủ đề 3 -->
+              <g id="mm-3" class="mm-node" onclick="selectMindMapTopic(3)">
+                <rect x="14" y="304" width="190" height="82" rx="16" fill="#0d9488" stroke="#99f6e4" stroke-width="2"/>
+                <text x="109" y="329" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="700">CHỦ ĐỀ 3 (Bài 6–8)</text>
+                <text x="109" y="349" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">🔎 Web, Tìm kiếm, Email</text>
+                <text x="109" y="369" text-anchor="middle" fill="#99f6e4" font-size="10.5">WWW · Từ khoá · tên@máy_chủ</text>
+              </g>
+
+              <!-- Chủ đề 4 -->
+              <g id="mm-4" class="mm-node" onclick="selectMindMapTopic(4)">
+                <rect x="476" y="34" width="190" height="82" rx="16" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
+                <text x="571" y="59" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="700">CHỦ ĐỀ 4 (Bài 9)</text>
+                <text x="571" y="79" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">🛡️ An toàn Internet</text>
+                <text x="571" y="99" text-anchor="middle" fill="#fecdd3" font-size="10.5">5 quy tắc vàng · Mật khẩu mạnh</text>
+              </g>
+
+              <!-- Chủ đề 5 -->
+              <g id="mm-5" class="mm-node" onclick="selectMindMapTopic(5)">
+                <rect x="476" y="169" width="190" height="82" rx="16" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+                <text x="571" y="194" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="700">CHỦ ĐỀ 5 (Bài 10–14)</text>
+                <text x="571" y="214" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">📝 Ứng dụng Tin học</text>
+                <text x="571" y="234" text-anchor="middle" fill="#fde68a" font-size="10.5">MindMap · Word · Bảng · Replace</text>
+              </g>
+
+              <!-- Chủ đề 6 -->
+              <g id="mm-6" class="mm-node" onclick="selectMindMapTopic(6)">
+                <rect x="476" y="304" width="190" height="82" rx="16" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
+                <text x="571" y="329" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="700">CHỦ ĐỀ 6 (Bài 15–17)</text>
+                <text x="571" y="349" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">🧩 Thuật toán &amp; Scratch</text>
+                <text x="571" y="369" text-anchor="middle" fill="#a7f3d0" font-size="10.5">Sơ đồ khối · 3 cấu trúc · Lập trình</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- BẢNG CHI TIẾT CHỦ ĐỀ ĐANG CHỌN -->
+          <div id="mmDetailBox" class="lg:col-span-5 rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/60 dark:bg-slate-950 p-5 space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- 4 NGUYÊN LÝ GỐC TIN HỌC 6 -->
+      <div class="space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold">💎 4 Nguyên lý gốc — Hiểu 4 điều này là nắm chắc cả năm lớp 6</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
+            <div class="text-xs font-extrabold text-sky-600 dark:text-sky-400">NGUYÊN LÝ 1 · XỬ LÍ THÔNG TIN</div>
+            <h4 class="font-bold text-sm">4 bước y hệt bộ não người</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <strong>Thu nhận → Lưu trữ → Xử lí → Truyền</strong>. Máy tính dùng đúng 4 bộ phận tương ứng: <strong>Thiết bị vào → Bộ nhớ → Bộ xử lí → Thiết bị ra</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
+            <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">NGUYÊN LÝ 2 · DÃY BIT 0–1</div>
+            <h4 class="font-bold text-sm">Mọi thứ đều biến thành 0 và 1</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Số, chữ cái (<code>CAFE</code>), ảnh (pixel), âm thanh đều thành <strong>dãy bit</strong>. Nhớ chuẩn: <strong>1 byte = 8 bit</strong>; đơn vị trên gấp <strong>1024 lần</strong> đơn vị liền dưới (B → KB → MB → GB → TB).
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
+            <div class="text-xs font-extrabold text-rose-600 dark:text-rose-400">NGUYÊN LÝ 3 · MẠNG AN TOÀN</div>
+            <h4 class="font-bold text-sm">Kết nối thông minh, giữ an toàn</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Internet là <strong>mạng của các mạng</strong>, không có chủ sở hữu. Khi lên mạng, luôn nhớ <strong>5 quy tắc vàng</strong>: Giữ an toàn, Không gặp gỡ, Đừng chấp nhận, Kiểm tra độ tin cậy, Hãy nói ra.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">NGUYÊN LÝ 4 · THUẬT TOÁN</div>
+            <h4 class="font-bold text-sm">Chỉ cần 3 cấu trúc cho mọi bài toán</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <strong>Tuần tự + Rẽ nhánh + Lặp</strong> đủ để mô tả mọi thuật toán. Viết thuật toán bằng ngôn ngữ máy tính hiểu được (như <strong>Scratch</strong>) gọi là <strong>Chương trình máy tính</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 4 MÔ PHỎNG TƯƠNG TÁC ĐẶC THÙ TIN HỌC 6                       -->
+    <!-- =================================================================== -->
+    <section id="panel-sim" class="tab-panel hidden space-y-6">
+
+      <!-- MÔ PHỎNG 1: PIXEL 8x8 -> BIT 0/1 & ĐỔI ĐƠN VỊ DUNG LƯỢNG -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-sky-600 dark:text-sky-400">MÔ PHỎNG 1 · CHỦ ĐỀ 1 (BÀI 3)</span>
+            <h2 class="text-lg font-extrabold">🎨 Mã hoá ảnh Pixel 8×8 thành dãy Bit 0–1 &amp; Đổi đơn vị B → TB</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="loadPixelPreset('A')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 hover:bg-sky-200 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 transition">Chữ A (Hình 1.4)</button>
+            <button type="button" onclick="loadPixelPreset('heart')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 transition">❤️ Trái tim (Hình 1.6)</button>
+            <button type="button" onclick="loadPixelPreset('clear')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">Xoá trắng</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <!-- Lưới 8x8 -->
+          <div class="lg:col-span-4 flex flex-col items-center gap-2">
+            <div id="pixelGrid" class="grid grid-cols-8 gap-1 p-2.5 rounded-2xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 w-full max-w-[264px]"></div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">Bấm vào từng ô vuông để bật/tắt điểm ảnh (Đen = <strong>1</strong>, Trắng = <strong>0</strong>)</p>
+          </div>
+
+          <!-- 8 dòng bit -->
+          <div class="lg:col-span-4 rounded-2xl bg-slate-900 text-sky-300 p-4 font-mono text-xs sm:text-sm space-y-1">
+            <div class="text-slate-400 text-[11px] font-sans font-bold uppercase tracking-wider mb-2">Dãy bit tương ứng (8 dòng × 8 bit)</div>
+            <div id="bitLinesOutput" class="space-y-1"></div>
+            <div class="pt-2 mt-2 border-t border-slate-700 font-sans text-xs text-emerald-300">
+              Tổng dung lượng ảnh: <strong>64 bit = 8 byte</strong> · Số ô đen (bit 1): <strong id="bitOnesCount">0</strong>
+            </div>
+          </div>
+
+          <!-- Máy đổi đơn vị B/KB/MB/GB/TB -->
+          <div class="lg:col-span-4 rounded-2xl bg-sky-50/70 dark:bg-slate-950 border border-sky-200 dark:border-sky-900 p-4 space-y-3">
+            <div class="text-xs font-extrabold text-sky-700 dark:text-sky-300">🧮 Đổi đơn vị đo thông tin (chuẩn SGK × 1024)</div>
+            <div class="flex gap-2">
+              <input id="unitInputVal" type="number" min="0" step="any" value="16" oninput="updateUnitConverter()"
+                class="w-1/2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold" />
+              <select id="unitInputType" onchange="updateUnitConverter()"
+                class="w-1/2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold">
+                <option value="B">Byte (B)</option>
+                <option value="KB">Kilobyte (KB)</option>
+                <option value="MB">Megabyte (MB)</option>
+                <option value="GB" selected>Gigabyte (GB)</option>
+                <option value="TB">Terabyte (TB)</option>
+              </select>
+            </div>
+            <div id="unitConvResults" class="text-xs space-y-1 bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-800"></div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-400">
+              💡 <strong>Bài toán SGK:</strong> Thẻ nhớ <strong>16 GB</strong> = <strong>16 384 MB</strong> → chứa tối đa <strong>1 365</strong> bức ảnh 12 MB!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG 2: SƠ ĐỒ MẠNG MÁY TÍNH (HÌNH 2.1) & KIỂM TRA EMAIL -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">MÔ PHỎNG 2 · CHỦ ĐỀ 2 &amp; 3 (BÀI 4, 8)</span>
+          <h2 class="text-lg font-extrabold">🌐 Khám phá Sơ đồ Mạng (Hình 2.1 SGK) &amp; Kiểm tra Địa chỉ Email</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Sơ đồ mạng SVG -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
+              <svg viewBox="0 0 560 270" class="w-full h-auto" role="img" aria-label="Sơ đồ mạng máy tính Hình 2.1 SGK">
+                <!-- Dây nối có dây -->
+                <g stroke="#64748b" stroke-width="2.5">
+                  <line x1="255" y1="130" x2="105" y2="55"/>
+                  <line x1="255" y1="130" x2="95" y2="145"/>
+                  <line x1="255" y1="130" x2="115" y2="225"/>
+                  <line x1="255" y1="130" x2="395" y2="55"/>
+                  <line x1="255" y1="130" x2="365" y2="195"/>
+                </g>
+                <!-- Sóng không dây Wi-Fi -->
+                <g stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4">
+                  <line x1="405" y1="195" x2="495" y2="130"/>
+                  <line x1="405" y1="195" x2="495" y2="225"/>
+                </g>
+
+                <!-- Switch (trung tâm) -->
+                <g class="net-node" onclick="inspectNetDevice('switch')">
+                  <rect x="200" y="106" width="110" height="48" rx="10" fill="#4f46e5" stroke="#c7d2fe" stroke-width="2"/>
+                  <text x="255" y="128" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">🔀 Switch</text>
+                  <text x="255" y="143" text-anchor="middle" fill="#e0e7ff" font-size="9.5">Bộ chuyển mạch</text>
+                </g>
+
+                <!-- Wireless Router -->
+                <g class="net-node" onclick="inspectNetDevice('router')">
+                  <rect x="315" y="172" width="118" height="48" rx="10" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+                  <text x="374" y="194" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">📡 Wi-Fi Router</text>
+                  <text x="374" y="209" text-anchor="middle" fill="#fef3c7" font-size="9.5">Định tuyến không dây</text>
+                </g>
+
+                <!-- Thiết bị đầu cuối -->
+                <g class="net-node" onclick="inspectNetDevice('pc')">
+                  <rect x="30" y="26" width="120" height="44" rx="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                  <text x="90" y="52" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">🖥️ Máy tính bàn</text>
+                </g>
+                <g class="net-node" onclick="inspectNetDevice('server')">
+                  <rect x="26" y="122" width="116" height="44" rx="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                  <text x="84" y="148" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">🗄️ Máy chủ</text>
+                </g>
+                <g class="net-node" onclick="inspectNetDevice('printer')">
+                  <rect x="34" y="204" width="116" height="44" rx="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                  <text x="92" y="230" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">🖨️ Máy in chung</text>
+                </g>
+                <g class="net-node" onclick="inspectNetDevice('scanner')">
+                  <rect x="345" y="26" width="136" height="44" rx="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                  <text x="413" y="52" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">🖥️ PC + Máy quét</text>
+                </g>
+                <g class="net-node" onclick="inspectNetDevice('laptop')">
+                  <rect x="448" y="102" width="102" height="42" rx="10" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
+                  <text x="499" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">💻 Laptop</text>
+                </g>
+                <g class="net-node" onclick="inspectNetDevice('phone')">
+                  <rect x="448" y="206" width="102" height="42" rx="10" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
+                  <text x="499" y="231" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">📱 Điện thoại</text>
+                </g>
+
+                <!-- Chú giải nhỏ -->
+                <line x1="175" y1="255" x2="205" y2="255" stroke="#64748b" stroke-width="2.5"/>
+                <text x="212" y="258" fill="#64748b" font-size="10">Kết nối có dây</text>
+                <line x1="300" y1="255" x2="330" y2="255" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <text x="337" y="258" fill="#d97706" font-size="10">Kết nối không dây (Wi-Fi)</text>
+              </svg>
+            </div>
+            <div id="netInfoBox" class="rounded-xl p-3.5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 text-xs sm:text-sm">
+              👆 <strong>Bấm vào từng thiết bị</strong> trên sơ đồ để xem đó là <strong>Thiết bị đầu cuối</strong> hay <strong>Thiết bị kết nối</strong>!
+            </div>
+          </div>
+
+          <!-- Kiểm tra Email -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="text-xs font-extrabold text-teal-600 dark:text-teal-400">✉️ Trình phân tích &amp; kiểm tra Địa chỉ Thư điện tử</div>
+            <input id="emailTestInput" type="text" value="haiha1704200@gmail.com" oninput="checkEmailAddress()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono font-bold"
+              placeholder="Nhập địa chỉ email để kiểm tra..." />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setEmailSample('haiha1704200@gmail.com')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">haiha1704200@gmail.com</button>
+              <button type="button" onclick="setEmailSample('minhtuan.gmail.com')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">minhtuan.gmail.com</button>
+              <button type="button" onclick="setEmailSample('an 6a03@yahoo.com')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">an 6a03@yahoo.com</button>
+              <button type="button" onclick="setEmailSample('nmha@hnmu.edu.vn')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">nmha@hnmu.edu.vn</button>
+            </div>
+            <div id="emailCheckResult" class="rounded-xl p-3 text-xs space-y-2 border"></div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              Cấu trúc chuẩn: <code>&lt;tên đăng nhập&gt;@&lt;địa chỉ máy chủ thư điện tử&gt;</code> (không có khoảng trắng, duy nhất trên toàn cầu).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG 3: ĐỊNH DẠNG WORD & TÌM KIẾM - THAY THẾ (KEM DƯA HẤU -> KEM XOÀI) -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold text-amber-600 dark:text-amber-400">MÔ PHỎNG 3 · CHỦ ĐỀ 5 (BÀI 11, 13)</span>
+          <h2 class="text-lg font-extrabold">📝 Thực hành Word: Căn lề Paragraph &amp; Find/Replace (Kem dưa hấu → Xoài)</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Bảng điều khiển Word -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+              <div class="text-xs font-extrabold text-slate-600 dark:text-slate-300">1. Home → Paragraph (Căn lề đoạn)</div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="setWordAlign('left')" class="word-align-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">⬅️ Trái</button>
+                <button type="button" onclick="setWordAlign('center')" class="word-align-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">↔️ Giữa</button>
+                <button type="button" onclick="setWordAlign('right')" class="word-align-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">➡️ Phải</button>
+                <button type="button" onclick="setWordAlign('justify')" class="word-align-btn px-2 py-2 rounded-xl text-xs font-bold border border-sky-500 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">☰ Đều 2 lề</button>
+              </div>
+              <div class="text-xs font-extrabold text-slate-600 dark:text-slate-300 pt-1">2. Page Layout → Page Setup (Hướng trang)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="orientPortraitBtn" onclick="setWordOrientation('portrait')" class="px-3 py-2 rounded-xl text-xs font-bold border border-sky-500 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">📄 Trang đứng (Portrait)</button>
+                <button type="button" id="orientLandscapeBtn" onclick="setWordOrientation('landscape')" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">🖼️ Trang ngang (Landscape)</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50/70 dark:bg-slate-950 border border-amber-200 dark:border-amber-900 p-4 space-y-2.5">
+              <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">3. Home → Editing → Find &amp; Replace (Bài 13 SGK)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-semibold text-slate-500">Find what (Cần tìm):</label>
+                  <input id="wordFindInput" type="text" value="dưa hấu" oninput="renderWordPreview()"
+                    class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-slate-500">Replace with (Thay bằng):</label>
+                  <input id="wordReplaceInput" type="text" value="xoài"
+                    class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="applyWordReplaceAll()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition">✨ Replace All (Thay tất cả)</button>
+                <button type="button" onclick="resetWordSample()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 transition">🔄 Khôi phục gốc</button>
+                <span id="wordMatchCount" class="text-xs font-bold text-amber-700 dark:text-amber-300 ml-auto"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khung trang giấy Word -->
+          <div class="lg:col-span-7 flex justify-center items-start bg-slate-100 dark:bg-slate-950 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+            <div id="wordPageBox" class="w-full max-w-[380px] bg-white text-slate-800 rounded-lg shadow-md border border-slate-300 p-5 transition-all duration-300 space-y-2.5 text-xs sm:text-sm leading-relaxed">
+              <div class="text-center font-extrabold text-sky-700 tracking-wide">CÔNG THỨC LÀM KEM SỮA CHUA</div>
+              <div id="wordDocBody" class="space-y-2 text-justify"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÔ PHỎNG 4: CHẠY TỪNG BƯỚC SƠ ĐỒ KHỐI (FLOWCHART) & SCRATCH -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">MÔ PHỎNG 4 · CHỦ ĐỀ 6 (BÀI 15, 16, 17)</span>
+            <h2 class="text-lg font-extrabold">🧩 Chạy từng bước Sơ đồ khối (Tuần tự · Rẽ nhánh · Lặp) &amp; Scratch</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-flow="seq" onclick="selectFlowMode('seq')" class="flow-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white">1. Tuần tự (TBC a, b)</button>
+            <button type="button" data-flow="branch" onclick="selectFlowMode('branch')" class="flow-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">2. Rẽ nhánh (Đủ)</button>
+            <button type="button" data-flow="loop" onclick="selectFlowMode('loop')" class="flow-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">3. Cấu trúc Lặp</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <!-- Bảng tham số & nút chạy -->
+          <div class="lg:col-span-4 space-y-3">
+            <div id="flowControlsBox" class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-3"></div>
+            <div class="flex gap-2">
+              <button type="button" onclick="stepFlowchart()" class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                ▶ Chạy bước tiếp theo
+              </button>
+              <button type="button" onclick="resetFlowchart()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 transition">
+                🔄 Lại
+              </button>
+            </div>
+            <div id="flowLogBox" class="rounded-2xl bg-slate-900 text-emerald-300 p-3.5 font-mono text-xs min-h-[96px] space-y-1"></div>
+          </div>
+
+          <!-- Sơ đồ khối SVG -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 flex justify-center">
+            <div id="flowSvgContainer" class="w-full max-w-[360px]"></div>
+          </div>
+
+          <!-- Khối lệnh Scratch tương đương + Quy ước hình khối -->
+          <div class="lg:col-span-3 space-y-3">
+            <div id="flowScratchBox" class="rounded-2xl bg-amber-50/70 dark:bg-slate-950 border border-amber-200 dark:border-amber-900 p-3.5 space-y-2"></div>
+            <div class="rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 text-[11px] space-y-1.5">
+              <div class="font-extrabold text-slate-600 dark:text-slate-300">📌 Quy ước 4 hình SGK (Bài 15):</div>
+              <div><span class="inline-block w-3 h-3 rounded-full bg-rose-400 align-middle mr-1"></span><strong>Oval:</strong> Bắt đầu / Kết thúc</div>
+              <div><span class="inline-block w-3 h-3 rounded-sm bg-teal-400 align-middle mr-1"></span><strong>Bình hành:</strong> Đầu vào / Đầu ra</div>
+              <div><span class="inline-block w-3 h-3 rounded-sm bg-amber-400 align-middle mr-1"></span><strong>Chữ nhật:</strong> Bước xử lí</div>
+              <div><span class="inline-block w-3 h-3 rotate-45 bg-emerald-500 align-middle mr-1"></span><strong>Hình thoi:</strong> Kiểm tra điều kiện</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: BẪY HAY RA THI & 16 FLASHCARD LẬT 2 MẶT                      -->
+    <!-- =================================================================== -->
+    <section id="panel-traps" class="tab-panel hidden space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">⚠️ 6 Cặp "Hay nhầm ↔ Nhớ chuẩn" rất hay ra thi</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Đọc kỹ 6 bẫy kinh điển này để không bao giờ mất điểm oan trong bài kiểm tra 15 phút và học kì!</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
+            <div class="text-xs font-extrabold text-rose-600 dark:text-rose-400">BẪY 1 · THÔNG TIN vs DỮ LIỆU vs VẬT MANG TIN</div>
+            <p class="text-xs">❌ <em>Hay nhầm:</em> Đèn giao thông xanh là thông tin.</p>
+            <p class="text-xs">✅ <strong>Nhớ chuẩn:</strong> Đèn giao thông là <strong>vật mang tin</strong>; màu xanh nhìn thấy là <strong>dữ liệu</strong>; hiểu biết "được phép qua đường" là <strong>thông tin</strong>.</p>
+          </div>
+
+          <div class="rounded-2xl p-4 border border-amber-200 dark:border-amber-900/60 bg-amber-50/40 dark:bg-amber-950/20 space-y-2">
+            <div class="text-xs font-extrabold text-amber-600 dark:text-amber-400">BẪY 2 · BIT vs BYTE &amp; HỆ SỐ 1024</div>
+            <p class="text-xs">❌ <em>Hay nhầm:</em> 1 byte = 10 bit, hoặc 1 KB = 1000 byte chính xác.</p>
+            <p class="text-xs">✅ <strong>Nhớ chuẩn:</strong> <strong>1 byte = 8 bit</strong>. Trong SGK Tin học 6: <strong>1 KB = 1024 B</strong> (chỉ <em>xấp xỉ</em> 1 nghìn byte); 1 GB = 1024 MB (xấp xỉ 1 tỉ byte).</p>
+          </div>
+
+          <div class="rounded-2xl p-4 border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-2">
+            <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">BẪY 3 · TRÌNH DUYỆT vs MÁY TÌM KIẾM</div>
+            <p class="text-xs">❌ <em>Hay nhầm:</em> Google Chrome là máy tìm kiếm; Google.com là trình duyệt.</p>
+            <p class="text-xs">✅ <strong>Nhớ chuẩn:</strong> <strong>Chrome, Edge, Firefox, Safari, Cốc Cốc</strong> là <strong>Trình duyệt</strong> (phần mềm mở trang web). <strong>Google, Bing, Yahoo</strong> là <strong>Máy tìm kiếm</strong>.</p>
+          </div>
+
+          <div class="rounded-2xl p-4 border border-cyan-200 dark:border-cyan-900/60 bg-cyan-50/40 dark:bg-cyan-950/20 space-y-2">
+            <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">BẪY 4 · TRANG WEB vs WEBSITE vs WWW</div>
+            <p class="text-xs">❌ <em>Hay nhầm:</em> Trang web và Website giống hệt nhau.</p>
+            <p class="text-xs">✅ <strong>Nhớ chuẩn:</strong> <strong>Trang web</strong> là 1 trang siêu văn bản; <strong>Website</strong> là tập hợp nhiều trang web liên quan có chung 1 địa chỉ trang chủ; <strong>WWW</strong> liên kết mọi website.</p>
+          </div>
+
+          <div class="rounded-2xl p-4 border border-orange-200 dark:border-orange-900/60 bg-orange-50/40 dark:bg-orange-950/20 space-y-2">
+            <div class="text-xs font-extrabold text-orange-600 dark:text-orange-400">BẪY 5 · ĐỊNH DẠNG ĐOẠN vs ĐỊNH DẠNG TRANG</div>
+            <p class="text-xs">❌ <em>Hay nhầm:</em> Chọn hướng trang đứng/ngang ở thẻ Home.</p>
+            <p class="text-xs">✅ <strong>Nhớ chuẩn:</strong> <strong>Định dạng đoạn</strong> (căn lề, thụt lề, giãn dòng) ở <strong>Home → Paragraph</strong>. <strong>Định dạng trang</strong> (Margins, Orientation, Size) ở <strong>Page Layout → Page Setup</strong>.</p>
+          </div>
+
+          <div class="rounded-2xl p-4 border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-2">
+            <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">BẪY 6 · RẼ NHÁNH THIẾU vs ĐỦ &amp; ĐIỀU KIỆN LẶP</div>
+            <p class="text-xs">❌ <em>Hay nhầm:</em> Vòng lặp chạy mãi không cần điều kiện kết thúc.</p>
+            <p class="text-xs">✅ <strong>Nhớ chuẩn:</strong> Rẽ nhánh <strong>thiếu</strong> chỉ có lệnh ở nhánh Đúng; <strong>đủ</strong> có lệnh ở cả nhánh Đúng &amp; Sai. Trong <strong>cấu trúc lặp</strong>, <em>bao giờ cũng có điều kiện kết thúc</em>!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 16 FLASHCARD -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">🃏 16 Thẻ lật Flashcard (Chạm vào thẻ để lật xem đáp án)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ôn nhanh 16 khái niệm &amp; thuật ngữ trọng tâm theo đúng Bảng giải thích thuật ngữ SGK.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="fcFilters">
+            <button type="button" data-fc="all" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white">Tất cả (16)</button>
+            <button type="button" data-fc="1" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">CĐ 1–2</button>
+            <button type="button" data-fc="3" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">CĐ 3–4</button>
+            <button type="button" data-fc="5" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">CĐ 5–6</button>
+          </div>
+        </div>
+        <div id="flashcardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: TỰ LUẬN ĂN ĐIỂM 9–10                                         -->
+    <!-- =================================================================== -->
+    <section id="panel-essay" class="tab-panel hidden space-y-4">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-extrabold">✍️ 9 Câu Tự luận &amp; Vận dụng ăn điểm 9–10</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Hãy tự suy nghĩ trước, sau đó bấm <strong>💡 Gợi ý</strong> hoặc <strong>✅ Đáp án mẫu chấm ý</strong> để đối chiếu cách trình bày ăn trọn điểm!</p>
+      </div>
+      <div id="essayList" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: ĐỀ THI THỬ TỔNG HỢP 25 CÂU (CHẤM THANG ĐIỂM 10)              -->
+    <!-- =================================================================== -->
+    <section id="panel-exam" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">📝 Đề Thi Thử Tổng Hợp Tin học 6 (25 câu · Thang điểm 10)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Mỗi câu đúng được <strong>0,4 điểm</strong>. Phủ đều 6 Chủ đề bám sát SGK Kết nối tri thức.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="examProgressBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">Đã chọn: 0 / 25</span>
+            <button type="button" onclick="resetExam(false)" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">🔄 Làm lại từ đầu</button>
+          </div>
+        </div>
+
+        <!-- Khung kết quả sau khi nộp -->
+        <div id="examResultBanner" class="hidden rounded-2xl p-5 border-2"></div>
+      </div>
+
+      <!-- Danh sách câu hỏi -->
+      <div id="examQuestionsContainer" class="space-y-4"></div>
+
+      <!-- Nút nộp bài ở cuối -->
+      <div class="sticky bottom-3 z-30 flex justify-center">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 shadow-xl backdrop-blur-md">
+          <button type="button" id="submitExamBtn" onclick="submitExam()"
+            class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white shadow-md transition">
+            ✅ Nộp bài &amp; Chấm điểm
+          </button>
+          <button type="button" id="retryWrongBtn" onclick="retryWrongQuestions()"
+            class="hidden px-4 py-2.5 rounded-xl text-sm font-extrabold bg-amber-500 hover:bg-amber-600 text-white shadow-md transition">
+            🔁 Làm lại các câu sai
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div>Trung tâm Ôn thi <strong>Tin học 6 — Lớp 6A03</strong></div>
+      <a href="index.html" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">← Về Cổng học tập Tin học 6</a>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+     * 1. QUẢN LÍ TAB & ĐIỀU HƯỚNG HASH URL
+     * ===================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('panel-' + tabName);
+      const btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+      if (panel) panel.classList.remove('hidden');
+      if (btn) btn.classList.add('active');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const t = this.getAttribute('data-tab');
+        switchTab(t);
+        if (history.replaceState) history.replaceState(null, '', '#tab-' + t);
+      });
+    });
+
+    /* =====================================================================
+     * 2. TAB 1: DỮ LIỆU MIND MAP 6 CHỦ ĐỀ
+     * ===================================================================== */
+    const MINDMAP_DATA = {
+      1: {
+        title: 'Chủ đề 1. Máy tính và cộng đồng',
+        lessons: 'Bài 1: Thông tin và dữ liệu · Bài 2: Xử lí thông tin · Bài 3: Thông tin trong máy tính',
+        bullets: [
+          '<strong>Thông tin</strong> là hiểu biết; <strong>Dữ liệu</strong> là thông tin ghi lên <strong>vật mang tin</strong> (số, văn bản, hình ảnh, âm thanh).',
+          '<strong>4 hoạt động xử lí thông tin:</strong> Thu nhận → Lưu trữ → Xử lí → Truyền. Máy tính có 4 thành phần tương ứng: <em>Thiết bị vào, Bộ nhớ, Bộ xử lí, Thiết bị ra</em>.',
+          '<strong>Dãy bit:</strong> Mọi thông tin trong máy tính biểu diễn bằng <strong>0 và 1</strong>. <strong>Bit</strong> là đơn vị nhỏ nhất; <strong>1 byte = 8 bit</strong>.',
+          '<strong>Đơn vị dung lượng:</strong> 1 KB = 1024 B (≈1 nghìn B), 1 MB = 1024 KB (≈1 triệu B), 1 GB = 1024 MB (≈1 tỉ B), 1 TB = 1024 GB (≈1 nghìn tỉ B).'
+        ],
+        tts: 'Chủ đề 1, Máy tính và cộng đồng. Thông tin là những gì đem lại hiểu biết cho con người. Thông tin ghi lên vật mang tin trở thành dữ liệu. Có 4 hoạt động xử lí thông tin là thu nhận, lưu trữ, xử lí và truyền thông tin. Trong máy tính, mọi thông tin được biểu diễn bằng dãy bit gồm 0 và 1. Một byte bằng 8 bit, mỗi đơn vị dung lượng lớn hơn gấp 1024 lần đơn vị liền trước: Byte, Kilobyte, Megabyte, Gigabyte, Terabyte.'
+      },
+      2: {
+        title: 'Chủ đề 2. Mạng máy tính và Internet',
+        lessons: 'Bài 4: Mạng máy tính · Bài 5: Internet',
+        bullets: [
+          '<strong>Mạng máy tính:</strong> Từ 2 máy tính và thiết bị trở lên kết nối nhau để <em>trao đổi dữ liệu</em> và <em>chia sẻ thiết bị</em> (dùng chung máy in, máy quét...).',
+          '<strong>3 thành phần chính của mạng:</strong> (1) <em>Thiết bị đầu cuối</em> (máy tính, điện thoại, máy in...), (2) <em>Thiết bị kết nối</em> (dây mạng, sóng Wi-Fi, Hub, Switch, Router...), (3) <em>Phần mềm mạng</em>.',
+          '<strong>Kết nối không dây (Wi-Fi, Bluetooth):</strong> Linh hoạt di chuyển, không cần đi dây, ít hỏng do đứt dây, phủ sóng rộng.',
+          '<strong>Internet:</strong> Mạng liên kết các mạng máy tính khắp thế giới; có <strong>4 đặc điểm chính</strong>: <em>Tính toàn cầu, Tính tương tác, Tính dễ tiếp cận, Tính không chủ sở hữu</em>.'
+        ],
+        tts: 'Chủ đề 2, Mạng máy tính và Internet. Hai hay nhiều máy tính kết nối nhau tạo thành mạng máy tính để chia sẻ dữ liệu và dùng chung thiết bị. Mạng gồm 3 thành phần: thiết bị đầu cuối, thiết bị kết nối và phần mềm mạng. Internet là mạng liên kết các mạng máy tính toàn cầu, có 4 đặc điểm chính là tính toàn cầu, tính tương tác, tính dễ tiếp cận và tính không chủ sở hữu.'
+      },
+      3: {
+        title: 'Chủ đề 3. Tổ chức lưu trữ, tìm kiếm & trao đổi thông tin',
+        lessons: 'Bài 6: Mạng thông tin toàn cầu · Bài 7: Tìm kiếm trên Internet · Bài 8: Thư điện tử',
+        bullets: [
+          '<strong>Trang siêu văn bản (Hypertext)</strong> tích hợp văn bản, ảnh, âm thanh, video và <strong>liên kết</strong>. <strong>Website</strong> là tập hợp các trang web có chung địa chỉ <strong>Trang chủ</strong>. <strong>WWW</strong> là mạng thông tin toàn cầu.',
+          '<strong>Trình duyệt (Web Browser):</strong> Phần mềm truy cập trang web (Chrome, Firefox, Edge, Safari, Cốc Cốc). Con trỏ vào liên kết biến thành hình bàn tay.',
+          '<strong>Máy tìm kiếm (Google, Bing...):</strong> Nhập <strong>từ khoá</strong> ngắn gọn; muốn tìm đúng cụm từ hãy đặt trong dấu ngoặc kép <code>"..."</code>.',
+          '<strong>Thư điện tử (Email):</strong> Địa chỉ duy nhất toàn cầu có dạng <code>&lt;tên đăng nhập&gt;@&lt;địa chỉ máy chủ&gt;</code>. Ưu: nhanh, rẻ, gửi nhiều người, đính kèm tệp. Nhược: cần mạng, có thể gặp thư rác, virus, lừa đảo.'
+        ],
+        tts: 'Chủ đề 3, Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin. World Wide Web là mạng thông tin toàn cầu liên kết các website. Ta dùng trình duyệt như Chrome hay Edge để truy cập web, và dùng máy tìm kiếm như Google với các từ khoá ngắn gọn để tìm tin. Địa chỉ thư điện tử có dạng tên đăng nhập, a còng, địa chỉ máy chủ thư điện tử, và là duy nhất trên toàn cầu.'
+      },
+      4: {
+        title: 'Chủ đề 4. Đạo đức, pháp luật & văn hoá trong môi trường số',
+        lessons: 'Bài 9: An toàn thông tin trên Internet',
+        bullets: [
+          '<strong>Nguy cơ trên Internet:</strong> Nghiện mạng, tiếp xúc tin giả/nội dung xấu, lộ thông tin cá nhân, máy tính nhiễm virus, bị lừa đảo hoặc bắt nạt qua mạng.',
+          '<strong>5 Quy tắc vàng an toàn Internet (SGK):</strong> (1) <strong>GIỮ AN TOÀN</strong> (không lộ thông tin cá nhân); (2) <strong>KHÔNG GẶP GỠ</strong> (người lạ quen qua mạng); (3) <strong>ĐỪNG CHẤP NHẬN</strong> (thư/tin nhắn/nhóm lạ); (4) <strong>KIỂM TRA ĐỘ TIN CẬY</strong>; (5) <strong>HÃY NÓI RA</strong> (chia sẻ với bố mẹ, thầy cô).',
+          '<strong>Bảo vệ tài khoản:</strong> Đặt mật khẩu mạnh (dài, kết hợp chữ hoa, chữ thường, số, kí tự đặc biệt), không dùng chung và nhớ <strong>đăng xuất</strong> khi dùng máy công cộng.'
+        ],
+        tts: 'Chủ đề 4, An toàn thông tin trên Internet. Khi sử dụng Internet, em cần nhớ kỹ 5 quy tắc an toàn: Một, giữ an toàn thông tin cá nhân. Hai, không một mình gặp gỡ người chỉ quen qua mạng. Ba, đừng chấp nhận thư, tin nhắn hay lời mời vào nhóm từ người lạ. Bốn, kiểm tra độ tin cậy của thông tin. Năm, hãy nói ra với bố mẹ hoặc thầy cô khi gặp bắt nạt, lừa đảo.'
+      },
+      5: {
+        title: 'Chủ đề 5. Ứng dụng tin học',
+        lessons: 'Bài 10: Sơ đồ tư duy · Bài 11: Định dạng văn bản · Bài 12: Bảng · Bài 13: Tìm kiếm & Thay thế · Bài 14: Sổ lưu niệm',
+        bullets: [
+          '<strong>Sơ đồ tư duy (Tony Buzan):</strong> Gồm <em>Chủ đề chính</em> ở giữa toả ra các <em>Chủ đề nhánh</em>, dùng từ khoá, hình ảnh, màu sắc (phần mềm <em>MindMaple Lite</em>).',
+          '<strong>Định dạng đoạn (Home → Paragraph):</strong> Căn lề trái/giữa/phải/đều hai lề (Left, Center, Right, Justify), thụt lề (Indent), giãn dòng. Kết thúc đoạn nhấn <strong>Enter</strong>.',
+          '<strong>Định dạng trang (Page Layout → Page Setup):</strong> Hướng trang <em>Orientation</em> (Portrait/Landscape), lề trang <em>Margins</em>, khổ giấy <em>Size</em> (A4). In: <strong>File → Print</strong>.',
+          '<strong>Bảng &amp; Tìm kiếm/Thay thế:</strong> Tạo bảng ở <strong>Insert → Table</strong> (cô đọng, dễ so sánh). Tìm &amp; Thay thế ở <strong>Home → Editing → Find / Replace</strong> (nút <em>Replace</em> thay từng từ, <em>Replace All</em> thay tất cả).'
+        ],
+        tts: 'Chủ đề 5, Ứng dụng tin học. Sơ đồ tư duy giúp nhìn bức tranh tổng thể và ghi nhớ tốt hơn với chủ đề chính ở giữa và các chủ đề nhánh xung quanh. Trong Microsoft Word, định dạng đoạn nằm ở thẻ Home, nhóm Paragraph; định dạng trang nằm ở thẻ Page Layout, nhóm Page Setup; tạo bảng nằm ở thẻ Insert, chọn Table; còn Tìm kiếm và Thay thế nằm ở thẻ Home, nhóm Editing.'
+      },
+      6: {
+        title: 'Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính',
+        lessons: 'Bài 15: Thuật toán · Bài 16: Các cấu trúc điều khiển · Bài 17: Chương trình máy tính',
+        bullets: [
+          '<strong>Thuật toán:</strong> Dãy các chỉ dẫn rõ ràng, có trình tự từ <strong>Đầu vào</strong> (dữ liệu ban đầu) để nhận được <strong>Đầu ra</strong> (kết quả).',
+          '<strong>2 cách mô tả thuật toán:</strong> Liệt kê bằng ngôn ngữ tự nhiên &amp; <strong>Sơ đồ khối</strong> (Oval: Bắt đầu/Kết thúc; Bình hành: Vào/Ra; Chữ nhật: Xử lí; Hình thoi: Điều kiện; Mũi tên: Hướng thực hiện).',
+          '<strong>3 cấu trúc điều khiển:</strong> <em>Tuần tự</em> (làm lần lượt), <em>Rẽ nhánh</em> (dạng thiếu &amp; dạng đủ), <em>Lặp</em> (lặp nhiều lần, <strong>luôn có điều kiện kết thúc</strong>). Ba cấu trúc này <strong>đủ để mô tả mọi thuật toán</strong>.',
+          '<strong>Chương trình máy tính:</strong> Mô tả thuật toán để máy tính "hiểu" và thực hiện được (ví dụ ghép khối lệnh trong <strong>Scratch</strong>).'
+        ],
+        tts: 'Chủ đề 6, Giải quyết vấn đề với sự trợ giúp của máy tính. Thuật toán là dãy các chỉ dẫn rõ ràng, có trình tự đi từ đầu vào để giải quyết nhiệm vụ và cho ra đầu ra. Có hai cách mô tả thuật toán là liệt kê các bước và dùng sơ đồ khối. Ba cấu trúc điều khiển là tuần tự, rẽ nhánh và lặp đủ để mô tả mọi thuật toán. Khi viết thuật toán để máy tính hiểu và thực hiện được, chẳng hạn bằng Scratch, ta có chương trình máy tính.'
+      }
+    };
+
+    let currentMindMapId = 1;
+    function selectMindMapTopic(id) {
+      currentMindMapId = id;
+      document.querySelectorAll('.mm-node').forEach(n => n.classList.remove('selected'));
+      const node = document.getElementById('mm-' + id);
+      if (node) node.classList.add('selected');
+
+      const d = MINDMAP_DATA[id];
+      document.getElementById('mmDetailBox').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-600 text-white">Chủ đề ${id}</span>
+          <button type="button" onclick="switchTab('sim')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">🎮 Thử mô phỏng →</button>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold">${d.title}</h3>
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">${d.lessons}</div>
+        <ul class="space-y-2 text-xs sm:text-sm leading-relaxed pt-1">
+          ${d.bullets.map(b => `<li class="flex gap-2"><span class="text-sky-500 font-bold">•</span><span>${b}</span></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function speakCurrentTopic() {
+      const d = MINDMAP_DATA[currentMindMapId];
+      startTTS('mm-topic-' + currentMindMapId, d.title, d.tts);
+    }
+
+    /* =====================================================================
+     * 3. TAB 2 — MÔ PHỎNG 1: PIXEL 8x8 & ĐỔI ĐƠN VỊ
+     * ===================================================================== */
+    const PIXEL_PRESETS = {
+      A: [
+        '00011000',
+        '00111100',
+        '01100110',
+        '01111110',
+        '01100110',
+        '01100110',
+        '01100110',
+        '00000000'
+      ],
+      heart: [
+        '01100110',
+        '10011001',
+        '10000001',
+        '01000010',
+        '01000010',
+        '00100100',
+        '00011000',
+        '00000000'
+      ],
+      clear: Array(8).fill('00000000')
+    };
+
+    let pixelMatrix = [];
+    function loadPixelPreset(key) {
+      pixelMatrix = PIXEL_PRESETS[key].map(row => row.split('').map(Number));
+      renderPixelGrid();
+    }
+
+    function togglePixel(r, c) {
+      pixelMatrix[r][c] = pixelMatrix[r][c] ? 0 : 1;
+      renderPixelGrid();
+    }
+
+    function renderPixelGrid() {
+      const grid = document.getElementById('pixelGrid');
+      let html = '';
+      let ones = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const val = pixelMatrix[r][c];
+          ones += val;
+          html += `<button type="button" onclick="togglePixel(${r},${c})" aria-label="Hàng ${r+1} Cột ${c+1}: ${val}"
+            class="pixel-cell aspect-square rounded-md text-[10px] font-mono font-bold border ${val
+              ? 'bg-slate-900 dark:bg-sky-400 text-sky-300 dark:text-slate-950 border-slate-700'
+              : 'bg-white dark:bg-slate-900 text-slate-300 dark:text-slate-700 border-slate-300 dark:border-slate-700'}">${val}</button>`;
+        }
+      }
+      grid.innerHTML = html;
+      document.getElementById('bitLinesOutput').innerHTML = pixelMatrix
+        .map((row, idx) => `<div class="flex justify-between"><span class="text-slate-500">Dòng ${idx+1}:</span><span class="tracking-widest font-bold">${row.join('')}</span></div>`)
+        .join('');
+      document.getElementById('bitOnesCount').textContent = ones;
+    }
+
+    function formatNum(n) {
+      if (n === 0) return '0';
+      if (n >= 1000) return Math.round(n).toLocaleString('vi-VN');
+      if (n >= 1) return Number(n.toFixed(4)).toLocaleString('vi-VN');
+      return n.toExponential(2);
+    }
+
+    function updateUnitConverter() {
+      const val = parseFloat(document.getElementById('unitInputVal').value) || 0;
+      const unit = document.getElementById('unitInputType').value;
+      const powers = { B: 0, KB: 1, MB: 2, GB: 3, TB: 4 };
+      const bytes = val * Math.pow(1024, powers[unit]);
+      const rows = [
+        ['bit', bytes * 8],
+        ['Byte (B)', bytes],
+        ['Kilobyte (KB)', bytes / 1024],
+        ['Megabyte (MB)', bytes / Math.pow(1024, 2)],
+        ['Gigabyte (GB)', bytes / Math.pow(1024, 3)],
+        ['Terabyte (TB)', bytes / Math.pow(1024, 4)]
+      ];
+      document.getElementById('unitConvResults').innerHTML = rows
+        .map(([label, v]) => `<div class="flex justify-between gap-2"><span class="text-slate-500">${label}:</span><strong class="font-mono">${formatNum(v)}</strong></div>`)
+        .join('');
+    }
+
+    /* =====================================================================
+     * 4. TAB 2 — MÔ PHỎNG 2: MẠNG MÁY TÍNH & KIỂM TRA EMAIL
+     * ===================================================================== */
+    const NET_DEVICES = {
+      switch: { group: 'Thiết bị kết nối', color: 'text-indigo-700 dark:text-indigo-300', desc: '<strong>Bộ chuyển mạch (Switch):</strong> Nối các máy tính để bàn, máy chủ, máy in và bộ định tuyến lại với nhau qua đường truyền có dây.' },
+      router: { group: 'Thiết bị kết nối', color: 'text-amber-700 dark:text-amber-300', desc: '<strong>Bộ định tuyến không dây (Wireless Router):</strong> Chuyển hướng dữ liệu và phát sóng <strong>Wi-Fi</strong> để Laptop, Điện thoại kết nối không dây.' },
+      pc: { group: 'Thiết bị đầu cuối', color: 'text-sky-700 dark:text-sky-300', desc: '<strong>Máy tính để bàn:</strong> Điểm gửi và nhận thông tin của người dùng, nối có dây tới Switch.' },
+      server: { group: 'Thiết bị đầu cuối', color: 'text-sky-700 dark:text-sky-300', desc: '<strong>Máy chủ (Server):</strong> Máy tính cấu hình mạnh lưu trữ và cung cấp tài nguyên cho các máy khác trong mạng.' },
+      printer: { group: 'Thiết bị đầu cuối', color: 'text-sky-700 dark:text-sky-300', desc: '<strong>Máy in dùng chung:</strong> Minh hoạ lợi ích <em>chia sẻ thiết bị</em> — nhiều máy trong mạng cùng in trên 1 máy in duy nhất!' },
+      scanner: { group: 'Thiết bị đầu cuối', color: 'text-sky-700 dark:text-sky-300', desc: '<strong>Máy tính để bàn &amp; Máy quét:</strong> Thiết bị đầu cuối thu nhận hình ảnh từ giấy vào máy tính và chia sẻ qua mạng.' },
+      laptop: { group: 'Thiết bị đầu cuối', color: 'text-emerald-700 dark:text-emerald-300', desc: '<strong>Máy tính xách tay (Laptop):</strong> Kết nối <strong>không dây (Wi-Fi)</strong> tới Bộ định tuyến không dây, dễ mang đi khắp phòng.' },
+      phone: { group: 'Thiết bị đầu cuối', color: 'text-emerald-700 dark:text-emerald-300', desc: '<strong>Điện thoại thông minh:</strong> Thiết bị đầu cuối có khả năng xử lí thông tin, kết nối không dây linh hoạt.' }
+    };
+
+    function inspectNetDevice(key) {
+      const info = NET_DEVICES[key];
+      document.getElementById('netInfoBox').innerHTML = `
+        <div class="font-extrabold ${info.color} mb-1">📌 Phân loại: ${info.group}</div>
+        <div>${info.desc}</div>
+      `;
+    }
+
+    function setEmailSample(val) {
+      document.getElementById('emailTestInput').value = val;
+      checkEmailAddress();
+    }
+
+    function checkEmailAddress() {
+      const raw = document.getElementById('emailTestInput').value.trim();
+      const box = document.getElementById('emailCheckResult');
+      if (!raw) {
+        box.className = 'rounded-xl p-3 text-xs border border-slate-200 dark:border-slate-700';
+        box.innerHTML = 'Nhập một địa chỉ thư điện tử để phân tích.';
+        return;
+      }
+      const hasSpace = /\s/.test(raw);
+      const parts = raw.split('@');
+      const validDomain = parts.length === 2 && /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(parts[1]);
+      const validUser = parts.length === 2 && /^[a-zA-Z0-9._-]+$/.test(parts[0]);
+
+      if (!hasSpace && parts.length === 2 && validUser && validDomain) {
+        box.className = 'rounded-xl p-3 text-xs space-y-2 border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30';
+        box.innerHTML = `
+          <div class="font-extrabold text-emerald-700 dark:text-emerald-300">✅ Địa chỉ thư điện tử HỢP LỆ!</div>
+          <div class="flex flex-wrap items-center gap-1 font-mono text-sm">
+            <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 font-bold">${parts[0]}</span>
+            <span class="font-extrabold">@</span>
+            <span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold">${parts[1]}</span>
+          </div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-300">
+            • <strong class="text-sky-600 dark:text-sky-400">Tên đăng nhập:</strong> <code>${parts[0]}</code><br/>
+            • <strong>Kí tự bắt buộc:</strong> <code>@</code><br/>
+            • <strong class="text-rose-600 dark:text-rose-400">Địa chỉ máy chủ thư điện tử:</strong> <code>${parts[1]}</code>
+          </div>
+        `;
+      } else {
+        let reason = 'Sai cấu trúc chuẩn.';
+        if (hasSpace) reason = 'Địa chỉ thư điện tử KHÔNG được chứa khoảng trắng (dấu cách)!';
+        else if (parts.length !== 2) reason = 'Thiếu kí tự bắt buộc "@" (hoặc có nhiều hơn 1 dấu "@")!';
+        else if (!validUser) reason = 'Tên đăng nhập trước "@" chứa kí tự không hợp lệ (hoặc bị bỏ trống)!';
+        else if (!validDomain) reason = 'Địa chỉ máy chủ sau "@" chưa đúng dạng tên miền (VD: gmail.com, yahoo.com)!';
+
+        box.className = 'rounded-xl p-3 text-xs space-y-1 border border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30';
+        box.innerHTML = `<div class="font-extrabold text-rose-700 dark:text-rose-300">❌ Địa chỉ KHÔNG hợp lệ!</div><div>${reason}</div>`;
+      }
+    }
+
+    /* =====================================================================
+     * 5. TAB 2 — MÔ PHỎNG 3: WORD PARAGRAPH & FIND/REPLACE
+     * ===================================================================== */
+    const WORD_DEFAULT_PARAS = [
+      'Nguyên liệu làm kem sữa chua dưa hấu: 250 g dưa hấu chín ngọt, 100 g sữa chua và 1 thìa cà phê mật ong.',
+      'Bước 1: Cho dưa hấu vào tô to rồi dùng nĩa nghiền nát dưa hấu thật mịn. Bước 2: Trộn đều sữa chua và mật ong vào tô hỗn hợp.',
+      'Bước 3: Đổ hỗn hợp vào 4 khuôn làm kem, đặt vào ngăn đá tủ lạnh ít nhất 4 tiếng rồi lấy kem sữa chua dưa hấu ra thưởng thức cùng An, Minh, Khoa!'
+    ];
+    let wordParas = WORD_DEFAULT_PARAS.slice();
+    let wordAlign = 'justify';
+
+    function setWordAlign(align) {
+      wordAlign = align;
+      const map = { left: 'text-left', center: 'text-center', right: 'text-right', justify: 'text-justify' };
+      const body = document.getElementById('wordDocBody');
+      body.className = 'space-y-2 ' + map[align];
+      document.querySelectorAll('.word-align-btn').forEach(btn => {
+        const active = btn.getAttribute('onclick').includes("'" + align + "'");
+        btn.className = active
+          ? 'word-align-btn px-2 py-2 rounded-xl text-xs font-bold border border-sky-500 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300'
+          : 'word-align-btn px-2 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800';
+      });
+    }
+
+    function setWordOrientation(orient) {
+      const box = document.getElementById('wordPageBox');
+      const pBtn = document.getElementById('orientPortraitBtn');
+      const lBtn = document.getElementById('orientLandscapeBtn');
+      if (orient === 'landscape') {
+        box.classList.remove('max-w-[380px]');
+        box.classList.add('max-w-[560px]');
+        lBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold border border-sky-500 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300';
+        pBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800';
+      } else {
+        box.classList.remove('max-w-[560px]');
+        box.classList.add('max-w-[380px]');
+        pBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold border border-sky-500 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300';
+        lBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800';
+      }
+    }
+
+    function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function renderWordPreview() {
+      const findTerm = document.getElementById('wordFindInput').value.trim();
+      let count = 0;
+      const body = document.getElementById('wordDocBody');
+      body.innerHTML = wordParas.map(p => {
+        if (!findTerm) return `<p>${p}</p>`;
+        const re = new RegExp(escapeRegExp(findTerm), 'gi');
+        const highlighted = p.replace(re, m => { count++; return `<mark class="bg-amber-300 text-slate-900 px-0.5 rounded font-bold">${m}</mark>`; });
+        return `<p>${highlighted}</p>`;
+      }).join('');
+      document.getElementById('wordMatchCount').textContent = findTerm ? `Tìm thấy: ${count} cụm từ` : '';
+    }
+
+    function applyWordReplaceAll() {
+      const findTerm = document.getElementById('wordFindInput').value.trim();
+      const repl = document.getElementById('wordReplaceInput').value;
+      if (!findTerm) return;
+      const re = new RegExp(escapeRegExp(findTerm), 'gi');
+      wordParas = wordParas.map(p => p.replace(re, repl));
+      document.getElementById('wordFindInput').value = repl;
+      renderWordPreview();
+    }
+
+    function resetWordSample() {
+      wordParas = WORD_DEFAULT_PARAS.slice();
+      document.getElementById('wordFindInput').value = 'dưa hấu';
+      document.getElementById('wordReplaceInput').value = 'xoài';
+      renderWordPreview();
+    }
+
+    /* =====================================================================
+     * 6. TAB 2 — MÔ PHỎNG 4: SƠ ĐỒ KHỐI (FLOWCHART) & SCRATCH
+     * ===================================================================== */
+    let flowMode = 'seq';
+    let flowStepIdx = -1;
+    let flowStepsList = [];
+
+    function selectFlowMode(mode) {
+      flowMode = mode;
+      document.querySelectorAll('.flow-mode-btn').forEach(b => {
+        const active = b.getAttribute('data-flow') === mode;
+        b.className = active
+          ? 'flow-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white'
+          : 'flow-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+      });
+      renderFlowControls();
+      renderFlowSvgAndScratch();
+      resetFlowchart();
+    }
+
+    function renderFlowControls() {
+      const box = document.getElementById('flowControlsBox');
+      if (flowMode === 'seq') {
+        box.innerHTML = `
+          <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Cấu trúc Tuần tự · Tính trung bình cộng 2 số (Bài 15)</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="text-[11px] font-semibold">Số a:</label><input id="flA" type="number" value="8" onchange="resetFlowchart()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold"/></div>
+            <div><label class="text-[11px] font-semibold">Số b:</label><input id="flB" type="number" value="10" onchange="resetFlowchart()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold"/></div>
+          </div>`;
+      } else if (flowMode === 'branch') {
+        box.innerHTML = `
+          <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Cấu trúc Rẽ nhánh dạng đủ · Xếp loại điểm (Bài 16)</div>
+          <div><label class="text-[11px] font-semibold">Nhập điểm kiểm tra (0–10):</label>
+          <input id="flScore" type="number" min="0" max="10" value="9" onchange="resetFlowchart()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold"/></div>`;
+      } else {
+        box.innerHTML = `
+          <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Cấu trúc Lặp · Rô-bốt đi N bước (Bài 16–17)</div>
+          <div><label class="text-[11px] font-semibold">Số lần lặp N (1–4):</label>
+          <input id="flN" type="number" min="1" max="4" value="3" onchange="resetFlowchart()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold"/></div>`;
+      }
+    }
+
+    function renderFlowSvgAndScratch() {
+      const svgBox = document.getElementById('flowSvgContainer');
+      const scrBox = document.getElementById('flowScratchBox');
+
+      if (flowMode === 'seq') {
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 320 340" class="w-full h-auto">
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
+            <line x1="160" y1="42" x2="160" y2="66" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="160" y1="106" x2="160" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="160" y1="168" x2="160" y2="190" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="160" y1="230" x2="160" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="160" y1="292" x2="160" y2="306" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+            <ellipse id="fn-start" cx="160" cy="24" rx="64" ry="18" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+            <text x="160" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">Bắt đầu</text>
+
+            <polygon id="fn-in" points="76,68 264,68 244,106 56,106" fill="#5eead4" stroke="#0d9488" stroke-width="2"/>
+            <text x="160" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Nhập a, b (Đầu vào)</text>
+
+            <rect id="fn-sum" x="62" y="130" width="196" height="38" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="160" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">Tổng ← a + b</text>
+
+            <rect id="fn-avg" x="62" y="192" width="196" height="38" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="160" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">TBC ← Tổng : 2</text>
+
+            <polygon id="fn-out" points="76,254 264,254 244,292 56,292" fill="#5eead4" stroke="#0d9488" stroke-width="2"/>
+            <text x="160" y="277" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Thông báo TBC (Đầu ra)</text>
+
+            <ellipse id="fn-end" cx="160" cy="322" rx="64" ry="16" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+            <text x="160" y="326" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">Kết thúc</text>
+          </svg>`;
+        scrBox.innerHTML = `
+          <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">🐱 Khối lệnh Scratch tương ứng:</div>
+          <div class="space-y-1 text-[11px] font-bold text-white">
+            <div class="px-2.5 py-1.5 rounded-t-xl rounded-b bg-amber-500">🚩 Khi bấm vào lá cờ xanh</div>
+            <div class="px-2.5 py-1.5 rounded bg-orange-500">Đặt Tổng thành (a + b)</div>
+            <div class="px-2.5 py-1.5 rounded bg-orange-500">Đặt TBC thành (Tổng / 2)</div>
+            <div class="px-2.5 py-1.5 rounded bg-purple-600">Nói (TBC) trong 2 giây</div>
+          </div>`;
+      } else if (flowMode === 'branch') {
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 340 315" class="w-full h-auto">
+            <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
+            <line x1="170" y1="38" x2="170" y2="58" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>
+            <line x1="170" y1="96" x2="170" y2="114" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>
+            <polyline points="110,148 75,148 75,192" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arr2)"/>
+            <polyline points="230,148 265,148 265,192" fill="none" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr2)"/>
+            <polyline points="75,232 75,260 170,260 170,275" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>
+            <polyline points="265,232 265,260 170,260" fill="none" stroke="#64748b" stroke-width="2"/>
+
+            <ellipse id="fn-start" cx="170" cy="20" rx="58" ry="16" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+            <text x="170" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Bắt đầu</text>
+
+            <polygon id="fn-in" points="95,60 265,60 245,96 75,96" fill="#5eead4" stroke="#0d9488" stroke-width="2"/>
+            <text x="170" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">Nhập Điểm</text>
+
+            <polygon id="fn-cond" points="170,116 232,148 170,180 108,148" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+            <text x="170" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">Điểm ≥ 5?</text>
+            <text x="72" y="142" font-size="10.5" font-weight="800" fill="#059669">Đúng</text>
+            <text x="242" y="142" font-size="10.5" font-weight="800" fill="#e11d48">Sai</text>
+
+            <rect id="fn-yes" x="16" y="194" width="118" height="38" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="75" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Báo "Đạt! 🎉"</text>
+
+            <rect id="fn-no" x="206" y="194" width="118" height="38" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="265" y="217" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Báo "Cố gắng!"</text>
+
+            <ellipse id="fn-end" cx="170" cy="294" rx="58" ry="16" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+            <text x="170" y="298" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Kết thúc</text>
+          </svg>`;
+        scrBox.innerHTML = `
+          <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">🐱 Khối lệnh Scratch (Rẽ nhánh đủ):</div>
+          <div class="space-y-1 text-[11px] font-bold text-white">
+            <div class="px-2.5 py-1.5 rounded-t-xl bg-amber-500">Nếu &lt;Điểm ≥ 5&gt; thì</div>
+            <div class="ml-3 px-2.5 py-1 rounded bg-purple-600">Nói "Đạt!"</div>
+            <div class="px-2.5 py-1 bg-amber-500">Nếu không thì</div>
+            <div class="ml-3 px-2.5 py-1 rounded bg-purple-600">Nói "Cố gắng!"</div>
+            <div class="px-2.5 py-1 rounded-b-xl bg-amber-500">Hết khối Nếu</div>
+          </div>`;
+      } else {
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 340 315" class="w-full h-auto">
+            <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
+            <line x1="160" y1="36" x2="160" y2="54" stroke="#64748b" stroke-width="2" marker-end="url(#arr3)"/>
+            <line x1="160" y1="90" x2="160" y2="112" stroke="#64748b" stroke-width="2" marker-end="url(#arr3)"/>
+            <line x1="160" y1="180" x2="160" y2="206" stroke="#10b981" stroke-width="2" marker-end="url(#arr3)"/>
+            <polyline points="160,246 160,264 42,264 42,102 154,102" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arr3)"/>
+            <polyline points="232,146 286,146 286,274" fill="none" stroke="#f43f5e" stroke-width="2" marker-end="url(#arr3)"/>
+
+            <ellipse id="fn-start" cx="160" cy="18" rx="56" ry="15" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+            <text x="160" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Bắt đầu</text>
+
+            <rect id="fn-init" x="92" y="56" width="136" height="34" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="160" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">đếm ← 0</text>
+
+            <polygon id="fn-cond" points="160,114 232,146 160,178 88,146" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+            <text x="160" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">đếm &lt; N?</text>
+            <text x="168" y="196" font-size="10.5" font-weight="800" fill="#059669">Đúng</text>
+            <text x="244" y="140" font-size="10.5" font-weight="800" fill="#e11d48">Sai</text>
+
+            <rect id="fn-body" x="78" y="208" width="164" height="38" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <text x="160" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Đi 1 bước · đếm ← đếm+1</text>
+
+            <ellipse id="fn-end" cx="286" cy="292" rx="46" ry="15" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+            <text x="286" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Kết thúc</text>
+          </svg>`;
+        scrBox.innerHTML = `
+          <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">🐱 Khối lệnh Scratch (Lặp):</div>
+          <div class="space-y-1 text-[11px] font-bold text-white">
+            <div class="px-2.5 py-1.5 rounded-t-xl bg-amber-500">Lặp lại (N) lần</div>
+            <div class="ml-3 px-2.5 py-1.5 rounded bg-sky-600">Di chuyển 50 bước</div>
+            <div class="ml-3 px-2.5 py-1.5 rounded bg-sky-600">Xoay phải 90 độ</div>
+            <div class="px-2.5 py-1 rounded-b-xl bg-amber-500">Hết vòng lặp</div>
+          </div>`;
+      }
+    }
+
+    function buildFlowSteps() {
+      if (flowMode === 'seq') {
+        const a = parseFloat(document.getElementById('flA')?.value) || 0;
+        const b = parseFloat(document.getElementById('flB')?.value) || 0;
+        const sum = a + b;
+        const avg = sum / 2;
+        return [
+          { node: 'fn-start', msg: '① Bắt đầu thuật toán Tuần tự.' },
+          { node: 'fn-in', msg: `② Nhận đầu vào: a = ${a}, b = ${b}.` },
+          { node: 'fn-sum', msg: `③ Xử lí: Tổng ← ${a} + ${b} = ${sum}.` },
+          { node: 'fn-avg', msg: `④ Xử lí: TBC ← ${sum} : 2 = ${avg}.` },
+          { node: 'fn-out', msg: `⑤ Xuất đầu ra: Trung bình cộng = ${avg}.` },
+          { node: 'fn-end', msg: '⑥ Kết thúc thuật toán!' }
+        ];
+      } else if (flowMode === 'branch') {
+        const s = parseFloat(document.getElementById('flScore')?.value) || 0;
+        const pass = s >= 5;
+        return [
+          { node: 'fn-start', msg: '① Bắt đầu thuật toán Rẽ nhánh dạng đủ.' },
+          { node: 'fn-in', msg: `② Nhập đầu vào: Điểm = ${s}.` },
+          { node: 'fn-cond', msg: `③ Kiểm tra điều kiện (Điểm ≥ 5): ${s} ≥ 5 là ${pass ? 'ĐÚNG → rẽ trái' : 'SAI → rẽ phải'}.` },
+          pass
+            ? { node: 'fn-yes', msg: '④ Thực hiện nhánh Đúng: Thông báo "Đạt! 🎉".' }
+            : { node: 'fn-no', msg: '④ Thực hiện nhánh Sai: Thông báo "Cố gắng!".' },
+          { node: 'fn-end', msg: '⑤ Kết thúc thuật toán!' }
+        ];
+      } else {
+        const n = Math.min(4, Math.max(1, parseInt(document.getElementById('flN')?.value, 10) || 3));
+        const steps = [
+          { node: 'fn-start', msg: '① Bắt đầu thuật toán Cấu trúc Lặp.' },
+          { node: 'fn-init', msg: `② Khởi tạo: đếm ← 0 (mục tiêu N = ${n}).` }
+        ];
+        for (let i = 0; i < n; i++) {
+          steps.push({ node: 'fn-cond', msg: `• Kiểm tra điều kiện: ${i} < ${n} → ĐÚNG (vào vòng lặp ${i+1}).` });
+          steps.push({ node: 'fn-body', msg: `• Thực hiện lệnh: Rô-bốt đi bước thứ ${i+1} → đếm = ${i+1}.` });
+        }
+        steps.push({ node: 'fn-cond', msg: `• Kiểm tra điều kiện: ${n} < ${n} → SAI (thoát vòng lặp!).` });
+        steps.push({ node: 'fn-end', msg: `✅ Kết thúc sau đúng ${n} bước lặp!` });
+        return steps;
+      }
+    }
+
+    function resetFlowchart() {
+      flowStepsList = buildFlowSteps();
+      flowStepIdx = -1;
+      document.querySelectorAll('#flowSvgContainer .flow-active').forEach(el => el.classList.remove('flow-active'));
+      document.getElementById('flowLogBox').innerHTML = '<div class="text-slate-400">👉 Bấm "▶ Chạy bước tiếp theo" để xem máy tính đi qua từng khối SVG...</div>';
+    }
+
+    function stepFlowchart() {
+      if (flowStepIdx >= flowStepsList.length - 1) {
+        resetFlowchart();
+      }
+      flowStepIdx++;
+      const step = flowStepsList[flowStepIdx];
+      document.querySelectorAll('#flowSvgContainer .flow-active').forEach(el => el.classList.remove('flow-active'));
+      const el = document.getElementById(step.node);
+      if (el) el.classList.add('flow-active');
+      const log = document.getElementById('flowLogBox');
+      if (flowStepIdx === 0) log.innerHTML = '';
+      log.innerHTML += `<div>${step.msg}</div>`;
+    }
+
+    /* =====================================================================
+     * 7. TAB 3: 16 FLASHCARD TƯƠNG TÁC
+     * ===================================================================== */
+    const FLASHCARDS = [
+      { g: '1', tag: 'CĐ 1 · Bài 1', q: 'Phân biệt Thông tin, Dữ liệu và Vật mang tin?', a: 'Thông tin là hiểu biết; Dữ liệu là thông tin ghi lên vật mang tin (số, chữ, ảnh, âm thanh); Vật mang tin là phương tiện lưu/truyền (giấy, thẻ nhớ, đĩa...).' },
+      { g: '1', tag: 'CĐ 1 · Bài 2', q: '4 hoạt động xử lí thông tin là gì?', a: 'Thu nhận thông tin → Lưu trữ thông tin → Xử lí thông tin → Truyền thông tin.' },
+      { g: '1', tag: 'CĐ 1 · Bài 3', q: 'Bit và Byte khác nhau thế nào?', a: 'Bit (0 hoặc 1) là đơn vị nhỏ nhất trong lưu trữ thông tin. 1 Byte = 8 bit liên tục.' },
+      { g: '1', tag: 'CĐ 1 · Bài 3', q: '1 KB, 1 MB, 1 GB, 1 TB bằng bao nhiêu?', a: '1 KB = 1024 B (≈1 nghìn B); 1 MB = 1024 KB (≈1 triệu B); 1 GB = 1024 MB (≈1 tỉ B); 1 TB = 1024 GB (≈1 nghìn tỉ B).' },
+      { g: '1', tag: 'CĐ 2 · Bài 4', q: 'Mạng máy tính gồm 3 thành phần chính nào?', a: '1) Các thiết bị đầu cuối; 2) Các thiết bị kết nối (đường truyền, Hub, Switch, Router...); 3) Phần mềm mạng.' },
+      { g: '1', tag: 'CĐ 2 · Bài 5', q: '4 đặc điểm chính của Internet là gì?', a: 'Tính toàn cầu, Tính tương tác, Tính dễ tiếp cận, và Tính không chủ sở hữu.' },
+      { g: '3', tag: 'CĐ 3 · Bài 6', q: 'Trang siêu văn bản (Hypertext) là gì?', a: 'Trang văn bản đặc biệt tích hợp nhiều dạng dữ liệu (chữ, ảnh, âm thanh, video...) và chứa các siêu liên kết.' },
+      { g: '3', tag: 'CĐ 3 · Bài 6', q: 'Trang chủ (Homepage) và WWW là gì?', a: 'Trang chủ là trang mở đầu tiên khi vào website (địa chỉ trang chủ là địa chỉ website). WWW là mạng thông tin toàn cầu liên kết các website.' },
+      { g: '3', tag: 'CĐ 3 · Bài 7', q: 'Từ khoá tìm kiếm & cách tìm chính xác cụm từ?', a: 'Từ khoá là từ/cụm từ đặc trưng cho nội dung cần tìm. Muốn tìm chính xác cụm từ, hãy đặt trong dấu ngoặc kép "...".' },
+      { g: '3', tag: 'CĐ 3 · Bài 8', q: 'Cấu trúc địa chỉ thư điện tử chuẩn?', a: '<tên đăng nhập>@<địa chỉ máy chủ thư điện tử> (không dấu cách, duy nhất trên toàn cầu, VD: an6a03@gmail.com).' },
+      { g: '3', tag: 'CĐ 4 · Bài 9', q: 'Kể tên 5 quy tắc an toàn khi dùng Internet?', a: '1) Giữ an toàn; 2) Không gặp gỡ; 3) Đừng chấp nhận; 4) Kiểm tra độ tin cậy; 5) Hãy nói ra.' },
+      { g: '5', tag: 'CĐ 5 · Bài 10', q: 'Sơ đồ tư duy gồm những thành phần nào?', a: 'Chủ đề chính ở trung tâm, các chủ đề nhánh toả ra xung quanh, từ khoá ngắn gọn, hình ảnh minh hoạ, màu sắc và đường nối.' },
+      { g: '5', tag: 'CĐ 5 · Bài 11', q: 'Định dạng đoạn & định dạng trang ở thẻ nào của Word?', a: 'Định dạng đoạn: Home → Paragraph. Định dạng trang (Margins, Orientation, Size): Page Layout → Page Setup. In: File → Print.' },
+      { g: '5', tag: 'CĐ 5 · Bài 12–13', q: 'Lệnh Tạo bảng & Tìm kiếm – Thay thế ở đâu?', a: 'Tạo bảng: Insert → Table. Tìm kiếm & Thay thế: Home → Editing → Find / Replace (Replace thay từng từ, Replace All thay tất cả).' },
+      { g: '5', tag: 'CĐ 6 · Bài 15', q: 'Quy ước 4 hình trong Sơ đồ khối thuật toán?', a: 'Oval hồng: Bắt đầu/Kết thúc; Bình hành xanh ngọc: Đầu vào/Đầu ra; Chữ nhật vàng: Bước xử lí; Hình thoi xanh lá: Kiểm tra điều kiện.' },
+      { g: '5', tag: 'CĐ 6 · Bài 16–17', q: '3 cấu trúc điều khiển & Chương trình máy tính?', a: 'Tuần tự, Rẽ nhánh (thiếu/đủ), Lặp (luôn có điều kiện kết thúc) — đủ mô tả mọi thuật toán. Chương trình là mô tả thuật toán để máy tính hiểu và thực hiện được.' }
+    ];
+
+    function renderFlashcards(filterGroup) {
+      const list = filterGroup === 'all' ? FLASHCARDS : FLASHCARDS.filter(f => f.g === filterGroup);
+      document.getElementById('flashcardsGrid').innerHTML = list.map((fc, idx) => `
+        <div class="flashcard h-52" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="flashcard-face rounded-2xl p-4 bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">${fc.tag}</span>
+                <span class="text-[11px] text-slate-400">Chạm lật ↻</span>
+              </div>
+              <div class="font-bold text-sm leading-snug text-center">${fc.q}</div>
+              <div class="text-center text-[11px] text-sky-600 dark:text-sky-400 font-semibold">Xem đáp án chuẩn SGK</div>
+            </div>
+            <div class="flashcard-face flashcard-back rounded-2xl p-4 bg-gradient-to-br from-sky-600 to-indigo-600 text-white shadow-md flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold bg-white/20 px-2 py-0.5 rounded-lg">Đáp án chuẩn</span>
+                <button type="button" onclick="event.stopPropagation(); startTTS('fc-${idx}', '${fc.tag}', '${fc.q.replace(/'/g, '')} Trả lời: ${fc.a.replace(/'/g, '')}')"
+                  class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold">🔊 Nghe</button>
+              </div>
+              <div class="text-xs leading-relaxed font-medium">${fc.a}</div>
+              <div class="text-[10px] text-sky-100 text-right">Chạm để lật lại ↺</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('fcFilters').addEventListener('click', function (e) {
+      const btn = e.target.closest('.fc-filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.fc-filter-btn').forEach(b => {
+        b.className = 'fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700';
+      });
+      btn.className = 'fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white';
+      renderFlashcards(btn.getAttribute('data-fc'));
+    });
+
+    /* =====================================================================
+     * 8. TAB 4: 9 CÂU TỰ LUẬN ĂN ĐIỂM 9–10
+     * ===================================================================== */
+    const ESSAYS = [
+      {
+        tag: 'Chủ đề 1 · Bài 1',
+        q: 'Câu 1. Khi đi qua ngã tư, Minh nhìn thấy đèn giao thông chuyển màu xanh và biết có thể qua đường an toàn. Hãy chỉ rõ đâu là Thông tin, Dữ liệu và Vật mang tin.',
+        hint: 'Vật mang tin = vật chứa/phát tín hiệu; Dữ liệu = thứ giác quan nhìn thấy; Thông tin = điều bộ não hiểu ra.',
+        ans: [
+          '<strong>Vật mang tin:</strong> Đèn giao thông (0,25 đ).',
+          '<strong>Dữ liệu:</strong> Tín hiệu đèn màu xanh và hình ảnh các xe chiều đèn đỏ đã dừng lại (0,25 đ).',
+          '<strong>Thông tin:</strong> Hiểu biết "có thể qua đường an toàn" giúp Minh quyết định sang đường (0,5 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 1 · Bài 3',
+        q: 'Câu 2. Một bức ảnh chụp có dung lượng khoảng 12 MB. Hỏi một thẻ nhớ 16 GB có thể chứa tối đa bao nhiêu bức ảnh như vậy? (Bài tập Luyện tập SGK tr.15)',
+        hint: 'Đổi 16 GB sang MB theo công thức 1 GB = 1024 MB, sau đó chia cho 12 và lấy phần nguyên.',
+        ans: [
+          'Đổi đơn vị: <code>16 GB = 16 × 1024 MB = 16 384 MB</code> (0,5 đ).',
+          'Số bức ảnh chứa được: <code>16 384 : 12 = 1 365,33...</code> (0,25 đ).',
+          'Kết luận: Thẻ nhớ 16 GB chứa được tối đa <strong>1 365 bức ảnh</strong> (0,25 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 2 · Bài 4',
+        q: 'Câu 3. Kể tên 3 thành phần chính của mạng máy tính và nêu 3 ưu điểm khiến kết nối không dây (Wi-Fi) thuận tiện hơn kết nối có dây.',
+        hint: 'Nhớ 3 nhóm: đầu cuối – kết nối – phần mềm. Ưu điểm Wi-Fi gắn với điện thoại, lắp đặt, sân bay/trường học.',
+        ans: [
+          '<strong>3 thành phần mạng:</strong> Thiết bị đầu cuối, Thiết bị kết nối, Phần mềm mạng (0,5 đ).',
+          '<strong>3 ưu điểm kết nối không dây:</strong> (1) Linh hoạt thay đổi vị trí khi dùng điện thoại/laptop; (2) Lắp đặt, mở rộng dễ dàng không cần đi dây hay khoan tường; (3) Hạn chế hỏng do đứt dây, phủ sóng rộng ở nơi công cộng (0,5 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 3 · Bài 6–7',
+        q: 'Câu 4. Phân biệt Trình duyệt và Máy tìm kiếm. Muốn tìm chính xác cụm từ "di tích lịch sử Hà Nội" trên Google em cần nhập thế nào?',
+        hint: 'Một bên là phần mềm cài trên máy để mở trang web, một bên là hệ thống web hỗ trợ tra cứu theo từ khoá.',
+        ans: [
+          '<strong>Trình duyệt</strong> (Chrome, Edge, Firefox...) là phần mềm giúp truy cập và xem các trang web trên Internet (0,35 đ).',
+          '<strong>Máy tìm kiếm</strong> (Google, Bing...) là hệ thống phần mềm hỗ trợ người dùng tìm thông tin trên Internet theo từ khoá (0,35 đ).',
+          'Để tìm chính xác cụm từ, đặt cụm từ trong dấu ngoặc kép: <code>"di tích lịch sử Hà Nội"</code> (0,3 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 3 · Bài 8',
+        q: 'Câu 5. Phân tích các thành phần của địa chỉ thư điện tử <code>haiha1704200@gmail.com</code> và nêu 2 ưu điểm, 2 nhược điểm của dịch vụ thư điện tử.',
+        hint: 'Tách thành 3 phần quanh kí tự "@". Nhớ so sánh với thư giấy truyền thống.',
+        ans: [
+          '<strong>Phân tích:</strong> <code>haiha1704200</code> là tên đăng nhập; <code>@</code> là kí tự bắt buộc; <code>gmail.com</code> là địa chỉ máy chủ thư điện tử (0,4 đ).',
+          '<strong>Ưu điểm:</strong> Gửi nhận nhanh, chi phí thấp/miễn phí, gửi cùng lúc nhiều người, đính kèm tệp, dễ lưu trữ (0,3 đ).',
+          '<strong>Nhược điểm:</strong> Phải có thiết bị kết nối mạng; có thể bị làm phiền bởi thư rác, virus hoặc thư giả mạo lừa đảo (0,3 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 4 · Bài 9',
+        q: 'Câu 6. Một người lạ quen qua trò chơi trực tuyến nhắn tin xin địa chỉ nhà và rủ em đi gặp mặt riêng để tặng quà. Em sẽ xử lí thế nào theo 5 quy tắc an toàn Internet?',
+        hint: 'Áp dụng trực tiếp 3 quy tắc: Giữ an toàn, Không gặp gỡ, Hãy nói ra.',
+        ans: [
+          '<strong>Giữ an toàn:</strong> Tuyệt đối không cung cấp địa chỉ nhà, số điện thoại hay thông tin cá nhân/gia đình (0,35 đ).',
+          '<strong>Không gặp gỡ &amp; Đừng chấp nhận:</strong> Từ chối lời mời gặp mặt riêng và không nhận quà/đường link lạ từ người chỉ quen qua mạng (0,35 đ).',
+          '<strong>Hãy nói ra:</strong> Báo ngay cho bố mẹ, người lớn trong gia đình hoặc thầy cô giáo biết để được hỗ trợ và chặn tài khoản đó (0,3 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 5 · Bài 10 & 12',
+        q: 'Câu 7. Nêu 3 lợi ích của Sơ đồ tư duy và cho biết vì sao ta nên trình bày thời khoá biểu hoặc bảng điểm ở dạng bảng?',
+        hint: 'Sơ đồ tư duy gắn với khả năng ghi nhớ hình ảnh của bộ não; Bảng gắn với tính cô đọng, dễ so sánh.',
+        ans: [
+          '<strong>3 lợi ích Sơ đồ tư duy:</strong> Giúp nhìn thấy bức tranh tổng thể, dễ dàng ghi nhớ nhờ hình ảnh/từ khoá, thúc đẩy tư duy và sáng tạo, tiết kiệm thời gian (0,5 đ).',
+          '<strong>Ưu điểm trình bày dạng bảng:</strong> Thông tin cô đọng, ngắn gọn, có cấu trúc hàng–cột rõ ràng giúp dễ tìm kiếm, dễ theo dõi và dễ so sánh số liệu (0,5 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 5 · Bài 13',
+        q: 'Câu 8. Trình bày các bước sử dụng công cụ Tìm kiếm và Thay thế trong Microsoft Word để đổi toàn bộ cụm từ "dưa hấu" thành "xoài".',
+        hint: 'Thẻ Home → nhóm Editing → Replace → nhập 2 ô Find what / Replace with → chọn nút thay tất cả.',
+        ans: [
+          '<strong>Bước 1:</strong> Nháy chuột vào thẻ <strong>Home</strong>, trong nhóm lệnh <strong>Editing</strong> chọn <strong>Replace</strong> để mở hộp thoại Find and Replace (0,25 đ).',
+          '<strong>Bước 2:</strong> Tại ô <strong>Find what</strong>, gõ cụm từ cần tìm <code>dưa hấu</code> (0,25 đ).',
+          '<strong>Bước 3:</strong> Tại ô <strong>Replace with</strong>, gõ từ thay thế <code>xoài</code> (0,25 đ).',
+          '<strong>Bước 4:</strong> Nháy nút <strong>Replace All</strong> để thay thế tất cả các từ tìm thấy trong toàn bộ văn bản (0,25 đ).'
+        ]
+      },
+      {
+        tag: 'Chủ đề 6 · Bài 15–16',
+        q: 'Câu 9. Xác định Đầu vào, Đầu ra và liệt kê các bước của thuật toán tính trung bình cộng của hai số a, b. Cho biết thuật toán đó dùng cấu trúc điều khiển nào?',
+        hint: 'Dữ liệu ban đầu là a và b; các bước thực hiện nối tiếp nhau từ trên xuống dưới không rẽ nhánh hay lặp.',
+        ans: [
+          '<strong>Đầu vào:</strong> Hai số <code>a</code> và <code>b</code>. <strong>Đầu ra:</strong> Giá trị trung bình cộng của <code>a</code> và <code>b</code> (0,3 đ).',
+          '<strong>Liệt kê các bước:</strong> Bước 1: Nhập giá trị a, b; Bước 2: Tính <code>Tổng ← a + b</code>; Bước 3: Tính <code>Trung bình cộng ← Tổng : 2</code>; Bước 4: Thông báo kết quả trung bình cộng (0,5 đ).',
+          '<strong>Cấu trúc điều khiển:</strong> Sử dụng <strong>cấu trúc tuần tự</strong> (0,2 đ).'
+        ]
+      }
+    ];
+
+    function renderEssays() {
+      document.getElementById('essayList').innerHTML = ESSAYS.map((e, i) => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">${e.tag}</span>
+            <button type="button" onclick="startTTS('essay-${i}', 'Đáp án ${e.tag}', '${e.q.replace(/<[^>]+>/g,'')} Đáp án mẫu: ${e.ans.join(' ').replace(/<[^>]+>/g,'')}')"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 transition">🔊 Nghe đáp án</button>
+          </div>
+          <h3 class="font-bold text-sm sm:text-base leading-snug">${e.q}</h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleBox('hint-${i}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 transition">💡 Xem gợi ý</button>
+            <button type="button" onclick="toggleBox('ans-${i}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white transition">✅ Mở đáp án mẫu chấm ý</button>
+          </div>
+          <div id="hint-${i}" class="hidden rounded-xl p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200">
+            <strong>💡 Gợi ý:</strong> ${e.hint}
+          </div>
+          <div id="ans-${i}" class="hidden rounded-xl p-3.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs sm:text-sm space-y-1.5">
+            <div class="font-extrabold text-emerald-700 dark:text-emerald-300">✅ Đáp án mẫu &amp; Thang điểm gợi ý (1,0 điểm):</div>
+            <ul class="space-y-1">${e.ans.map(line => `<li>• ${line}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBox(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    /* =====================================================================
+     * 9. TAB 5: ĐỀ THI THỬ 25 CÂU — CHẤM THANG ĐIỂM 10 + LÀM LẠI CÂU SAI
+     * ===================================================================== */
+    const EXAM_QUESTIONS = [
+      { topic: 'CĐ 1', q: 'Phương án nào sau đây là ví dụ về VẬT MANG TIN?', opts: ['Hiểu biết trời sắp mưa', 'Tờ giấy ghi thời khoá biểu, đĩa CD, thẻ nhớ', 'Suy nghĩ trong đầu', 'Cảm giác vui mừng'], ans: 1, exp: 'Vật mang tin là phương tiện dùng để lưu trữ và truyền tải thông tin (giấy, đĩa CD, thẻ nhớ...).' },
+      { topic: 'CĐ 1', q: 'Thông tin được ghi lên vật mang tin trở thành gì?', opts: ['Phần mềm', 'Dữ liệu', 'Thuật toán', 'Trình duyệt'], ans: 1, exp: 'Thông tin được ghi lên vật mang tin trở thành dữ liệu (số, văn bản, hình ảnh, âm thanh).' },
+      { topic: 'CĐ 1', q: 'Quá trình xử lí thông tin gồm mấy hoạt động cơ bản?', opts: ['2 hoạt động', '3 hoạt động', '4 hoạt động: Thu nhận, Lưu trữ, Xử lí, Truyền', '5 hoạt động'], ans: 2, exp: '4 hoạt động xử lí thông tin: Thu nhận → Lưu trữ → Xử lí → Truyền thông tin.' },
+      { topic: 'CĐ 1', q: 'Trong máy tính, thành phần nào thực hiện hoạt động LƯU TRỮ thông tin?', opts: ['Thiết bị vào', 'Bộ nhớ', 'Bộ xử lí', 'Thiết bị ra'], ans: 1, exp: 'Thiết bị vào = Thu nhận; Bộ nhớ = Lưu trữ; Bộ xử lí = Xử lí; Thiết bị ra = Truyền thông tin.' },
+      { topic: 'CĐ 1', q: 'Đơn vị nhỏ nhất trong lưu trữ thông tin trong máy tính là gì?', opts: ['Byte', 'Kilobyte', 'Bit', 'Megabyte'], ans: 2, exp: 'Bit (kí hiệu 0 hoặc 1) là đơn vị nhỏ nhất trong lưu trữ thông tin. 1 byte = 8 bit.' },
+      { topic: 'CĐ 1', q: 'Một GB (Gigabyte) xấp xỉ bao nhiêu byte theo Bảng 1.3 SGK?', opts: ['Một nghìn byte', 'Một triệu byte', 'Một tỉ byte', 'Một nghìn tỉ byte'], ans: 2, exp: '1 KB ≈ 1 nghìn B; 1 MB ≈ 1 triệu B; 1 GB ≈ 1 tỉ B (1024 MB); 1 TB ≈ 1 nghìn tỉ B.' },
+      { topic: 'CĐ 2', q: 'Lợi ích chính của mạng máy tính là gì?', opts: ['Chỉ để chơi trò chơi', 'Trao đổi thông tin, chia sẻ dữ liệu và dùng chung thiết bị', 'Thay thế hoàn toàn sách vở', 'Tăng kích thước màn hình'], ans: 1, exp: 'Mạng máy tính giúp người dùng trao đổi thông tin, chia sẻ dữ liệu và dùng chung thiết bị (máy in...).' },
+      { topic: 'CĐ 2', q: 'Thiết bị nào sau đây là THIẾT BỊ KẾT NỐI trong mạng máy tính?', opts: ['Máy in', 'Máy quét', 'Bộ chuyển mạch (Switch) và Bộ định tuyến (Router)', 'Điện thoại thông minh'], ans: 2, exp: 'Switch, Hub, Router, đường truyền là thiết bị kết nối; máy tính, điện thoại, máy in là thiết bị đầu cuối.' },
+      { topic: 'CĐ 2', q: 'Đặc điểm nào KHÔNG PHẢI là đặc điểm của Internet?', opts: ['Tính toàn cầu', 'Tính tương tác', 'Tính có một chủ sở hữu duy nhất', 'Tính dễ tiếp cận'], ans: 2, exp: 'Internet có 4 đặc điểm chính: Tính toàn cầu, Tính tương tác, Tính dễ tiếp cận và Tính KHÔNG chủ sở hữu.' },
+      { topic: 'CĐ 3', q: 'Trang siêu văn bản (Hypertext) là gì?', opts: ['Trang chỉ có chữ đen trắng', 'Trang văn bản tích hợp nhiều dạng dữ liệu và chứa các liên kết', 'Trang văn bản in trên giấy A4', 'Một phần mềm soạn thảo'], ans: 1, exp: 'Trang siêu văn bản tích hợp chữ, ảnh, âm thanh, video... và các siêu liên kết trỏ tới vị trí/trang web khác.' },
+      { topic: 'CĐ 3', q: 'Hệ thống các website trên Internet liên kết với nhau tạo thành gì?', opts: ['Thư điện tử', 'Mạng thông tin toàn cầu (World Wide Web)', 'Hệ điều hành', 'Ổ đĩa cứng'], ans: 1, exp: 'World Wide Web (WWW) là mạng thông tin toàn cầu liên kết các website trên Internet.' },
+      { topic: 'CĐ 3', q: 'Phần mềm nào dưới đây là TRÌNH DUYỆT WEB?', opts: ['Microsoft Word', 'MindMaple Lite', 'Google Chrome, Microsoft Edge, Firefox', 'Scratch'], ans: 2, exp: 'Chrome, Edge, Firefox, Safari, Cốc Cốc là các trình duyệt giúp truy cập trang web.' },
+      { topic: 'CĐ 3', q: 'Để tìm kiếm chính xác một cụm từ trên máy tìm kiếm, ta đặt cụm từ đó trong cặp dấu nào?', opts: ['Dấu ngoặc đơn ( )', 'Dấu ngoặc kép " "', 'Dấu ngoặc vuông [ ]', 'Dấu hai chấm : :'], ans: 1, exp: 'Đặt cụm từ khoá trong dấu ngoặc kép "..." giúp máy tìm kiếm trả về kết quả chứa chính xác cụm từ đó.' },
+      { topic: 'CĐ 3', q: 'Địa chỉ thư điện tử nào sau đây KHÔNG ĐÚNG quy cách?', opts: ['khoa123@gmail.com', 'minhtuan.gmail.com', 'nmha@hnmu.edu.vn', 'thuyk39@yahoo.com'], ans: 1, exp: 'minhtuan.gmail.com thiếu kí tự bắt buộc "@" ngăn cách giữa tên đăng nhập và địa chỉ máy chủ.' },
+      { topic: 'CĐ 4', q: 'Trong 5 quy tắc an toàn Internet, quy tắc "HÃY NÓI RA" khuyên em làm gì?', opts: ['Đăng mọi bí mật lên mạng xã hội', 'Chia sẻ với bố mẹ hoặc thầy cô khi bị bắt nạt, đe doạ, lừa đảo trên mạng', 'Kể mật khẩu cho bạn bè nghe', 'Nói chuyện với mọi người lạ'], ans: 1, exp: 'Khi gặp tình huống bị bắt nạt, đe doạ, lừa đảo hoặc dụ dỗ trên mạng, hãy chia sẻ ngay với bố mẹ, thầy cô.' },
+      { topic: 'CĐ 4', q: 'Mật khẩu nào dưới đây có độ an toàn (mạnh) cao nhất?', opts: ['123456', 'ngaythangnamsinh', 'TinHoc6A03@2026!', 'aaaaaa'], ans: 2, exp: 'Mật khẩu mạnh cần đủ dài, kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt, khó đoán.' },
+      { topic: 'CĐ 5', q: 'Lợi ích nào KHÔNG PHẢI của Sơ đồ tư duy?', opts: ['Nhìn thấy bức tranh tổng thể', 'Ghi nhớ tốt hơn nhờ từ khoá & hình ảnh', 'Tự động giải mọi bài toán thay con người', 'Thúc đẩy tư duy và sáng tạo'], ans: 2, exp: 'Sơ đồ tư duy giúp ghi nhớ, tổng hợp và sáng tạo tốt hơn, không tự động giải toán thay con người (Câu hỏi Bài 10 SGK).' },
+      { topic: 'CĐ 5', q: 'Trong Microsoft Word, các lệnh căn lề đoạn (Left, Center, Right, Justify) nằm ở đâu?', opts: ['Thẻ Home → nhóm Paragraph', 'Thẻ Page Layout → nhóm Page Setup', 'Thẻ Insert → nhóm Tables', 'Thẻ File → Print'], ans: 0, exp: 'Các lệnh định dạng đoạn nằm ở thẻ Home, nhóm lệnh Paragraph.' },
+      { topic: 'CĐ 5', q: 'Để chọn hướng trang đứng (Portrait) hay trang ngang (Landscape) trong Word, em vào thẻ nào?', opts: ['Home → Font', 'Page Layout → Page Setup → Orientation', 'Insert → Picture', 'Home → Editing'], ans: 1, exp: 'Định dạng trang (Margins, Orientation, Size) nằm trong thẻ Page Layout → nhóm Page Setup.' },
+      { topic: 'CĐ 5', q: 'Để thay thế TẤT CẢ các cụm từ "dưa hấu" thành "xoài" trong Word chỉ bằng 1 lần nhấn, em chọn nút nào trong hộp thoại Find and Replace?', opts: ['Find Next', 'Replace', 'Replace All', 'Cancel'], ans: 2, exp: 'Replace thay lần lượt từng từ; Replace All thay thế tất cả các từ tìm thấy trong toàn bộ văn bản.' },
+      { topic: 'CĐ 5', q: 'Trong Word, lệnh tạo bảng (Table) nằm trong thẻ nào?', opts: ['Thẻ Insert', 'Thẻ File', 'Thẻ Page Layout', 'Thẻ View'], ans: 0, exp: 'Để tạo bảng, ta chọn thẻ Insert → Table rồi chọn số cột và số hàng.' },
+      { topic: 'CĐ 6', q: 'Trong Sơ đồ khối của thuật toán, hình THOI (màu xanh lá) dùng để biểu diễn gì?', opts: ['Bắt đầu hoặc Kết thúc', 'Đầu vào hoặc Đầu ra', 'Bước xử lí', 'Bước kiểm tra điều kiện'], ans: 3, exp: 'Oval: Bắt đầu/Kết thúc; Bình hành: Vào/Ra; Chữ nhật: Xử lí; Hình thoi: Kiểm tra điều kiện.' },
+      { topic: 'CĐ 6', q: 'Vai trò của đường mũi tên trong Sơ đồ khối thuật toán là gì?', opts: ['Trang trí cho đẹp mắt', 'Chỉ hướng (trình tự) thực hiện bước tiếp theo', 'Biểu diễn dữ liệu đầu vào', 'Kết thúc chương trình'], ans: 1, exp: 'Mũi tên chỉ hướng thực hiện tiếp theo giữa các hình khối trong sơ đồ khối.' },
+      { topic: 'CĐ 6', q: 'Phát biểu nào ĐÚNG về các cấu trúc điều khiển trong thuật toán?', opts: ['Chỉ cần cấu trúc tuần tự là đủ cho mọi thuật toán', 'Cấu trúc lặp không cần điều kiện kết thúc', 'Ba cấu trúc tuần tự, rẽ nhánh và lặp là đủ để mô tả mọi thuật toán', 'Rẽ nhánh dạng thiếu luôn có 2 lệnh ở cả nhánh Đúng và nhánh Sai'], ans: 2, exp: 'Theo Hộp kiến thức Bài 16 SGK: Ba cấu trúc tuần tự, rẽ nhánh và lặp là đủ để mô tả mọi thuật toán.' },
+      { topic: 'CĐ 6', q: 'Chương trình máy tính là gì?', opts: ['Một bản vẽ sơ đồ tư duy', 'Mô tả một thuật toán để máy tính "hiểu" và thực hiện được', 'Một thiết bị phần cứng gắn vào máy tính', 'Một địa chỉ website'], ans: 1, exp: 'Chương trình là mô tả thuật toán bằng ngôn ngữ máy tính hiểu được (như Scratch) để thực hiện nhiệm vụ.' }
+    ];
+
+    let activeExamIndices = EXAM_QUESTIONS.map((_, i) => i);
+    let userAnswers = {};
+    let examSubmitted = false;
+
+    function renderExam() {
+      const container = document.getElementById('examQuestionsContainer');
+      const labels = ['A', 'B', 'C', 'D'];
+      container.innerHTML = activeExamIndices.map((qIdx, pos) => {
+        const item = EXAM_QUESTIONS[qIdx];
+        const chosen = userAnswers[qIdx];
+        return `
+          <div id="eq-card-${qIdx}" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Câu ${pos + 1} · ${item.topic}</span>
+              ${examSubmitted
+                ? (chosen === item.ans
+                    ? '<span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">✅ Đúng (+0,4 đ)</span>'
+                    : '<span class="text-xs font-extrabold text-rose-600 dark:text-rose-400">❌ Chưa đúng</span>')
+                : ''}
+            </div>
+            <div class="font-bold text-sm sm:text-base">${item.q}</div>
+            <div class="grid sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, optIdx) => {
+                let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-sky-400';
+                if (examSubmitted) {
+                  if (optIdx === item.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold';
+                  else if (chosen === optIdx && optIdx !== item.ans) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200';
+                } else if (chosen === optIdx) {
+                  cls = 'border-sky-500 bg-sky-50 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 font-bold ring-1 ring-sky-400';
+                }
+                return `
+                  <button type="button" ${examSubmitted ? 'disabled' : ''} onclick="chooseExamOption(${qIdx}, ${optIdx})"
+                    class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">
+                    <span class="font-extrabold mr-1.5">${labels[optIdx]}.</span>${opt}
+                  </button>`;
+              }).join('')}
+            </div>
+            ${examSubmitted ? `<div class="rounded-xl p-3 text-xs bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 text-slate-700 dark:text-slate-300"><strong>💡 Giải thích:</strong> ${item.exp}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      updateExamProgress();
+    }
+
+    function chooseExamOption(qIdx, optIdx) {
+      if (examSubmitted) return;
+      userAnswers[qIdx] = optIdx;
+      renderExam();
+    }
+
+    function updateExamProgress() {
+      const answered = activeExamIndices.filter(i => userAnswers[i] !== undefined).length;
+      document.getElementById('examProgressBadge').textContent = `Đã chọn: ${answered} / ${activeExamIndices.length}`;
+    }
+
+    function submitExam() {
+      examSubmitted = true;
+      let correct = 0;
+      const wrongList = [];
+      activeExamIndices.forEach(i => {
+        if (userAnswers[i] === EXAM_QUESTIONS[i].ans) correct++;
+        else wrongList.push(i);
+      });
+      const total = activeExamIndices.length;
+      const score = ((correct / total) * 10).toFixed(1).replace('.', ',');
+      const banner = document.getElementById('examResultBanner');
+      banner.classList.remove('hidden');
+
+      let verdict = '🌟 Xuất sắc! Em đã sẵn sàng chinh phục điểm 10 Tin học 6!';
+      let style = 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40';
+      if (correct / total < 0.6) {
+        verdict = '💪 Cố lên nhé! Xem lại giải thích từng câu và bấm "Làm lại các câu sai" để lên 10 điểm nào!';
+        style = 'border-rose-400 bg-rose-50 dark:bg-rose-950/40';
+      } else if (correct / total < 0.85) {
+        verdict = '👍 Khá tốt rồi! Chỉ cần làm lại mấy câu bị nhầm là chạm mốc 10 điểm!';
+        style = 'border-amber-400 bg-amber-50 dark:bg-amber-950/40';
+      }
+
+      banner.className = 'rounded-2xl p-5 border-2 space-y-2 ' + style;
+      banner.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xl sm:text-2xl font-extrabold">Điểm số: ${score} / 10 (${correct}/${total} câu đúng)</div>
+          ${wrongList.length > 0 ? `<button type="button" onclick="retryWrongQuestions()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-white">🔁 Làm lại ${wrongList.length} câu sai</button>` : '<span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🏆 TUYỆT ĐỐI 10/10</span>'}
+        </div>
+        <div class="text-xs sm:text-sm font-medium">${verdict}</div>
+      `;
+
+      document.getElementById('retryWrongBtn').classList.toggle('hidden', wrongList.length === 0);
+      renderExam();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = activeExamIndices.filter(i => userAnswers[i] !== EXAM_QUESTIONS[i].ans);
+      if (!wrongList.length) return;
+      activeExamIndices = wrongList;
+      wrongList.forEach(i => delete userAnswers[i]);
+      examSubmitted = false;
+      document.getElementById('examResultBanner').classList.add('hidden');
+      document.getElementById('retryWrongBtn').classList.add('hidden');
+      renderExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetExam() {
+      activeExamIndices = EXAM_QUESTIONS.map((_, i) => i);
+      userAnswers = {};
+      examSubmitted = false;
+      document.getElementById('examResultBanner').classList.add('hidden');
+      document.getElementById('retryWrongBtn').classList.add('hidden');
+      renderExam();
+    }
+
+    /* =====================================================================
+     * 10. KHỞI TẠO TOÀN TRANG & ĐỌC HASH TỪ CỔNG MÔN HỌC
+     * ===================================================================== */
+    selectMindMapTopic(1);
+    loadPixelPreset('A');
+    updateUnitConverter();
+    checkEmailAddress();
+    renderWordPreview();
+    selectFlowMode('seq');
+    renderFlashcards('all');
+    renderEssays();
+    renderExam();
+
+    (function handleInitialHash() {
+      const h = window.location.hash || '';
+      if (h.startsWith('#tab-')) {
+        switchTab(h.replace('#tab-', ''));
+      } else if (h.startsWith('#topic-')) {
+        const id = parseInt(h.replace('#topic-', ''), 10);
+        if (id >= 1 && id <= 6) {
+          switchTab('mindmap');
+          selectMindMapTopic(id);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
