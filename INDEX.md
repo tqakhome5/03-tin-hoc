@@ -11,8 +11,9 @@
 | :---: | :---: | :--- | :--- | :---: | :--- |
 | 1 | Hạ tầng | Cổng Học Tập Tin học 6 | [index.html](index.html) | ✅ Đã xuất bản | Giao diện tối giản Lớp 6A03, lọc 6 Chủ đề (17 bài), nút vào Trung tâm Ôn thi |
 | 2 | Tổng hợp | Trung tâm Tổng quan & Ôn thi 10 điểm Tin học 6 | [tin-hoc-tong-quan-on-thi.html](tin-hoc-tong-quan-on-thi.html) | ✅ Đã xuất bản | 5 Tab: Mind Map SVG + 4 Mô phỏng Tin học + Bẫy & 16 Flashcard + 9 Tự luận + Đề thi thử 25 câu |
-| 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `tin_hoc_6_theme`, TTS `< 170` ký tự, `#ttsBar` |
-| 4 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ & xuất bản |
+| 3 | Chủ đề 6 | Bài giảng 5 phút: Bài 15, 16, 17 — Thuật toán, Sơ đồ khối & Chương trình máy tính | [tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html](tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html) | ✅ Đã xuất bản | 3 bước: Hiểu nhanh 2 phút + Phòng trực quan hoá 3 khung đồng bộ (Sơ đồ khối ↔ Scratch ↔ Sân khấu) + Mini-game ghép khối + 6 câu 6 sao |
+| 4 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `tin_hoc_6_theme`, TTS `< 170` ký tự, `#ttsBar` |
+| 5 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ & xuất bản |
 
 ### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
 
@@ -26,6 +27,10 @@
 | `tin-hoc-tong-quan-on-thi.html` | Tab 5: Đề Thi Thử 25 câu thang 10 (HTML) | `L576–L611` | `#examQuestionsContainer`, `#examResultBanner`, `#retryWrongBtn` |
 | `tin-hoc-tong-quan-on-thi.html` | JS Tab 1 & 4 Mô phỏng (Pixel, Mạng, Word, Flowchart) | `L622–L1187` | `MINDMAP_DATA`, `PIXEL_PRESETS`, `NET_DEVICES`, Word Replace, `buildFlowSteps` |
 | `tin-hoc-tong-quan-on-thi.html` | JS Tab 3, 4, 5 (Flashcard, Tự luận, Đề thi thử 25 câu) | `L1188–L1541` | `FLASHCARDS` (16), `ESSAYS` (9), `EXAM_QUESTIONS` (25), chấm điểm & làm lại câu sai |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Hero & Bước 1: Hiểu nhanh 2 phút + 5 ký hiệu Sơ đồ khối SVG | `L76–L231` | 3 thẻ Bài 15–16–17 + Bảng giải mã 5 ký hiệu chuẩn SGK |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 2: Phòng Trực Quan Hoá 3 khung & Mini-game ghép khối | `L234–L348` | 4 kịch bản SGK (Hình 6.13, 6.14, 6.15, 6.10) + ghép khối Hình 6.4 |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 3: Thử thách 6 câu kiếm 6 sao (HTML) | `L351–L371` | `#quizContainer`, `#starScoreBadge` |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | JS: TTS, Engine chạy đồng bộ 3 khung, Mini-game & Quiz 6 sao | `L386–L984` | `selectScenario`, `buildScenarioSteps`, `renderStage`, `PUZZLE_CORRECT`, `QUIZ_DATA` |
 
 ---
 
