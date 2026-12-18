@@ -9,28 +9,32 @@
 
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập Tin học 6 | [index.html](index.html) | ✅ Đã xuất bản | Giao diện tối giản Lớp 6A03, lọc 6 Chủ đề (17 bài), nút vào Trung tâm Ôn thi |
-| 2 | Tổng hợp | Trung tâm Tổng quan & Ôn thi 10 điểm Tin học 6 | [tin-hoc-tong-quan-on-thi.html](tin-hoc-tong-quan-on-thi.html) | ✅ Đã xuất bản | 5 Tab: Mind Map SVG + 4 Mô phỏng Tin học + Bẫy & 16 Flashcard + 9 Tự luận + Đề thi thử 25 câu |
-| 3 | Chủ đề 6 | Bài giảng 5 phút: Bài 15, 16, 17 — Thuật toán, Sơ đồ khối & Chương trình máy tính | [tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html](tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html) | ✅ Đã xuất bản | 3 bước: Hiểu nhanh 2 phút + Phòng trực quan hoá 3 khung đồng bộ (Sơ đồ khối ↔ Scratch ↔ Sân khấu) + Mini-game ghép khối + 6 câu 6 sao |
-| 4 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `tin_hoc_6_theme`, TTS `< 170` ký tự, `#ttsBar` |
-| 5 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ & xuất bản |
+| 1 | Hạ tầng | Cổng Học Tập Tin học 6 (Atlas v3.3.2) | [index.html](index.html) | ✅ Đã xuất bản | Masthead gọn, Tiến độ sống `SubjectProgress` + thẻ `▶️ Học tiếp`, Mindmap SVG 6 Chủ đề trong `.khtn-mindmap-stage` (ngang Desktop / dọc Mobile), lọc 6 Chủ đề (17 bài) |
+| 2 | Tổng hợp | Trung tâm Tổng quan & Ôn thi 10 điểm Tin học 6 (Atlas v3.3.2) | [tin-hoc-tong-quan-on-thi.html](tin-hoc-tong-quan-on-thi.html) | ✅ Đã xuất bản | Điều hướng Cây dọc 6 khu vực: Mind Map SVG + 4 Nguyên lý gốc + 6 Lab Mô phỏng (Split-Workbench) + Đấu Phản xạ 60s (24 câu Combo Streak) + 6 Bẫy Che ô & 16 Flashcard + 9 Tự luận 2 chế độ + Đề thi thử 25 câu + Thanh Cấp bậc 4 hạng |
+| 3 | Chủ đề 6 | Bài giảng 5 phút: Bài 15, 16, 17 — Thuật toán, Sơ đồ khối & Chương trình máy tính | [tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html](tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html) | ✅ Đã xuất bản | Nguyên lý gốc 1 câu + Hiểu nhanh 2 phút + Phòng trực quan hoá 3 khung đồng bộ (Sơ đồ khối ↔ Scratch ↔ Sân khấu) + Mini-game ghép khối Hình 6.4 + 6 câu 6 sao (`SubjectProgress`) |
+| 4 | Hạ tầng | Hệ giao diện Warm Interactive Lab v3.3.2 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Sidebar liền mạch `100vh` kéo giãn `256–390px`, Active Path Beacon đỏ trầm, `.khtn-mindmap-stage`, `.khtn-lab-split`, 3 Lớp Gây Hứng Thú & màu nhấn 6 Chủ đề Tin học 6 |
+| 5 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share + `SubjectProgress`) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `tin_hoc_6_theme`, TTS `< 170` ký tự, `#ttsBar`, `SubjectProgress` v3.1+ |
+| 6 | Hạ tầng | Cấu hình Cây Tri Thức & Chỉ mục 17 bài SGK | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `currentSlug: 'tin-hoc-6'`, `storagePrefix: 'tin6'`, 4 tầng Cây Tri Thức + `lessonsIndex` 17 bài + `legacyHashMap` |
+| 7 | Hạ tầng | Động cơ Cây Tri Thức Atlas v3.3.2 dùng chung | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Resizable Sidebar `#atlasResizeHandle`, Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl+K` |
+| 8 | Hạ tầng | Quy tắc Fast-Path, Atlas v3.3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, 9 Luật Thép & bảo vệ bản quyền |
 
 ### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
 
 | File HTML | Khu vực / Section | Khoảng dòng (`StartLine–EndLine`) | Ghi chú nhanh |
 | :--- | :--- | :---: | :--- |
-| `tin-hoc-tong-quan-on-thi.html` | Header & Thanh 5 Tab | `L48–L100` | Nút về `index.html`, Chia sẻ, Dark Mode, 5 Tab |
-| `tin-hoc-tong-quan-on-thi.html` | Tab 1: Mind Map SVG 6 Chủ đề & 4 Nguyên lý gốc (HTML) | `L105–L233` | SVG click được `#mm-1`..`#mm-6` + `#mmDetailBox` |
-| `tin-hoc-tong-quan-on-thi.html` | Tab 2: 4 Mô phỏng tương tác Tin học (HTML) | `L236–L495` | Pixel 8×8/Đơn vị (`L240`), Mạng/Email (`L293`), Word/Replace (`L391`), Sơ đồ khối/Scratch (`L448`) |
-| `tin-hoc-tong-quan-on-thi.html` | Tab 3: 6 Bẫy hay ra thi & 16 Flashcard (HTML) | `L498–L562` | 6 cặp hay nhầm + lưới thẻ lật `#flashcardsGrid` |
-| `tin-hoc-tong-quan-on-thi.html` | Tab 4: 9 Câu Tự luận ăn điểm 9–10 (HTML) | `L565–L573` | `#essayList` (render từ `ESSAYS`) |
-| `tin-hoc-tong-quan-on-thi.html` | Tab 5: Đề Thi Thử 25 câu thang 10 (HTML) | `L576–L611` | `#examQuestionsContainer`, `#examResultBanner`, `#retryWrongBtn` |
-| `tin-hoc-tong-quan-on-thi.html` | JS Tab 1 & 4 Mô phỏng (Pixel, Mạng, Word, Flowchart) | `L622–L1187` | `MINDMAP_DATA`, `PIXEL_PRESETS`, `NET_DEVICES`, Word Replace, `buildFlowSteps` |
-| `tin-hoc-tong-quan-on-thi.html` | JS Tab 3, 4, 5 (Flashcard, Tự luận, Đề thi thử 25 câu) | `L1188–L1541` | `FLASHCARDS` (16), `ESSAYS` (9), `EXAM_QUESTIONS` (25), chấm điểm & làm lại câu sai |
-| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Hero & Bước 1: Hiểu nhanh 2 phút + 5 ký hiệu Sơ đồ khối SVG | `L76–L231` | 3 thẻ Bài 15–16–17 + Bảng giải mã 5 ký hiệu chuẩn SGK |
-| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 2: Phòng Trực Quan Hoá 3 khung & Mini-game ghép khối | `L234–L348` | 4 kịch bản SGK (Hình 6.13, 6.14, 6.15, 6.10) + ghép khối Hình 6.4 |
-| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 3: Thử thách 6 câu kiếm 6 sao (HTML) | `L351–L371` | `#quizContainer`, `#starScoreBadge` |
-| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | JS: TTS, Engine chạy đồng bộ 3 khung, Mini-game & Quiz 6 sao | `L386–L984` | `selectScenario`, `buildScenarioSteps`, `renderStage`, `PUZZLE_CORRECT`, `QUIZ_DATA` |
+| `tin-hoc-tong-quan-on-thi.html` | Header Atlas 1 dòng & Masthead + Thanh Cấp bậc 4 hạng | `L105–L165` | `#rankBadge`, `#rankFill`, `#rankTiers` (0%–100%) |
+| `tin-hoc-tong-quan-on-thi.html` | Panel 1: Mind Map SVG (`.khtn-mindmap-stage`) & 4 Nguyên lý gốc | `L167–L258` | `#panel-mindmap`, `#mm-1`..`#mm-6`, `#mmDetailBox`, `#principlesGrid` |
+| `tin-hoc-tong-quan-on-thi.html` | Panel 2: 6 Phòng Mô phỏng Tin học (Split-Workbench) | `L260–L594` | `#sim-pixel` (`L264`), `#sim-net` (`L322`), `#sim-url-folder` (`L404`), `#sim-password` (`L465`), `#sim-word` (`L497`), `#sim-flow` (`L554`) |
+| `tin-hoc-tong-quan-on-thi.html` | Panel 3: Đấu Phản xạ 60s Combo Streak 🔥 | `L596–L634` | `#panel-blitz`, `#blitzTimer`, `#blitzScore`, `#blitzStreak`, `#blitzSummary` |
+| `tin-hoc-tong-quan-on-thi.html` | Panel 4: 6 Bẫy (Che ô tự kiểm tra) & 16 Flashcard | `L636–L712` | `#trapCompareTable` (`.khtn-mask-cell`), `#flashcardsGrid` |
+| `tin-hoc-tong-quan-on-thi.html` | Panel 5: 9 Tự luận 9–10 điểm (Danh sách ↔ Flashcard) | `L714–L734` | `#essayList`, `#essayFlashcardPane` |
+| `tin-hoc-tong-quan-on-thi.html` | Panel 6: Đề Thi Thử 25 câu thang 10 | `L736–L768` | `#examQuestionsContainer`, `#examResultBanner`, `#retryWrongBtn` |
+| `tin-hoc-tong-quan-on-thi.html` | JS Route Atlas, Cấp bậc, MindMap & 6 Lab Mô phỏng | `L782–L1608` | `onAtlasRoute`, `updateRankBar`, `MINDMAP_DATA`, Pixel, Mạng, Cây thư mục/URL/Email, Mật khẩu, Word, Flowchart |
+| `tin-hoc-tong-quan-on-thi.html` | JS Đấu Phản xạ 60s (24 câu), Flashcard (16), Tự luận (9) & Đề 25 câu | `L1609–L2250` | `BLITZ_BANK` (24), Web Audio, `FLASHCARDS` (16), `ESSAYS` (9), `EXAM_QUESTIONS` (25) + `SubjectProgress` |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Header Atlas, Masthead, Hộp Nguyên lý gốc 1 câu & Bước 1 | `L67–L206` | Nguyên lý gốc + 3 thẻ Bài 15–16–17 + Bảng giải mã 5 ký hiệu SVG |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 2: Phòng Trực Quan Hoá 3 khung & Mini-game ghép khối | `L208–L316` | 4 kịch bản SGK (Hình 6.13, 6.14, 6.15, 6.10) + ghép khối Hình 6.4 |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 3: Thử thách 6 câu kiếm 6 sao (`SubjectProgress`) | `L318–L337` | `#quizContainer`, `#starScoreBadge` |
+| `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | JS: TTS, Engine chạy đồng bộ 3 khung, Mini-game, Quiz & Route | `L351–L955` | `selectScenario`, `buildScenarioSteps`, `renderStage`, `PUZZLE_CORRECT`, `QUIZ_DATA`, `onAtlasRoute` |
 
 ---
 

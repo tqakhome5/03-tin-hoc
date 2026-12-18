@@ -18,7 +18,11 @@ phan-*/
 unit-*/
 phu-luc/
 
-# 4. File rác hệ thống & tạm thời
+# 4. Chặn kho đề cương nội bộ, vở viết tay cá nhân & sổ trạng thái Durable Jobs
+*-on-tap-de-cuong/
+.agent-state/
+
+# 5. File rác hệ thống & tạm thời
 .DS_Store
 Thumbs.db
 desktop.ini

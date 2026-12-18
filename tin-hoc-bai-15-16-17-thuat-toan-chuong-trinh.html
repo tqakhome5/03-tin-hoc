@@ -19,351 +19,315 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
   <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
   <style>
-    html { scroll-behavior: smooth; }
-    .fc-shape { transition: all 0.25s ease; }
+    .fc-shape {
+      transition: stroke 200ms ease, stroke-width 200ms ease, filter 200ms ease;
+    }
     .fc-active {
-      stroke: #ef4444 !important;
+      stroke: #dc2626 !important;
       stroke-width: 4 !important;
-      filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.7));
+      filter: drop-shadow(0 0 9px rgba(220, 38, 38, 0.65));
     }
     .scr-block {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .scr-active {
-      transform: translateX(6px) scale(1.02);
-      box-shadow: 0 0 0 3px #facc15, 0 8px 18px -6px rgba(234, 179, 8, 0.65);
+      transform: translateX(5px) scale(1.015);
+      box-shadow: 0 0 0 3px #facc15, 0 8px 16px -6px rgba(234, 179, 8, 0.6);
       position: relative;
       z-index: 10;
     }
-    .scen-btn.active {
-      background: linear-gradient(135deg, #059669, #0284c7);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.65);
+    .scen-btn {
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--ink);
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.7; }
+    .scen-btn:hover {
+      border-color: var(--sub-cd6);
     }
-    .live-dot { animation: pulseDot 1.2s infinite; }
+    .scen-btn.is-active {
+      background-color: var(--sub-cd6-soft);
+      border-color: var(--sub-cd6);
+      color: var(--ink);
+      box-shadow: inset 3px 0 0 var(--sub-cd6);
+    }
+    .vars-console {
+      background-color: #0f172a;
+      color: #f1f5f9;
+      border-radius: 12px;
+      padding: 0.875rem;
+    }
   </style>
 </head>
-<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd6">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+  <!-- HEADER 1 DÒNG GỌN GÀNG (ATLAS v3.3.2) -->
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
       <div class="flex items-center gap-2 min-w-0">
-        <a href="index.html"
-          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 transition shrink-0">
-          <span>←</span><span class="hidden sm:inline">Cổng môn</span>
+        <a href="index.html" class="khtn-back-link">
+          <span aria-hidden="true">←</span><span>Cổng môn</span>
         </a>
-        <div class="min-w-0">
-          <div class="text-sm sm:text-base font-extrabold truncate">🧩 Chủ đề 6 · Bài 15, 16, 17 (Bài giảng 5 phút)</div>
-          <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Thuật toán · Sơ đồ khối · 3 Cấu trúc điều khiển · Chương trình máy tính</div>
-        </div>
+        <span class="font-extrabold text-base truncate hidden sm:inline">Chủ đề 6 · Bài 15–16–17</span>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="tin-hoc-tong-quan-on-thi.html"
-          class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 transition">
-          <span>🏆</span><span>Trung tâm Ôn thi</span>
-        </a>
-        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')"
-          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-          <span>🔗</span><span class="hidden sm:inline">Chia sẻ</span>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường link trang này">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
         </button>
-        <button type="button" id="themeToggle"
-          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-          <span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Tối</span>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-8">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
 
-    <!-- HERO BANNER -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-sky-700 text-white p-6 sm:p-7 shadow-xl shadow-teal-500/20">
-      <div class="absolute -right-12 -top-12 w-52 h-52 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-      <div class="relative grid lg:grid-cols-12 gap-5 items-center">
-        <div class="lg:col-span-8 space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
-            <span>⏱️ Học nhanh 5 phút</span>
-            <span>•</span>
-            <span>SGK Tin học 6 (tr. 63–74)</span>
-          </div>
+    <!-- MASTHEAD & HỘP NGUYÊN LÝ GỐC 1 CÂU (LUẬT #1) -->
+    <section class="khtn-masthead space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-            Từ Ý tưởng → Sơ đồ khối → Chương trình Scratch chạy thật!
+            Bài 15, 16, 17: Từ Ý tưởng → Sơ đồ khối → Chương trình Scratch
           </h1>
-          <p class="text-sm text-teal-50 leading-relaxed max-w-2xl">
-            Chỉ cần <strong>3 bước</strong> để hiểu trọn vẹn cả <strong>Bài 15, Bài 16 và Bài 17</strong>: nhìn sơ đồ khối sáng từng bước song song với khối lệnh Scratch và chú mèo chạy trực tiếp trên sân khấu!
+          <p class="text-base khtn-muted khtn-prose">
+            Gói gọn cả <strong>Chủ đề 6 (SGK tr. 63–74)</strong> trong 3 bước: nhìn sơ đồ khối sáng từng bước song song với khối lệnh Scratch và chú mèo chạy trực tiếp trên sân khấu!
           </p>
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <a href="#step-2-lab" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
-              <span>🎮 Vào phòng Trực quan hoá ngay</span><span>↓</span>
-            </a>
-            <button type="button" onclick="speakLessonSummary()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition">
-              <span>🔊 Nghe giảng 2 phút</span>
-            </button>
-          </div>
         </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="#step-2-lab" class="khtn-cta min-h-[44px] text-base">
+            <span>🎮 Vào phòng Trực quan hoá</span>
+          </a>
+          <button type="button" onclick="speakLessonSummary()" class="khtn-cta-subtle min-h-[44px] text-sm">
+            <span aria-hidden="true">🔊</span><span>Nghe giảng 2 phút</span>
+          </button>
+        </div>
+      </div>
 
-        <!-- CẦU NỐI 3 BƯỚC SVG -->
-        <div class="lg:col-span-4">
-          <div class="rounded-2xl bg-slate-950/35 border border-white/20 p-4 space-y-2 text-xs">
-            <div class="font-extrabold text-amber-300 text-center">CẦU NỐI ĐỂ MÁY TÍNH HIỂU EM</div>
-            <div class="flex items-center justify-between gap-1.5 text-center">
-              <div class="flex-1 rounded-xl bg-white/15 p-2">
-                <div class="text-lg">💡</div>
-                <div class="font-bold">Bài 15</div>
-                <div class="text-[10px] text-teal-100">Thuật toán &amp; Sơ đồ khối</div>
-              </div>
-              <span class="font-extrabold text-amber-300">→</span>
-              <div class="flex-1 rounded-xl bg-white/15 p-2">
-                <div class="text-lg">🔀</div>
-                <div class="font-bold">Bài 16</div>
-                <div class="text-[10px] text-teal-100">Tuần tự · Rẽ nhánh · Lặp</div>
-              </div>
-              <span class="font-extrabold text-amber-300">→</span>
-              <div class="flex-1 rounded-xl bg-white/15 p-2">
-                <div class="text-lg">🐱</div>
-                <div class="font-bold">Bài 17</div>
-                <div class="text-[10px] text-teal-100">Chương trình Scratch</div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <!-- HỘP NGUYÊN LÝ GỐC 1 CÂU -->
+      <div class="khtn-lab-readout">
+        <div class="font-extrabold text-base mb-1" style="color: var(--sub-cd6);">🔑 Nguyên lý gốc 1 câu — Hiểu là làm chủ cả Chủ đề 6</div>
+        <p class="text-base">
+          <strong>Mọi thuật toán đều xây từ đúng 3 viên gạch (Tuần tự · Rẽ nhánh · Lặp)</strong> — vẽ thành <strong>Sơ đồ khối</strong> để người dễ nhìn và dịch sang <strong>Chương trình Scratch</strong> để máy tính tự động biến <strong>Đầu vào → Đầu ra</strong>!
+        </p>
       </div>
     </section>
 
     <!-- =================================================================== -->
     <!-- BƯỚC 1: HIỂU NHANH TRONG 2 PHÚT                                     -->
     <!-- =================================================================== -->
-    <section id="step-1-learn" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/50 text-lg">💡</span>
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold">Bước 1. Hiểu nhanh trong 2 phút</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Gói gọn 3 bài vào 3 thẻ siêu dễ nhớ + bảng 4 hình khối chuẩn SGK.</p>
-          </div>
+    <section id="step-1-learn" class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-extrabold">💡 Bước 1. Hiểu nhanh trong 2 phút</h2>
+          <p class="text-base khtn-muted">3 ý cốt lõi của Bài 15, 16, 17 và bảng giải mã 5 ký hiệu Sơ đồ khối chuẩn SGK.</p>
         </div>
-        <button type="button" onclick="speakLessonSummary()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+        <button type="button" onclick="speakLessonSummary()" class="khtn-cta-subtle min-h-[44px] text-sm">
           🔊 Nghe đọc Bước 1
         </button>
       </div>
 
-      <!-- 3 thẻ Bài 15, 16, 17 -->
+      <!-- 3 cột kiến thức cốt lõi (ngang 3 cột Desktop, xếp dọc Mobile) -->
       <div class="grid md:grid-cols-3 gap-4">
-        <!-- Bài 15 -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
-          <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">Bài 15 · Thuật toán</span>
-          <h3 class="font-extrabold text-base">Thuật toán = Công thức từng bước</h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Là <strong>dãy các chỉ dẫn rõ ràng, có trình tự</strong> đi từ <strong>Đầu vào</strong> (nguyên liệu, số ban đầu) để nhận được <strong>Đầu ra</strong> (kết quả).
+        <article class="khtn-surface p-5 space-y-2.5" style="border-top: 3px solid var(--sub-cd1);">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd1);">Bài 15 · Thuật toán</div>
+          <h3 class="font-extrabold text-lg">Công thức từng bước</h3>
+          <p class="text-base khtn-muted">
+            Là <strong>dãy các chỉ dẫn rõ ràng, có trình tự</strong> đi từ <strong>Đầu vào</strong> (dữ liệu ban đầu) để nhận được <strong>Đầu ra</strong> (kết quả).
           </p>
-          <p class="text-xs text-slate-500 dark:text-slate-400">
-            📌 Có <strong>2 cách mô tả</strong>: Liệt kê bằng lời &amp; vẽ <strong>Sơ đồ khối</strong> (các hình khối nối bằng mũi tên <code>↓</code>).
+          <p class="text-base khtn-muted">
+            Có <strong>2 cách mô tả</strong>: Liệt kê bằng lời và vẽ <strong>Sơ đồ khối</strong> (các hình khối nối bằng mũi tên ↓).
           </p>
-        </div>
+        </article>
 
-        <!-- Bài 16 -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
-          <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Bài 16 · Cấu trúc điều khiển</span>
-          <h3 class="font-extrabold text-base">3 cấu trúc đủ cho MỌI thuật toán</h3>
-          <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+        <article class="khtn-surface p-5 space-y-2.5" style="border-top: 3px solid var(--sub-cd6);">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd6);">Bài 16 · Cấu trúc điều khiển</div>
+          <h3 class="font-extrabold text-lg">3 cấu trúc đủ cho mọi bài</h3>
+          <ul class="text-base khtn-muted space-y-1.5">
             <li>• <strong>Tuần tự:</strong> Làm lần lượt từ trên xuống dưới.</li>
-            <li>• <strong>Rẽ nhánh:</strong> Kiểm tra điều kiện → rẽ <em>Đúng</em> hay <em>Sai</em> (dạng <em>thiếu</em> 1 nhánh lệnh, dạng <em>đủ</em> 2 nhánh lệnh).</li>
-            <li>• <strong>Lặp:</strong> Lặp lại nhiều lần và <strong>luôn có điều kiện dừng</strong>!</li>
+            <li>• <strong>Rẽ nhánh:</strong> Kiểm tra điều kiện → rẽ Đúng/Sai (dạng thiếu 1 nhánh, dạng đủ 2 nhánh).</li>
+            <li>• <strong>Lặp:</strong> Lặp nhiều lần và <strong>luôn có điều kiện dừng</strong>!</li>
           </ul>
-        </div>
+        </article>
 
-        <!-- Bài 17 -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
-          <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300">Bài 17 · Chương trình máy tính</span>
-          <h3 class="font-extrabold text-base">Dịch Sơ đồ khối thành Scratch</h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Máy tính không đọc được tiếng Việt hay hình vẽ → ta viết bằng <strong>Ngôn ngữ lập trình</strong> (<em>Scratch, Python, C, Java...</em>).
+        <article class="khtn-surface p-5 space-y-2.5" style="border-top: 3px solid var(--sub-cd5);">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd5);">Bài 17 · Chương trình máy tính</div>
+          <h3 class="font-extrabold text-lg">Dịch Sơ đồ khối sang Scratch</h3>
+          <p class="text-base khtn-muted">
+            Máy tính không tự đọc được tiếng Việt hay hình vẽ nên ta viết bằng <strong>Ngôn ngữ lập trình</strong> (Scratch, Python, C, Java...).
           </p>
-          <p class="text-xs text-slate-500 dark:text-slate-400">
-            📌 <strong>Chương trình</strong> là mô tả thuật toán để máy tính "hiểu" và tự động thực hiện từ <strong>Đầu vào → Xử lí → Đầu ra</strong>.
+          <p class="text-base khtn-muted">
+            <strong>Chương trình</strong> là mô tả thuật toán để máy tính hiểu và tự chạy từ <strong>Đầu vào → Xử lí → Đầu ra</strong>.
           </p>
-        </div>
+        </article>
       </div>
 
-      <!-- Bảng giải mã 5 ký hiệu Sơ đồ khối + 3 cấu trúc mini SVG -->
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">📐 Bảng giải mã 5 ký hiệu Sơ đồ khối (Màu chuẩn SGK Tin học 6)</div>
+      <!-- Bảng giải mã 5 ký hiệu Sơ đồ khối chuẩn SGK -->
+      <div class="khtn-surface p-5 space-y-4">
+        <h3 class="text-lg font-extrabold">📐 Bảng giải mã 5 ký hiệu Sơ đồ khối (Màu chuẩn SGK Tin học 6)</h3>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-          <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5">
-            <svg viewBox="0 0 110 42" class="w-24 h-9"><ellipse cx="55" cy="21" rx="46" ry="15" fill="#fda4af" stroke="#e11d48" stroke-width="2"/><text x="55" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Bắt đầu</text></svg>
-            <div class="text-xs font-bold">Hình Oval</div>
-            <div class="text-[11px] text-slate-500">Bắt đầu / Kết thúc</div>
+          <div class="khtn-surface-soft p-3 flex flex-col items-center gap-2">
+            <svg viewBox="0 0 110 42" class="w-24 h-9" aria-hidden="true"><ellipse cx="55" cy="21" rx="46" ry="15" fill="#fda4af" stroke="#e11d48" stroke-width="2"/><text x="55" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Bắt đầu</text></svg>
+            <div class="text-sm font-extrabold">Hình Oval</div>
+            <div class="text-sm khtn-muted">Bắt đầu / Kết thúc</div>
           </div>
-          <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5">
-            <svg viewBox="0 0 110 42" class="w-24 h-9"><polygon points="20,6 102,6 90,36 8,36" fill="#5eead4" stroke="#0d9488" stroke-width="2"/><text x="55" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#134e4a">Vào / Ra</text></svg>
-            <div class="text-xs font-bold">Hình bình hành</div>
-            <div class="text-[11px] text-slate-500">Đầu vào / Đầu ra</div>
+          <div class="khtn-surface-soft p-3 flex flex-col items-center gap-2">
+            <svg viewBox="0 0 110 42" class="w-24 h-9" aria-hidden="true"><polygon points="20,6 102,6 90,36 8,36" fill="#5eead4" stroke="#0d9488" stroke-width="2"/><text x="55" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#134e4a">Vào / Ra</text></svg>
+            <div class="text-sm font-extrabold">Hình bình hành</div>
+            <div class="text-sm khtn-muted">Đầu vào / Đầu ra</div>
           </div>
-          <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5">
-            <svg viewBox="0 0 110 42" class="w-24 h-9"><rect x="10" y="6" width="90" height="30" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="2"/><text x="55" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78350f">Xử lí</text></svg>
-            <div class="text-xs font-bold">Hình chữ nhật</div>
-            <div class="text-[11px] text-slate-500">Bước xử lí / tính toán</div>
+          <div class="khtn-surface-soft p-3 flex flex-col items-center gap-2">
+            <svg viewBox="0 0 110 42" class="w-24 h-9" aria-hidden="true"><rect x="10" y="6" width="90" height="30" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="2"/><text x="55" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78350f">Xử lí</text></svg>
+            <div class="text-sm font-extrabold">Hình chữ nhật</div>
+            <div class="text-sm khtn-muted">Bước xử lí / tính toán</div>
           </div>
-          <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5">
-            <svg viewBox="0 0 110 44" class="w-24 h-9"><polygon points="55,3 102,22 55,41 8,22" fill="#86efac" stroke="#16a34a" stroke-width="2"/><text x="55" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#14532d">Điều kiện?</text></svg>
-            <div class="text-xs font-bold">Hình thoi</div>
-            <div class="text-[11px] text-slate-500">Kiểm tra Đúng / Sai</div>
+          <div class="khtn-surface-soft p-3 flex flex-col items-center gap-2">
+            <svg viewBox="0 0 110 44" class="w-24 h-9" aria-hidden="true"><polygon points="55,3 102,22 55,41 8,22" fill="#86efac" stroke="#16a34a" stroke-width="2"/><text x="55" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#14532d">Điều kiện?</text></svg>
+            <div class="text-sm font-extrabold">Hình thoi</div>
+            <div class="text-sm khtn-muted">Kiểm tra Đúng / Sai</div>
           </div>
-          <div class="col-span-2 sm:col-span-1 rounded-xl p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1.5">
-            <svg viewBox="0 0 110 42" class="w-24 h-9">
+          <div class="col-span-2 sm:col-span-1 khtn-surface-soft p-3 flex flex-col items-center gap-2">
+            <svg viewBox="0 0 110 42" class="w-24 h-9" aria-hidden="true">
               <defs><marker id="miniArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0284c7"/></marker></defs>
               <line x1="16" y1="21" x2="90" y2="21" stroke="#0284c7" stroke-width="3.5" marker-end="url(#miniArr)"/>
             </svg>
-            <div class="text-xs font-bold">Đường mũi tên</div>
-            <div class="text-[11px] text-slate-500">Chỉ hướng đi tiếp theo</div>
+            <div class="text-sm font-extrabold">Đường mũi tên</div>
+            <div class="text-sm khtn-muted">Chỉ hướng đi tiếp theo</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- BƯỚC 2: PHÒNG TRỰC QUAN HOÁ ĐỒNG BỘ 3 KHUNG                         -->
+    <!-- BƯỚC 2: PHÒNG TRỰC QUAN HOÁ ĐỒNG BỘ 3 KHUNG (ADAPTIVE DUAL-AXIS)    -->
     <!-- =================================================================== -->
     <section id="step-2-lab" class="space-y-5">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-lg">🎮</span>
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold">Bước 2. Thử chạm xem sao! — Phòng Trực Quan Hoá Thuật Toán &amp; Chương Trình</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 trong 4 bài toán SGK bên dưới → đổi số Đầu vào → bấm <strong>▶ Chạy tự động</strong> hoặc <strong>⏭ Từng bước</strong> để thấy Sơ đồ khối, Scratch và Sân khấu chạy đồng bộ!</p>
-        </div>
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-extrabold">🎮 Bước 2. Thử chạm xem sao! — Phòng Trực Quan Hoá 3 Khung Đồng Bộ</h2>
+        <p class="text-base khtn-muted">
+          Chọn 1 trong 4 bài toán SGK, đổi số Đầu vào rồi bấm <strong>▶ Tự động chạy</strong> hoặc <strong>⏭ Từng bước</strong> để xem Sơ đồ khối, Scratch và Sân khấu chạy cùng lúc!
+        </p>
       </div>
 
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-md space-y-5">
-        <!-- 4 nút chọn kịch bản chuẩn SGK -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
-          <button type="button" data-scen="sum" onclick="selectScenario('sum')" class="scen-btn active text-left px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">
-            <div class="text-[11px] font-bold opacity-85">Bài 15 &amp; 17 · Tuần tự</div>
-            <div class="text-xs sm:text-sm font-extrabold">➕ Tính tổng 2 số a, b</div>
+      <div class="khtn-principle-stage space-y-5">
+        <!-- 4 kịch bản chuẩn SGK -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button type="button" data-scen="sum" onclick="selectScenario('sum')" class="scen-btn is-active min-h-[56px] text-left px-3.5 py-2.5 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">Bài 15 &amp; 17 · Tuần tự</div>
+            <div class="text-base font-extrabold">➕ Tính tổng 2 số a, b</div>
           </button>
-          <button type="button" data-scen="card" onclick="selectScenario('card')" class="scen-btn text-left px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">
-            <div class="text-[11px] font-bold opacity-85">Bài 17 (Hình 6.14) · Rẽ nhánh đủ</div>
-            <div class="text-xs sm:text-sm font-extrabold">💌 Bán thiệp: Lãi hay Lỗ?</div>
+          <button type="button" data-scen="card" onclick="selectScenario('card')" class="scen-btn min-h-[56px] text-left px-3.5 py-2.5 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">Hình 6.14 · Rẽ nhánh đủ</div>
+            <div class="text-base font-extrabold">💌 Bán thiệp: Lãi hay Lỗ?</div>
           </button>
-          <button type="button" data-scen="avg3" onclick="selectScenario('avg3')" class="scen-btn text-left px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">
-            <div class="text-[11px] font-bold opacity-85">Bài 17 (Hình 6.15) · Tuần tự + Rẽ nhánh</div>
-            <div class="text-xs sm:text-sm font-extrabold">⭐ Điểm TB 3 môn (&gt; 8.0?)</div>
+          <button type="button" data-scen="avg3" onclick="selectScenario('avg3')" class="scen-btn min-h-[56px] text-left px-3.5 py-2.5 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">Hình 6.15 · Tuần tự + Rẽ nhánh</div>
+            <div class="text-base font-extrabold">⭐ Điểm TB 3 môn (&gt; 8.0?)</div>
           </button>
-          <button type="button" data-scen="cat" onclick="selectScenario('cat')" class="scen-btn text-left px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 transition">
-            <div class="text-[11px] font-bold opacity-85">Bài 16 (Hình 6.10) · Cấu trúc Lặp</div>
-            <div class="text-xs sm:text-sm font-extrabold">🐱 Mèo đi đến khi chạm biên</div>
+          <button type="button" data-scen="cat" onclick="selectScenario('cat')" class="scen-btn min-h-[56px] text-left px-3.5 py-2.5 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">Hình 6.10 · Cấu trúc Lặp</div>
+            <div class="text-base font-extrabold">🐱 Mèo đi tới khi chạm biên</div>
           </button>
         </div>
 
-        <!-- Thanh nhập Đầu vào & nút Chạy -->
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Thanh nhập Đầu vào & Điều khiển -->
+        <div class="khtn-surface-soft p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border khtn-divider">
           <div id="scenInputs" class="flex flex-wrap items-center gap-3"></div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" id="autoPlayBtn" onclick="toggleAutoPlay()"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            <button type="button" id="autoPlayBtn" onclick="toggleAutoPlay()" class="khtn-cta min-h-[44px] text-sm">
               ▶ Tự động chạy
             </button>
-            <button type="button" onclick="stepScenario()"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">
+            <button type="button" onclick="stepScenario()" class="khtn-cta-subtle min-h-[44px] text-sm">
               ⏭ Từng bước
             </button>
-            <button type="button" onclick="resetScenario()"
-              class="px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <button type="button" onclick="resetScenario()" class="khtn-cta-subtle min-h-[44px] text-sm">
               🔄 Chạy lại
             </button>
           </div>
         </div>
 
-        <!-- Thanh trạng thái giải thích bước đang chạy -->
-        <div id="liveExplainBanner" class="rounded-2xl px-4 py-3 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 flex items-center gap-3 text-xs sm:text-sm">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 live-dot shrink-0"></span>
-          <div id="liveExplainText" class="font-semibold">Bấm <strong>▶ Tự động chạy</strong> hoặc <strong>⏭ Từng bước</strong> để xem Sơ đồ khối và Scratch chạy song song!</div>
+        <!-- Thanh trạng thái giải thích trực tiếp -->
+        <div id="liveExplainBanner" class="khtn-lab-readout">
+          <div id="liveExplainText" class="text-base font-semibold">
+            Bấm <strong>▶ Tự động chạy</strong> hoặc <strong>⏭ Từng bước</strong> để xem Sơ đồ khối và Scratch chạy song song!
+          </div>
         </div>
 
-        <!-- 3 KHUNG ĐỒNG BỘ: SƠ ĐỒ KHỐI | SCRATCH | SÂN KHẤU -->
+        <!-- 3 KHUNG ĐỒNG BỘ: SƠ ĐỒ KHỐI | SCRATCH | SÂN KHẤU & BỘ NHỚ -->
         <div class="grid lg:grid-cols-12 gap-4 items-stretch">
-          <!-- Cột 1: Sơ đồ khối SVG -->
-          <div class="lg:col-span-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-sky-700 dark:text-sky-400">1️⃣ SƠ ĐỒ KHỐI (Thuật toán)</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">Viền đỏ = Đang chạy</span>
+          <div class="lg:col-span-5 khtn-surface-soft border khtn-divider p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold" style="color: var(--sub-cd1);">1. Sơ đồ khối (Thuật toán)</span>
+              <span class="text-sm font-bold text-rose-700 dark:text-rose-300">Viền đỏ = Đang chạy</span>
             </div>
             <div id="flowchartPane" class="flex-1 flex items-center justify-center"></div>
           </div>
 
-          <!-- Cột 2: Chương trình Scratch -->
-          <div class="lg:col-span-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-amber-700 dark:text-amber-400">2️⃣ CHƯƠNG TRÌNH SCRATCH</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">Khối sáng đồng bộ</span>
+          <div class="lg:col-span-4 khtn-surface-soft border khtn-divider p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold" style="color: var(--sub-cd5);">2. Chương trình Scratch</span>
+              <span class="text-sm font-semibold khtn-muted">Sáng đồng bộ</span>
             </div>
-            <div id="scratchPane" class="flex-1 space-y-1.5 text-xs font-bold"></div>
+            <div id="scratchPane" class="flex-1 space-y-2 text-sm font-bold"></div>
           </div>
 
-          <!-- Cột 3: Sân khấu chạy thật + Bộ nhớ biến -->
-          <div class="lg:col-span-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col gap-3">
-            <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">3️⃣ SÂN KHẤU &amp; BỘ NHỚ</div>
-            <!-- Sân khấu SVG -->
-            <div id="stagePane" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 overflow-hidden"></div>
-            <!-- Hộp biến bộ nhớ -->
-            <div class="rounded-xl bg-slate-900 text-slate-100 p-3 space-y-1.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">📦 Bộ nhớ (Các biến số)</div>
-              <div id="varsPane" class="font-mono text-xs space-y-1"></div>
+          <div class="lg:col-span-3 khtn-surface-soft border khtn-divider p-4 flex flex-col gap-3">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd6);">3. Sân khấu &amp; Bộ nhớ</div>
+            <div id="stagePane" class="rounded-xl bg-white dark:bg-slate-900 border khtn-divider p-2 overflow-hidden"></div>
+            <div class="vars-console space-y-2">
+              <div class="text-sm font-extrabold text-amber-300">📦 Bộ nhớ (Các biến số)</div>
+              <div id="varsPane" class="khtn-nums text-sm font-bold tracking-wider space-y-1"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- MINI-GAME GHÉP SƠ ĐỒ KHỐI (HÌNH 6.4 SGK BÀI 15) -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">🧩 THỬ TAY NHANH · BÀI 15 (HÌNH 6.4 SGK)</span>
-            <h3 class="text-base sm:text-lg font-extrabold">Lắp ghép 6 hình khối thành Thuật toán tính Trung bình cộng hai số a, b</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Hãy bấm chọn lần lượt từng hình khối bên trái theo đúng trình tự từ <strong>Bắt đầu → Kết thúc</strong>!</p>
+      <!-- MINI-GAME GHÉP SƠ ĐỒ KHỐI (HÌNH 6.4 SGK BÀI 15) — SPLIT-WORKBENCH -->
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h3 class="text-lg sm:text-xl font-extrabold">🧩 Lắp ghép 6 khối thành Thuật toán tính Trung bình cộng a, b (Hình 6.4 SGK)</h3>
+            <p class="text-base khtn-muted">Bấm chọn lần lượt từng khối bên trái theo đúng trình tự từ <strong>Bắt đầu → Kết thúc</strong>.</p>
           </div>
-          <button type="button" onclick="resetPuzzle()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 transition">🔄 Xáo trộn lại</button>
+          <button type="button" onclick="resetPuzzle()" class="khtn-cta-subtle min-h-[44px] text-sm">🔄 Xáo trộn lại</button>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-5 items-start">
-          <div class="space-y-2">
-            <div class="text-xs font-bold text-slate-500">Chọn khối tiếp theo:</div>
-            <div id="puzzleChoices" class="grid sm:grid-cols-2 gap-2"></div>
-            <div id="puzzleFeedback" class="text-xs font-bold min-h-[20px]"></div>
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-controls">
+            <div class="text-sm font-bold khtn-muted">Chọn khối tiếp theo:</div>
+            <div id="puzzleChoices" class="grid sm:grid-cols-2 gap-2.5"></div>
+            <div id="puzzleFeedback" class="text-base font-bold min-h-[26px]"></div>
           </div>
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 space-y-1.5 min-h-[210px]">
-            <div class="text-xs font-bold text-slate-500 mb-2">Sơ đồ khối em đã lắp (<span id="puzzleCount">0</span>/6):</div>
-            <div id="puzzleBuilt" class="flex flex-col items-center gap-1"></div>
+          <div class="khtn-lab-stage min-h-[240px]">
+            <div class="text-sm font-bold khtn-muted w-full text-left">
+              Sơ đồ khối Khải đã lắp (<span id="puzzleCount" class="khtn-nums font-extrabold">0</span>/6):
+            </div>
+            <div id="puzzleBuilt" class="flex flex-col items-center gap-1.5 w-full"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- BƯỚC 3: THỬ THÁCH 6 CÂU KIẾM 6 SAO                                  -->
+    <!-- BƯỚC 3: THỬ THÁCH 6 CÂU KIẾM 6 SAO (LƯU SubjectProgress)            -->
     <!-- =================================================================== -->
     <section id="step-3-quiz" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/50 text-lg">⭐</span>
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold">Bước 3. Thử thách 6 câu kiếm 6 sao (Bài 15–16–17)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm chọn đáp án để nhận sao và xem giải thích tức thì!</p>
-          </div>
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-extrabold">⭐ Bước 3. Thử thách 6 câu kiếm 6 sao (Bài 15–16–17)</h2>
+          <p class="text-base khtn-muted">Bấm chọn đáp án để nhận sao, xem giải thích tức thì và tự lưu vào bảng tiến độ lớp 6A03!</p>
         </div>
-        <div class="flex items-center gap-2">
-          <div id="starScoreBadge" class="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-extrabold text-sm">
+        <div class="flex items-center gap-2.5">
+          <div id="starScoreBadge" class="khtn-star-pill text-base px-3.5 py-2 rounded-xl border khtn-divider bg-amber-50 dark:bg-amber-950/30">
             ⭐ 0 / 6 sao
           </div>
-          <button type="button" onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 transition">🔄 Làm lại</button>
+          <button type="button" onclick="resetQuiz()" class="khtn-cta-subtle min-h-[44px] text-sm">🔄 Làm lại</button>
         </div>
       </div>
 
@@ -372,13 +336,13 @@
 
   </main>
 
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-10">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+  <footer class="border-t khtn-divider mt-8">
+    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm khtn-muted">
       <div>Bài giảng 5 phút <strong>Chủ đề 6 (Bài 15–16–17) · Tin học 6 — Lớp 6A03</strong></div>
       <div class="flex items-center gap-3">
-        <a href="index.html" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">← Cổng học tập</a>
-        <span>•</span>
-        <a href="tin-hoc-tong-quan-on-thi.html" class="font-semibold text-amber-600 dark:text-amber-400 hover:underline">🏆 Trung tâm Ôn thi 10 điểm</a>
+        <a href="index.html" class="font-bold underline underline-offset-4">← Bản đồ tổng Tin học 6</a>
+        <span aria-hidden="true">·</span>
+        <a href="tin-hoc-tong-quan-on-thi.html" class="font-bold underline underline-offset-4">🏆 Trung tâm Ôn thi 10 điểm</a>
       </div>
     </div>
   </footer>
@@ -406,7 +370,7 @@
     function selectScenario(key) {
       stopAutoPlay();
       activeScen = key;
-      document.querySelectorAll('.scen-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-scen') === key));
+      document.querySelectorAll('.scen-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-scen') === key));
       renderScenarioInputs();
       renderFlowAndScratch();
       resetScenario();
@@ -416,39 +380,39 @@
       const box = document.getElementById('scenInputs');
       if (activeScen === 'sum') {
         box.innerHTML = `
-          <span class="text-xs font-extrabold text-sky-700 dark:text-sky-400">Đầu vào (Hình 6.13):</span>
-          <label class="text-xs font-bold flex items-center gap-1.5">Số a =
-            <input id="inA" type="number" value="15" onchange="resetScenario()" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <span class="text-sm font-extrabold" style="color: var(--sub-cd1);">Đầu vào (Hình 6.13):</span>
+          <label class="text-sm font-bold flex items-center gap-1.5">Số a =
+            <input id="inA" type="number" value="15" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>
-          <label class="text-xs font-bold flex items-center gap-1.5">Số b =
-            <input id="inB" type="number" value="27" onchange="resetScenario()" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <label class="text-sm font-bold flex items-center gap-1.5">Số b =
+            <input id="inB" type="number" value="27" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>`;
       } else if (activeScen === 'card') {
         box.innerHTML = `
-          <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Bán thiệp (nghìn đồng):</span>
-          <label class="text-xs font-bold flex items-center gap-1.5">Tiền bán a =
-            <input id="inSell" type="number" value="120" onchange="resetScenario()" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <span class="text-sm font-extrabold" style="color: var(--sub-cd6);">Bán thiệp (nghìn đồng):</span>
+          <label class="text-sm font-bold flex items-center gap-1.5">Tiền bán a =
+            <input id="inSell" type="number" value="120" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>
-          <label class="text-xs font-bold flex items-center gap-1.5">Vật liệu b =
-            <input id="inCost" type="number" value="80" onchange="resetScenario()" class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <label class="text-sm font-bold flex items-center gap-1.5">Vật liệu b =
+            <input id="inCost" type="number" value="80" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>
-          <button type="button" onclick="document.getElementById('inSell').value=70;document.getElementById('inCost').value=95;resetScenario();" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300">Thử trường hợp lỗ (70 &lt; 95)</button>`;
+          <button type="button" onclick="document.getElementById('inSell').value=70;document.getElementById('inCost').value=95;resetScenario();" class="khtn-cta-subtle min-h-[44px] text-sm">Thử bị lỗ (70 &lt; 95)</button>`;
       } else if (activeScen === 'avg3') {
         box.innerHTML = `
-          <span class="text-xs font-extrabold text-amber-700 dark:text-amber-400">3 đầu điểm:</span>
-          <label class="text-xs font-bold flex items-center gap-1">Toán (a):
-            <input id="inM" type="number" min="0" max="10" step="0.5" value="9" onchange="resetScenario()" class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <span class="text-sm font-extrabold" style="color: var(--sub-cd5);">3 đầu điểm:</span>
+          <label class="text-sm font-bold flex items-center gap-1.5">Toán (a):
+            <input id="inM" type="number" min="0" max="10" step="0.5" value="9" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>
-          <label class="text-xs font-bold flex items-center gap-1">Văn (b):
-            <input id="inV" type="number" min="0" max="10" step="0.5" value="8" onchange="resetScenario()" class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <label class="text-sm font-bold flex items-center gap-1.5">Văn (b):
+            <input id="inV" type="number" min="0" max="10" step="0.5" value="8" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>
-          <label class="text-xs font-bold flex items-center gap-1">Anh (c):
-            <input id="inE" type="number" min="0" max="10" step="0.5" value="8.5" onchange="resetScenario()" class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm"/>
+          <label class="text-sm font-bold flex items-center gap-1.5">Anh (c):
+            <input id="inE" type="number" min="0" max="10" step="0.5" value="8.5" onchange="resetScenario()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-base"/>
           </label>`;
       } else {
         box.innerHTML = `
-          <span class="text-xs font-extrabold text-teal-700 dark:text-teal-400">Khoảng cách tới biên (Hình 6.10):</span>
-          <select id="inSteps" onchange="resetScenario()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-xs sm:text-sm">
+          <span class="text-sm font-extrabold" style="color: var(--sub-cd3);">Khoảng cách tới biên (Hình 6.10):</span>
+          <select id="inSteps" onchange="resetScenario()" class="min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-sm">
             <option value="3">30 bước (3 lần lặp × 10 bước)</option>
             <option value="4" selected>40 bước (4 lần lặp × 10 bước)</option>
             <option value="5">50 bước (5 lần lặp × 10 bước)</option>
@@ -462,7 +426,7 @@
 
       if (activeScen === 'sum') {
         fc.innerHTML = `
-          <svg viewBox="0 0 320 330" class="w-full max-w-[330px] h-auto">
+          <svg viewBox="0 0 320 330" class="w-full max-w-[330px] h-auto" role="img" aria-label="Sơ đồ khối tính tổng a và b">
             <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
             <line x1="160" y1="40" x2="160" y2="66" stroke="#64748b" stroke-width="2.2" marker-end="url(#a1)"/>
             <line x1="160" y1="108" x2="160" y2="136" stroke="#64748b" stroke-width="2.2" marker-end="url(#a1)"/>
@@ -485,20 +449,20 @@
             <text x="160" y="300" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">Kết thúc</text>
           </svg>`;
         sc.innerHTML = `
-          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-500 text-white">🚩 khi nhấn vào lá cờ xanh</div>
-          <div id="s-hello" class="scr-block px-3 py-2 rounded bg-purple-600 text-white">💬 nói [Cùng làm toán nhé!] trong (2) giây</div>
-          <div id="s-in" class="scr-block space-y-1 p-1.5 rounded-xl bg-sky-100/70 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-800">
-            <div class="px-2.5 py-1.5 rounded bg-sky-500 text-white">❓ hỏi [Nhập số a:] và đợi</div>
-            <div class="px-2.5 py-1.5 rounded bg-orange-500 text-white">📦 đặt [a] là (trả lời)</div>
-            <div class="px-2.5 py-1.5 rounded bg-sky-500 text-white">❓ hỏi [Nhập số b:] và đợi</div>
-            <div class="px-2.5 py-1.5 rounded bg-orange-500 text-white">📦 đặt [b] là (trả lời)</div>
+          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-600 text-white">🚩 khi nhấn vào lá cờ xanh</div>
+          <div id="s-hello" class="scr-block px-3 py-2 rounded bg-purple-700 text-white">💬 nói [Cùng làm toán nhé!] trong (2) giây</div>
+          <div id="s-in" class="scr-block space-y-1.5 p-2 rounded-xl bg-sky-100/80 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-800">
+            <div class="px-2.5 py-1.5 rounded bg-sky-600 text-white">❓ hỏi [Nhập số a:] và đợi</div>
+            <div class="px-2.5 py-1.5 rounded bg-orange-600 text-white">📦 đặt [a] là (trả lời)</div>
+            <div class="px-2.5 py-1.5 rounded bg-sky-600 text-white">❓ hỏi [Nhập số b:] và đợi</div>
+            <div class="px-2.5 py-1.5 rounded bg-orange-600 text-white">📦 đặt [b] là (trả lời)</div>
           </div>
-          <div id="s-proc" class="scr-block px-3 py-2 rounded bg-orange-500 text-white">🧮 đặt [tong] là <span class="px-1.5 py-0.5 rounded bg-emerald-500">(a) + (b)</span></div>
-          <div id="s-out" class="scr-block px-3 py-2 rounded bg-purple-600 text-white">💬 nói <span class="px-1.5 py-0.5 rounded bg-emerald-500">nối [Tổng a và b là: ] (tong)</span></div>
-          <div id="s-end" class="scr-block px-3 py-1.5 rounded-b-xl bg-slate-600 text-white text-[11px]">⏹ Kết thúc chương trình</div>`;
+          <div id="s-proc" class="scr-block px-3 py-2 rounded bg-orange-600 text-white">🧮 đặt [tong] là <span class="px-1.5 py-0.5 rounded bg-emerald-600">(a) + (b)</span></div>
+          <div id="s-out" class="scr-block px-3 py-2 rounded bg-purple-700 text-white">💬 nói <span class="px-1.5 py-0.5 rounded bg-emerald-600">nối [Tổng là: ] (tong)</span></div>
+          <div id="s-end" class="scr-block px-3 py-2 rounded-b-xl bg-slate-700 text-white text-sm">⏹ Kết thúc chương trình</div>`;
       } else if (activeScen === 'card') {
         fc.innerHTML = `
-          <svg viewBox="0 0 360 350" class="w-full max-w-[360px] h-auto">
+          <svg viewBox="0 0 360 350" class="w-full max-w-[360px] h-auto" role="img" aria-label="Sơ đồ khối bán thiệp Hình 6.14">
             <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
             <line x1="180" y1="36" x2="180" y2="54" stroke="#64748b" stroke-width="2" marker-end="url(#a2)"/>
             <line x1="180" y1="96" x2="180" y2="114" stroke="#64748b" stroke-width="2" marker-end="url(#a2)"/>
@@ -537,21 +501,21 @@
             <text x="180" y="334" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Kết thúc</text>
           </svg>`;
         sc.innerHTML = `
-          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-500 text-white">🚩 khi nhấn vào lá cờ xanh</div>
-          <div id="s-in" class="scr-block space-y-1 p-1.5 rounded-xl bg-sky-100/70 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-800">
-            <div class="px-2.5 py-1 rounded bg-sky-500 text-white">❓ hỏi [Nhập tiền bán:] → đặt [a]</div>
-            <div class="px-2.5 py-1 rounded bg-sky-500 text-white">❓ hỏi [Nhập vật liệu:] → đặt [b]</div>
+          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-600 text-white">🚩 khi nhấn vào lá cờ xanh</div>
+          <div id="s-in" class="scr-block space-y-1.5 p-2 rounded-xl bg-sky-100/80 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-800">
+            <div class="px-2.5 py-1.5 rounded bg-sky-600 text-white">❓ hỏi [Nhập tiền bán:] → đặt [a]</div>
+            <div class="px-2.5 py-1.5 rounded bg-sky-600 text-white">❓ hỏi [Nhập vật liệu:] → đặt [b]</div>
           </div>
-          <div class="rounded-xl border-l-4 border-amber-500 pl-2 space-y-1">
-            <div id="s-cond" class="scr-block px-2.5 py-1.5 rounded bg-amber-500 text-white">🔀 nếu <span class="px-1.5 py-0.5 rounded bg-emerald-500">(a &gt; b) hoặc (a = b)</span> thì</div>
-            <div id="s-yes" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-600 text-white">💬 nói nối [Tiền lãi là: ] (a − b)</div>
-            <div class="px-2.5 py-1 rounded bg-amber-500 text-white text-[11px]">còn không thì</div>
-            <div id="s-no" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-600 text-white">💬 nói nối [Tiền bị lỗ là: ] (b − a)</div>
+          <div class="rounded-xl border-l-4 border-amber-600 pl-2 space-y-1.5">
+            <div id="s-cond" class="scr-block px-2.5 py-2 rounded bg-amber-600 text-white">🔀 nếu <span class="px-1.5 py-0.5 rounded bg-emerald-600">(a &gt; b) hoặc (a = b)</span> thì</div>
+            <div id="s-yes" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-700 text-white">💬 nói nối [Tiền lãi là: ] (a − b)</div>
+            <div class="px-2.5 py-1.5 rounded bg-amber-600 text-white text-sm">còn không thì</div>
+            <div id="s-no" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-700 text-white">💬 nói nối [Tiền bị lỗ là: ] (b − a)</div>
           </div>
-          <div id="s-end" class="scr-block px-3 py-1.5 rounded-b-xl bg-slate-600 text-white text-[11px]">⏹ Kết thúc chương trình</div>`;
+          <div id="s-end" class="scr-block px-3 py-2 rounded-b-xl bg-slate-700 text-white text-sm">⏹ Kết thúc chương trình</div>`;
       } else if (activeScen === 'avg3') {
         fc.innerHTML = `
-          <svg viewBox="0 0 360 360" class="w-full max-w-[360px] h-auto">
+          <svg viewBox="0 0 360 360" class="w-full max-w-[360px] h-auto" role="img" aria-label="Sơ đồ khối điểm trung bình 3 môn Hình 6.15">
             <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
             <line x1="180" y1="34" x2="180" y2="52" stroke="#64748b" stroke-width="2" marker-end="url(#a3)"/>
             <line x1="180" y1="90" x2="180" y2="108" stroke="#64748b" stroke-width="2" marker-end="url(#a3)"/>
@@ -585,19 +549,19 @@
             <text x="180" y="344" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Kết thúc</text>
           </svg>`;
         sc.innerHTML = `
-          <div id="s-start" class="scr-block px-3 py-1.5 rounded-t-2xl rounded-b bg-amber-500 text-white">🚩 khi nhấn vào lá cờ xanh</div>
-          <div id="s-in" class="scr-block px-3 py-1.5 rounded bg-sky-500 text-white">❓ hỏi nhập Toán (a), Văn (b), Anh (c)</div>
-          <div id="s-proc" class="scr-block px-3 py-2 rounded bg-orange-500 text-white">🧮 đặt [DTB] là <span class="px-1.5 py-0.5 rounded bg-emerald-500">(a + b + c) / 3</span></div>
-          <div class="rounded-xl border-l-4 border-amber-500 pl-2 space-y-1">
-            <div id="s-cond" class="scr-block px-2.5 py-1.5 rounded bg-amber-500 text-white">🔀 nếu <span class="px-1.5 py-0.5 rounded bg-emerald-500">(DTB) &gt; (8.0)</span> thì</div>
-            <div id="s-yes" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-600 text-white">💬 nói [Bạn được thưởng ngôi sao ⭐]</div>
-            <div class="px-2.5 py-1 rounded bg-amber-500 text-white text-[11px]">còn không thì</div>
-            <div id="s-no" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-600 text-white">💬 nói [Bạn cố gắng lên nhé!]</div>
+          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-600 text-white">🚩 khi nhấn vào lá cờ xanh</div>
+          <div id="s-in" class="scr-block px-3 py-2 rounded bg-sky-600 text-white">❓ hỏi nhập Toán (a), Văn (b), Anh (c)</div>
+          <div id="s-proc" class="scr-block px-3 py-2 rounded bg-orange-600 text-white">🧮 đặt [DTB] là <span class="px-1.5 py-0.5 rounded bg-emerald-600">(a + b + c) / 3</span></div>
+          <div class="rounded-xl border-l-4 border-amber-600 pl-2 space-y-1.5">
+            <div id="s-cond" class="scr-block px-2.5 py-2 rounded bg-amber-600 text-white">🔀 nếu <span class="px-1.5 py-0.5 rounded bg-emerald-600">(DTB) &gt; (8.0)</span> thì</div>
+            <div id="s-yes" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-700 text-white">💬 nói [Bạn được thưởng ngôi sao ⭐]</div>
+            <div class="px-2.5 py-1.5 rounded bg-amber-600 text-white text-sm">còn không thì</div>
+            <div id="s-no" class="scr-block ml-2 px-2.5 py-1.5 rounded bg-purple-700 text-white">💬 nói [Bạn cố gắng lên nhé!]</div>
           </div>
-          <div id="s-end" class="scr-block px-3 py-1.5 rounded-b-xl bg-slate-600 text-white text-[11px]">⏹ Kết thúc chương trình</div>`;
+          <div id="s-end" class="scr-block px-3 py-2 rounded-b-xl bg-slate-700 text-white text-sm">⏹ Kết thúc chương trình</div>`;
       } else {
         fc.innerHTML = `
-          <svg viewBox="0 0 360 320" class="w-full max-w-[360px] h-auto">
+          <svg viewBox="0 0 360 320" class="w-full max-w-[360px] h-auto" role="img" aria-label="Sơ đồ khối cấu trúc lặp mèo chạm biên Hình 6.10">
             <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
             <line x1="150" y1="36" x2="150" y2="66" stroke="#64748b" stroke-width="2.2" marker-end="url(#a4)"/>
             <line x1="150" y1="142" x2="150" y2="176" stroke="#10b981" stroke-width="2.2" marker-end="url(#a4)"/>
@@ -624,32 +588,28 @@
             <text x="294" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Kết thúc</text>
           </svg>`;
         sc.innerHTML = `
-          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-500 text-white">🚩 khi nhấn vào lá cờ xanh</div>
-          <div class="rounded-xl border-l-4 border-amber-500 pl-2 space-y-1.5">
-            <div id="s-cond" class="scr-block px-2.5 py-2 rounded bg-amber-500 text-white">🔁 lặp lại cho đến khi <span class="px-1.5 py-0.5 rounded bg-sky-500">chạm biên</span></div>
-            <div id="s-move" class="scr-block ml-3 px-2.5 py-2 rounded bg-blue-600 text-white">🐾 di chuyển (10) bước</div>
-            <div class="px-2.5 py-1 rounded bg-amber-500 text-white text-[11px]">↺ quay lên kiểm tra điều kiện</div>
+          <div id="s-start" class="scr-block px-3 py-2 rounded-t-2xl rounded-b bg-amber-600 text-white">🚩 khi nhấn vào lá cờ xanh</div>
+          <div class="rounded-xl border-l-4 border-amber-600 pl-2 space-y-1.5">
+            <div id="s-cond" class="scr-block px-2.5 py-2 rounded bg-amber-600 text-white">🔁 lặp lại cho đến khi <span class="px-1.5 py-0.5 rounded bg-sky-600">chạm biên</span></div>
+            <div id="s-move" class="scr-block ml-3 px-2.5 py-2 rounded bg-blue-700 text-white">🐾 di chuyển (10) bước</div>
+            <div class="px-2.5 py-1.5 rounded bg-amber-600 text-white text-sm">↺ quay lên kiểm tra điều kiện</div>
           </div>
-          <div id="s-stop" class="scr-block px-3 py-2 rounded bg-amber-600 text-white">🛑 dừng lại tất cả</div>
-          <div id="s-end" class="scr-block px-3 py-1.5 rounded-b-xl bg-slate-600 text-white text-[11px]">⏹ Kết thúc chương trình</div>`;
+          <div id="s-stop" class="scr-block px-3 py-2 rounded bg-amber-700 text-white">🛑 dừng lại tất cả</div>
+          <div id="s-end" class="scr-block px-3 py-2 rounded-b-xl bg-slate-700 text-white text-sm">⏹ Kết thúc chương trình</div>`;
       }
     }
 
     function renderStage(bubbleText, catXPercent, badgeEmoji) {
       const x = Math.min(82, Math.max(12, catXPercent || 22));
       document.getElementById('stagePane').innerHTML = `
-        <svg viewBox="0 0 240 155" class="w-full h-auto">
+        <svg viewBox="0 0 240 155" class="w-full h-auto" role="img" aria-label="Sân khấu chú mèo Scratch">
           <rect x="0" y="0" width="240" height="155" rx="10" fill="#eff6ff"/>
-          <!-- Mặt đất -->
           <rect x="0" y="125" width="240" height="30" fill="#bbf7d0"/>
-          <!-- Cột biên phải (hiện rõ khi chạy bài Mèo) -->
           ${activeScen === 'cat' ? `<rect x="218" y="16" width="12" height="110" rx="3" fill="#ef4444"/><text x="210" y="30" text-anchor="end" font-size="9" font-weight="800" fill="#dc2626">BIÊN</text>` : ''}
-          <!-- Bong bóng thoại -->
           ${bubbleText ? `
             <rect x="12" y="12" width="196" height="44" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
             <text x="110" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${bubbleText}</text>
           ` : ''}
-          <!-- Chú mèo Scratch mini SVG -->
           <g transform="translate(${x * 2.1}, 96)">
             <circle cx="0" cy="0" r="18" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
             <polygon points="-14,-11 -8,-25 -2,-15" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>
@@ -665,8 +625,8 @@
     function renderVars(varsObj) {
       const entries = Object.entries(varsObj);
       document.getElementById('varsPane').innerHTML = entries.length
-        ? entries.map(([k, v]) => `<div class="flex justify-between"><span class="text-slate-400">${k}:</span><span class="font-extrabold text-emerald-300">${v}</span></div>`).join('')
-        : '<div class="text-slate-400">(Chưa có dữ liệu)</div>';
+        ? entries.map(([k, v]) => `<div class="flex justify-between gap-2"><span class="text-slate-300">${k}:</span><span class="font-extrabold text-emerald-300">${v}</span></div>`).join('')
+        : '<div class="text-slate-300 font-medium">(Chưa có dữ liệu)</div>';
     }
 
     function buildScenarioSteps() {
@@ -727,19 +687,19 @@
           steps.push({
             f: 'f-cond', s: 's-cond',
             txt: `🔁 Lần kiểm tra ${i + 1}: "Chưa chạm biên?" → ĐÚNG (mới đi ${curDist}/${totalSteps * 10} bước) → đi xuống lặp tiếp!`,
-            bubble: `Chưa chạm biên! Đi tiếp`, catX: xBefore,
+            bubble: 'Chưa chạm biên! Đi tiếp', catX: xBefore,
             vars: { 'Đã đi': curDist + ' bước', 'Chưa chạm biên?': 'ĐÚNG' }
           });
           steps.push({
             f: 'f-move', s: 's-move',
-            txt: `🐾 Thực hiện lệnh trong vòng lặp: Di chuyển 10 bước (tổng ${nextDist} bước) rồi vòng mũi tên quay lên kiểm tra lại!`,
+            txt: `🐾 Thực hiện lệnh trong vòng lặp: Di chuyển 10 bước (tổng ${nextDist} bước) rồi quay lên kiểm tra lại!`,
             bubble: `Bước +10 → (${nextDist} bước)`, catX: xAfter,
             vars: { 'Đã đi': nextDist + ' bước', 'Lần lặp': `${i + 1}/${totalSteps}` }
           });
         }
         steps.push({
           f: 'f-cond', s: 's-cond',
-          txt: `🎯 Kiểm tra lần cuối: "Chưa chạm biên?" → SAI (ĐÃ CHẠM BIÊN ĐỎ!) → Rẽ phải thoát vòng lặp!`,
+          txt: '🎯 Kiểm tra lần cuối: "Chưa chạm biên?" → SAI (ĐÃ CHẠM BIÊN ĐỎ!) → Rẽ phải thoát vòng lặp!',
           bubble: 'Chạm biên rồi! Thoát lặp', catX: 82, emoji: '🚩',
           vars: { 'Đã đi': (totalSteps * 10) + ' bước', 'Chưa chạm biên?': 'SAI (Thoát!)' }
         });
@@ -775,9 +735,7 @@
     }
 
     function stepScenario() {
-      if (scenIdx >= scenSteps.length - 1) {
-        scenIdx = -1;
-      }
+      if (scenIdx >= scenSteps.length - 1) scenIdx = -1;
       scenIdx++;
       const st = scenSteps[scenIdx];
       clearHighlights();
@@ -788,10 +746,7 @@
       document.getElementById('liveExplainText').textContent = st.txt;
       renderStage(st.bubble, st.catX, st.emoji || '');
       renderVars(st.vars);
-
-      if (scenIdx >= scenSteps.length - 1) {
-        stopAutoPlay();
-      }
+      if (scenIdx >= scenSteps.length - 1) stopAutoPlay();
     }
 
     function stopAutoPlay() {
@@ -801,20 +756,14 @@
     }
 
     function toggleAutoPlay() {
-      if (autoTimer) {
-        stopAutoPlay();
-        return;
-      }
+      if (autoTimer) { stopAutoPlay(); return; }
       if (scenIdx >= scenSteps.length - 1) resetScenario();
       const btn = document.getElementById('autoPlayBtn');
       btn.textContent = '⏸ Tạm dừng';
       stepScenario();
       autoTimer = setInterval(() => {
-        if (scenIdx >= scenSteps.length - 1) {
-          stopAutoPlay();
-        } else {
-          stepScenario();
-        }
+        if (scenIdx >= scenSteps.length - 1) stopAutoPlay();
+        else stepScenario();
       }, 1450);
     }
 
@@ -822,12 +771,12 @@
      * 3. MINI-GAME GHÉP SƠ ĐỒ KHỐI (HÌNH 6.4 SGK BÀI 15)
      * ===================================================================== */
     const PUZZLE_CORRECT = [
-      { id: 1, label: 'Bắt đầu', shape: 'rounded-full bg-rose-200 dark:bg-rose-900/60 border-rose-500 text-rose-900 dark:text-rose-100' },
-      { id: 2, label: 'Nhập giá trị a, giá trị b', shape: '-skew-x-12 bg-teal-200 dark:bg-teal-900/60 border-teal-500 text-teal-900 dark:text-teal-100' },
-      { id: 3, label: 'Tổng ← a + b', shape: 'rounded-lg bg-amber-200 dark:bg-amber-900/60 border-amber-500 text-amber-900 dark:text-amber-100' },
-      { id: 4, label: 'Trung bình cộng ← Tổng : 2', shape: 'rounded-lg bg-amber-200 dark:bg-amber-900/60 border-amber-500 text-amber-900 dark:text-amber-100' },
-      { id: 5, label: 'Thông báo giá trị trung bình cộng', shape: '-skew-x-12 bg-teal-200 dark:bg-teal-900/60 border-teal-500 text-teal-900 dark:text-teal-100' },
-      { id: 6, label: 'Kết thúc', shape: 'rounded-full bg-rose-200 dark:bg-rose-900/60 border-rose-500 text-rose-900 dark:text-rose-100' }
+      { id: 1, label: 'Bắt đầu', shape: 'rounded-full bg-rose-100 dark:bg-rose-900/50 border-rose-500 text-rose-900 dark:text-rose-100' },
+      { id: 2, label: 'Nhập giá trị a, giá trị b', shape: 'rounded-xl bg-teal-100 dark:bg-teal-900/50 border-teal-500 text-teal-900 dark:text-teal-100' },
+      { id: 3, label: 'Tổng ← a + b', shape: 'rounded-lg bg-amber-100 dark:bg-amber-900/50 border-amber-500 text-amber-900 dark:text-amber-100' },
+      { id: 4, label: 'Trung bình cộng ← Tổng : 2', shape: 'rounded-lg bg-amber-100 dark:bg-amber-900/50 border-amber-500 text-amber-900 dark:text-amber-100' },
+      { id: 5, label: 'Thông báo giá trị trung bình cộng', shape: 'rounded-xl bg-teal-100 dark:bg-teal-900/50 border-teal-500 text-teal-900 dark:text-teal-100' },
+      { id: 6, label: 'Kết thúc', shape: 'rounded-full bg-rose-100 dark:bg-rose-900/50 border-rose-500 text-rose-900 dark:text-rose-100' }
     ];
     let puzzlePool = [];
     let puzzleBuiltIds = [];
@@ -845,15 +794,18 @@
       if (id === expected) {
         puzzleBuiltIds.push(id);
         if (puzzleBuiltIds.length === PUZZLE_CORRECT.length) {
-          fb.className = 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400';
-          fb.textContent = '🎉 Tuyệt vời! Em đã ghép chính xác 100% sơ đồ khối Hình 6.4 SGK!';
+          fb.className = 'text-base font-extrabold text-emerald-700 dark:text-emerald-300';
+          fb.textContent = '🎉 Quá đỉnh! Khải đã ghép chính xác 100% sơ đồ khối Hình 6.4 SGK!';
+          if (window.SubjectProgress) {
+            window.SubjectProgress.markTaskDone('tin6_puzzle_h64', true);
+          }
         } else {
-          fb.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+          fb.className = 'text-base font-bold text-emerald-700 dark:text-emerald-300';
           fb.textContent = '✅ Chính xác! Chọn bước tiếp theo nào...';
         }
         renderPuzzle();
       } else {
-        fb.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
+        fb.className = 'text-base font-bold text-rose-700 dark:text-rose-300';
         fb.textContent = '🤔 Chưa đúng thứ tự rồi! Gợi ý: Bắt đầu → Đầu vào (a, b) → Tính Tổng → Chia 2 → Đầu ra → Kết thúc.';
       }
     }
@@ -863,24 +815,24 @@
       document.getElementById('puzzleChoices').innerHTML = puzzlePool.map(b => {
         const used = puzzleBuiltIds.includes(b.id);
         return `<button type="button" ${used ? 'disabled' : ''} onclick="pickPuzzleBlock(${b.id})"
-          class="px-3 py-2.5 border-2 text-xs font-extrabold transition ${b.shape} ${used ? 'opacity-30 cursor-not-allowed' : 'hover:scale-[1.02] shadow-sm'}">
-          <span class="${b.shape.includes('skew') ? 'inline-block skew-x-12' : ''}">${b.label}</span>
+          class="min-h-[48px] px-3.5 py-2.5 border-2 text-sm font-extrabold ${b.shape} ${used ? 'opacity-30 cursor-not-allowed' : 'hover:opacity-90'}">
+          ${b.label}
         </button>`;
       }).join('');
 
       document.getElementById('puzzleBuilt').innerHTML = puzzleBuiltIds.length
         ? puzzleBuiltIds.map((id, i) => {
             const b = PUZZLE_CORRECT.find(x => x.id === id);
-            return `${i > 0 ? '<div class="text-slate-400 font-extrabold leading-none">↓</div>' : ''}
-              <div class="px-4 py-1.5 border-2 text-xs font-extrabold ${b.shape}">
-                <span class="${b.shape.includes('skew') ? 'inline-block skew-x-12' : ''}">${b.label}</span>
+            return `${i > 0 ? '<div class="khtn-muted font-extrabold text-base leading-none">↓</div>' : ''}
+              <div class="px-4 py-2 border-2 text-sm font-extrabold ${b.shape}">
+                ${b.label}
               </div>`;
           }).join('')
-        : '<div class="text-xs text-slate-400 italic py-10">Bấm khối "Bắt đầu" bên trái để lắp sơ đồ...</div>';
+        : '<div class="text-base khtn-muted py-10 text-center">Bấm khối "Bắt đầu" bên trái để lắp sơ đồ...</div>';
     }
 
     /* =====================================================================
-     * 4. BƯỚC 3: THỬ THÁCH 6 CÂU KIẾM 6 SAO
+     * 4. BƯỚC 3: THỬ THÁCH 6 CÂU KIẾM 6 SAO (ĐỒNG BỘ SubjectProgress)
      * ===================================================================== */
     const QUIZ_DATA = [
       {
@@ -937,29 +889,39 @@
         const ok = picked === item.ans;
         if (ok) stars++;
         return `
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">Câu ${idx + 1} · ${item.tag}</span>
-              ${done ? (ok ? '<span class="text-xs font-extrabold text-amber-500">⭐ +1 sao!</span>' : '<span class="text-xs font-extrabold text-rose-500">Chưa đúng</span>') : ''}
+          <div class="khtn-surface p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold" style="color: var(--sub-cd6);">Câu ${idx + 1} · ${item.tag}</span>
+              ${done ? (ok ? '<span class="text-sm font-extrabold text-amber-600 dark:text-amber-400">⭐ +1 sao!</span>' : '<span class="text-sm font-extrabold text-rose-600 dark:text-rose-400">Chưa đúng</span>') : ''}
             </div>
-            <div class="font-bold text-sm">${item.q}</div>
-            <div class="space-y-1.5">
+            <div class="font-bold text-base leading-snug">${item.q}</div>
+            <div class="space-y-2">
               ${item.opts.map((opt, oi) => {
-                let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-sky-400';
+                let cls = '';
                 if (done) {
-                  if (oi === item.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold';
-                  else if (oi === picked) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200';
+                  if (oi === item.ans) cls = 'is-correct';
+                  else if (oi === picked) cls = 'is-wrong';
                 }
                 return `<button type="button" ${done ? 'disabled' : ''} onclick="answerQuiz(${idx},${oi})"
-                  class="w-full text-left px-3 py-2 rounded-xl border text-xs transition ${cls}">
-                  <strong class="mr-1">${labels[oi]}.</strong>${opt}
+                  class="khtn-choice-btn ${cls}">
+                  <strong class="shrink-0">${labels[oi]}.</strong><span>${opt}</span>
                 </button>`;
               }).join('')}
             </div>
-            ${done ? `<div class="rounded-xl p-2.5 text-xs bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900">💡 ${item.exp}</div>` : ''}
+            ${done ? `<div class="khtn-sol-drawer text-base">💡 ${item.exp}</div>` : ''}
           </div>`;
       }).join('');
-      document.getElementById('starScoreBadge').textContent = `⭐ ${stars} / ${QUIZ_DATA.length} sao`;
+
+      let bestStars = stars;
+      if (window.SubjectProgress) {
+        if (stars > 0) {
+          window.SubjectProgress.saveLessonStars('tin6_bai_15_16_17', stars, QUIZ_DATA.length);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+        const saved = window.SubjectProgress.getLessonStars('tin6_bai_15_16_17');
+        if (saved && saved.stars > bestStars) bestStars = saved.stars;
+      }
+      document.getElementById('starScoreBadge').textContent = `⭐ ${stars} / ${QUIZ_DATA.length} sao` + (bestStars > stars ? ` (Kỷ lục: ${bestStars})` : '');
     }
 
     function answerQuiz(qIdx, optIdx) {
@@ -974,7 +936,16 @@
     }
 
     /* =====================================================================
-     * 5. KHỞI TẠO
+     * 5. KẾT NỐI ROUTE CÂY TRI THỨC ATLAS v3.3.2
+     * ===================================================================== */
+    window.onAtlasRoute = function (hash) {
+      if (!hash) return;
+      const target = document.querySelector(hash);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    /* =====================================================================
+     * 6. KHỞI TẠO
      * ===================================================================== */
     selectScenario('sum');
     resetPuzzle();
