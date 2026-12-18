@@ -11,12 +11,13 @@
 | :---: | :---: | :--- | :--- | :---: | :--- |
 | 1 | Hạ tầng | Cổng Học Tập Tin học 6 (Atlas v3.3.2) | [index.html](index.html) | ✅ Đã xuất bản | Masthead gọn, Tiến độ sống `SubjectProgress` + thẻ `▶️ Học tiếp`, Mindmap SVG 6 Chủ đề trong `.khtn-mindmap-stage` (ngang Desktop / dọc Mobile), lọc 6 Chủ đề (17 bài) |
 | 2 | Tổng hợp | Trung tâm Tổng quan & Ôn thi 10 điểm Tin học 6 (Atlas v3.3.2) | [tin-hoc-tong-quan-on-thi.html](tin-hoc-tong-quan-on-thi.html) | ✅ Đã xuất bản | Điều hướng Cây dọc 6 khu vực: Mind Map SVG + 4 Nguyên lý gốc + 6 Lab Mô phỏng (Split-Workbench) + Đấu Phản xạ 60s (24 câu Combo Streak) + 6 Bẫy Che ô & 16 Flashcard + 9 Tự luận 2 chế độ + Đề thi thử 25 câu + Thanh Cấp bậc 4 hạng |
-| 3 | Chủ đề 6 | Bài giảng 5 phút: Bài 15, 16, 17 — Thuật toán, Sơ đồ khối & Chương trình máy tính | [tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html](tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html) | ✅ Đã xuất bản | Nguyên lý gốc 1 câu + Hiểu nhanh 2 phút + Phòng trực quan hoá 3 khung đồng bộ (Sơ đồ khối ↔ Scratch ↔ Sân khấu) + Mini-game ghép khối Hình 6.4 + 6 câu 6 sao (`SubjectProgress`) |
-| 4 | Hạ tầng | Hệ giao diện Warm Interactive Lab v3.3.2 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Sidebar liền mạch `100vh` kéo giãn `256–390px`, Active Path Beacon đỏ trầm, `.khtn-mindmap-stage`, `.khtn-lab-split`, 3 Lớp Gây Hứng Thú & màu nhấn 6 Chủ đề Tin học 6 |
-| 5 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share + `SubjectProgress`) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `tin_hoc_6_theme`, TTS `< 170` ký tự, `#ttsBar`, `SubjectProgress` v3.1+ |
-| 6 | Hạ tầng | Cấu hình Cây Tri Thức & Chỉ mục 17 bài SGK | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `currentSlug: 'tin-hoc-6'`, `storagePrefix: 'tin6'`, 4 tầng Cây Tri Thức + `lessonsIndex` 17 bài + `legacyHashMap` |
-| 7 | Hạ tầng | Động cơ Cây Tri Thức Atlas v3.3.2 dùng chung | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Resizable Sidebar `#atlasResizeHandle`, Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl+K` |
-| 8 | Hạ tầng | Quy tắc Fast-Path, Atlas v3.3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, 9 Luật Thép & bảo vệ bản quyền |
+| 3 | Chuyên đề gốc | Chuyên đề: Vì sao 0 và 1 tạo nên cả Thế Giới Số? (8 Chặng · 9 Lab) | [tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html](tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html) | ✅ Đã xuất bản | Từ Transistor 0V/5V → Bit/Byte → Dec/Bin/Hex & Toán `+−×÷`/Cổng XOR+AND → UTF-8 → RGB 24-bit & Sóng âm Web Audio → Video FPS & CPU/Game → Gói tin Internet & Tháp 7 Tầng → Phản xạ 60s (20 câu) & 10 Sao |
+| 4 | Chủ đề 6 | Bài giảng 5 phút: Bài 15, 16, 17 — Thuật toán, Sơ đồ khối & Chương trình máy tính | [tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html](tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html) | ✅ Đã xuất bản | Nguyên lý gốc 1 câu + Hiểu nhanh 2 phút + Phòng trực quan hoá 3 khung đồng bộ (Sơ đồ khối ↔ Scratch ↔ Sân khấu) + Mini-game ghép khối Hình 6.4 + 6 câu 6 sao (`SubjectProgress`) |
+| 5 | Hạ tầng | Hệ giao diện Warm Interactive Lab v3.3.2 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Sidebar liền mạch `100vh` kéo giãn `256–390px`, Active Path Beacon đỏ trầm, `.khtn-mindmap-stage`, `.khtn-lab-split`, 3 Lớp Gây Hứng Thú & màu nhấn 6 Chủ đề Tin học 6 |
+| 6 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share + `SubjectProgress`) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `tin_hoc_6_theme`, TTS `< 170` ký tự, `#ttsBar`, `SubjectProgress` v3.1+ |
+| 7 | Hạ tầng | Cấu hình Cây Tri Thức & Chỉ mục 17 bài SGK | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Sẵn sàng | `currentSlug: 'tin-hoc-6'`, `storagePrefix: 'tin6'`, 4 tầng Cây Tri Thức + nhánh Chuyên đề 0–1 + `lessonsIndex` 17 bài + `legacyHashMap` |
+| 8 | Hạ tầng | Động cơ Cây Tri Thức Atlas v3.3.2 dùng chung | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Resizable Sidebar `#atlasResizeHandle`, Breadcrumb 4 tầng, Bottom Pager, Mobile Node Bar, Smart Search `Ctrl+K` |
+| 9 | Hạ tầng | Quy tắc Fast-Path, Atlas v3.3.2 & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ, 9 Luật Thép & bảo vệ bản quyền |
 
 ### CODE MAP (Định vị mã nguồn cho các file HTML tổng hợp > 500 dòng)
 
@@ -35,6 +36,11 @@
 | `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 2: Phòng Trực Quan Hoá 3 khung & Mini-game ghép khối | `L208–L316` | 4 kịch bản SGK (Hình 6.13, 6.14, 6.15, 6.10) + ghép khối Hình 6.4 |
 | `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | Bước 3: Thử thách 6 câu kiếm 6 sao (`SubjectProgress`) | `L318–L337` | `#quizContainer`, `#starScoreBadge` |
 | `tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html` | JS: TTS, Engine chạy đồng bộ 3 khung, Mini-game, Quiz & Route | `L351–L955` | `selectScenario`, `buildScenarioSteps`, `renderStage`, `PUZZLE_CORRECT`, `QUIZ_DATA`, `onAtlasRoute` |
+| `tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html` | Header Atlas, Masthead, Nguyên lý gốc & Thanh Cấp bậc 4 hạng | `L93–L162` | `#binRankBadge`, `#binRankFill`, `#binRankTiers` |
+| `tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html` | Chặng 1–3: Bản chất 0V/5V, Bit/Byte & 3 Hệ đếm + Toán/Cổng Logic | `L164–L443` | Lab 1 (Chống nhiễu), Lab 2 (8 đèn Bit), Lab 3A (Dec/Bin/Hex), Lab 3B (`+−×÷` & XOR/AND) |
+| `tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html` | Chặng 4–6: Văn bản UTF-8, Ảnh RGB/Âm thanh & Video/CPU/Game | `L445–L717` | Lab 4 (`TextEncoder`), Lab 5A (RGB 24-bit), Lab 5B (Sóng âm Web Audio), Lab 6A (FPS/Nén), Lab 6B (CPU/Game) |
+| `tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html` | Chặng 7–8: Internet Gói tin, Tháp 7 Tầng SVG & Phản xạ 60s + 10 Sao | `L719–L886` | Lab 7 (Packet & Đứt cáp), `.khtn-mindmap-stage`, `#bStage`, `#binQuizGrid` |
+| `tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html` | JS: Route 8 chặng, 9 Lab tương tác, Web Audio, Phản xạ 60s & Quiz | `L900–L1978` | `showStage`, `renderNoiseLab`, `renderBaseLab`, `renderBinCalc`, `renderHalfAdder`, `renderTextEncoder`, `renderRgbLab`, `renderAudioLab`, `drawVideoFrame`, `triggerGameAction`, `launchPackets`, `BIN_BLITZ_BANK`, `BIN_QUIZ` |
 
 ---
 

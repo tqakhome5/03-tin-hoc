@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chuyên đề: Vì sao 0 và 1 tạo nên cả Thế Giới Số? — Tin học 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <style>
+    .bit-lamp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      min-height: 76px;
+      padding: 0.5rem 0.25rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+    .bit-lamp:hover {
+      border-color: var(--accent);
+    }
+    .bit-lamp:active {
+      transform: scale(0.96);
+    }
+    .bit-lamp.is-on {
+      background-color: #fef3c7;
+      border-color: #d97706;
+      color: #78350f;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+    }
+    html.dark .bit-lamp.is-on {
+      background-color: rgba(217, 119, 6, 0.26);
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+    .console-box {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .cpu-step-pill {
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .cpu-step-pill.is-lit {
+      background-color: var(--sub-cd6-soft);
+      border-color: var(--sub-cd6);
+      color: var(--ink);
+    }
+    .nibble-box {
+      border-radius: 12px;
+      padding: 0.75rem;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+    }
+    input[type="range"].lab-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 28px;
+    }
+  </style>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="tin-tong">
+
+  <!-- HEADER 1 DÒNG GỌN GÀNG (ATLAS v3.3.2) -->
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="index.html" class="khtn-back-link">
+          <span aria-hidden="true">←</span><span>Cổng môn</span>
+        </a>
+        <span class="font-extrabold text-base truncate hidden sm:inline">Chuyên đề: Vì sao 0 &amp; 1 tạo nên Thế Giới Số?</span>
+      </div>
+
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường link trang này">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- MASTHEAD + NGUYÊN LÝ GỐC 1 CÂU + THANH CẤP BẬC 4 HẠNG -->
+    <section class="khtn-masthead space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div class="space-y-1.5 max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Vì sao chỉ có 0 và 1 mà máy tính tạo ra được cả Thế Giới Số?
+          </h1>
+          <p class="text-base khtn-muted khtn-prose">
+            Hành trình <strong>8 chặng tương tác</strong> từ một công tắc điện Tắt/Bật đến chữ viết, hình ảnh, âm nhạc, video, game, lập trình và mạng Internet toàn cầu.
+          </p>
+        </div>
+        <button type="button" onclick="goStage('ch-7-internet-tong-the')" class="khtn-cta-subtle min-h-[44px] text-sm shrink-0">
+          🗺️ Xem Tháp 7 Tầng tổng thể
+        </button>
+      </div>
+
+      <!-- HỘP NGUYÊN LÝ GỐC 1 CÂU (LUẬT #1) -->
+      <div class="khtn-lab-readout">
+        <div class="font-extrabold text-base mb-1" style="color: var(--accent);">🔑 Nguyên lý gốc 1 câu — Bí mật lớn nhất của Khoa học Máy tính</div>
+        <p class="text-base">
+          Mọi thứ quanh ta đều có thể <strong>đổi thành con số</strong> theo quy ước chung, mọi con số đều viết được bằng <strong>dãy công tắc Tắt/Bật (0 và 1)</strong>, và cả <strong>câu lệnh phần mềm</strong> cũng là 0–1 để CPU chạy hàng tỉ lần mỗi giây!
+        </p>
+      </div>
+
+      <!-- THANH CẤP BẬC 4 HẠNG SỐNG (0%–100%) -->
+      <div class="khtn-rank-card" aria-label="Tiến độ khám phá chuyên đề Nhị phân">
+        <div class="khtn-rank-row">
+          <div id="binRankBadge" class="khtn-rank-badge">🧭 Người khám phá Bit</div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold">
+            <span id="binRankDetail" class="khtn-muted">Đã khám phá: 1/7 chặng · Phản xạ: 0đ · Thử thách: 0/10 sao</span>
+            <span id="binRankPct" class="khtn-rank-pct">5%</span>
+          </div>
+        </div>
+        <div class="khtn-rank-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5" id="binRankBar">
+          <div id="binRankFill" class="khtn-rank-fill" style="width: 5%;"></div>
+        </div>
+        <div id="binRankTiers" class="khtn-rank-tiers">
+          <span data-min="0" class="is-reached">🧭 Người khám phá Bit (0%)</span>
+          <span data-min="25">⚔️ Kỹ sư Hệ Đếm (25%)</span>
+          <span data-min="60">🛡️ Kiến trúc sư 0–1 (60%)</span>
+          <span data-min="85">👑 Bậc Thầy Thế Giới Số (85%)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 1: BẢN CHẤT VẬT LÍ — VÌ SAO MÁY TÍNH CHỈ DÙNG 0 VÀ 1?          -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-1-ban-chat" class="stage-panel space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd1);">Chặng 1 / 8 · Tầng Vật lí</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">⚡ Bản chất bên trong: Vì sao máy tính chỉ hiểu 0 và 1?</h2>
+          </div>
+          <button type="button" onclick="speakStage(1)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 1</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 1:</strong> Trong mạch điện có hàng tỉ <strong>bóng bán dẫn (Transistor)</strong> siêu nhỏ — chỉ cần phân biệt <strong>2 trạng thái Tắt (0) và Bật (1)</strong> để không bao giờ bị nhiễu điện đọc nhầm!
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">1. Bóng bán dẫn là công tắc</h3>
+            <p class="text-base khtn-muted">Bên trong CPU không có chữ cái hay con số — chỉ có hàng tỉ công tắc điện cực nhỏ bật/tắt <strong>nhiều tỉ lần mỗi giây</strong>.</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">2. Vì sao không dùng 10 mức (0–9)?</h3>
+            <p class="text-base khtn-muted">Nếu chia 5V thành 10 mức (0.5V, 1V, 1.5V...), chỉ cần dây nóng lên hay nhiễu nhẹ là máy lập tức đọc nhầm số 5 thành số 6!</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">3. Nhị phân chống nhiễu tuyệt đối</h3>
+            <p class="text-base khtn-muted">Chỉ chia 2 vùng: dưới <strong>2.5V = 0 (Tắt)</strong>, trên <strong>2.5V = 1 (Bật)</strong>. Dù tín hiệu bị rung lắc mạnh, máy vẫn đọc chuẩn 100%!</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- LAB 1: THÍ NGHIỆM CHỐNG NHIỄU ĐIỆN (2 MỨC VS 10 MỨC) -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd1);">Lab 1 · Thử nghiệm thực tế</div>
+          <h3 class="text-xl font-extrabold">🔬 So sánh Dây 10 mức (Thập phân) và Dây 2 mức (Nhị phân) khi có nhiễu điện</h3>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="noiseSvgPane" class="w-full"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-base font-extrabold">
+                  <label for="noiseSlider">⚡ Độ nhiễu điện trên dây:</label>
+                  <span id="noiseValLabel" class="khtn-nums" style="color: var(--sub-cd4);">0.40 V</span>
+                </div>
+                <input id="noiseSlider" type="range" min="0" max="180" value="40" oninput="renderNoiseLab()" class="lab-slider" />
+                <p class="text-base khtn-muted">Kéo thanh nhiễu tăng dần để xem lúc nào dây 10 mức bị hỏng còn dây Nhị phân vẫn sống khoẻ!</p>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t khtn-divider">
+                <div class="text-sm font-extrabold khtn-muted">Bấm thử Công tắc Bóng bán dẫn (Transistor):</div>
+                <div class="khtn-seg-group">
+                  <button type="button" id="transOffBtn" onclick="setTransistor(0)" class="khtn-seg-btn">⭕ Tắt (0V → Bit 0)</button>
+                  <button type="button" id="transOnBtn" onclick="setTransistor(1)" class="khtn-seg-btn is-active">💡 Bật (5V → Bit 1)</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="noiseVerdictBox" class="khtn-lab-readout"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 2: TỪ BIT → BYTE → KB · MB · GB · TB                          -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-2-bit-byte" class="stage-panel hidden space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd2);">Chặng 2 / 8 · Đơn vị nền tảng</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">💡 Từ 1 Bit nhỏ nhất → 1 Byte (8 Bit) → KB · MB · GB · TB</h2>
+          </div>
+          <button type="button" onclick="speakStage(2)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 2</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 2:</strong> Mỗi lần thêm <strong>1 bit</strong>, số thông tin biểu diễn được <strong>nhân đôi (2ⁿ)</strong>. Gom đúng <strong>8 bit = 1 Byte</strong> tạo ra <strong>256 tổ hợp</strong> — vừa khít bảng chữ cái, chữ số và dấu câu!
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">1. Bit (Binary digIT) là gốc</h3>
+            <p class="text-base khtn-muted">1 bit chỉ chứa được <strong>0 hoặc 1</strong> (2 trạng thái: Đúng/Sai, Sáng/Tối). Đúng như SGK Bài 3: <em>Bit là đơn vị nhỏ nhất</em>.</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">2. Vì sao 1 Byte = 8 bit?</h3>
+            <p class="text-base khtn-muted">Ghép 2 bit → 4 cách; 3 bit → 8 cách (0..7 SGK Hình 1.3); 8 bit → <strong>256 cách (0..255)</strong> đủ cho mọi phím trên bàn phím!</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">3. Vì sao bội số là 1024?</h3>
+            <p class="text-base khtn-muted">Máy tính đếm theo luỹ thừa của 2: <strong>2¹⁰ = 1024</strong> (rất gần 1000). Nên 1 KB = 1024 B, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- LAB 2: DÀN 8 BÓNG ĐÈN BIT (1 BYTE) & BÙNG NỔ 2^n -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd2);">Lab 2 · Bật công tắc ghép số</div>
+            <h3 class="text-xl font-extrabold">🎛️ Bảng 8 Bóng Đèn Bit = 1 Byte (Ghép mọi số từ 0 đến 255)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setByteValue(0)" class="khtn-cta-subtle min-h-[44px] text-sm">Tắt hết (0)</button>
+            <button type="button" onclick="setByteValue(42)" class="khtn-cta-subtle min-h-[44px] text-sm">Số 42</button>
+            <button type="button" onclick="setByteValue(65)" class="khtn-cta-subtle min-h-[44px] text-sm">Chữ A (65)</button>
+            <button type="button" onclick="setByteValue(255)" class="khtn-cta-subtle min-h-[44px] text-sm">Bật hết (255)</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage items-stretch">
+            <div class="text-sm font-bold khtn-muted text-center">Bấm vào từng bóng đèn bit để đổi giữa 0 (Tắt) và 1 (Bật):</div>
+            <div id="byteLampsGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2 w-full"></div>
+            <div id="byteFormulaBox" class="console-box khtn-nums text-base font-bold tracking-wide text-center"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-3">
+              <div class="flex items-center justify-between text-base font-extrabold">
+                <label for="bitCountSlider">📈 Sức mạnh nhân đôi (số bit):</label>
+                <span id="bitCountVal" class="khtn-nums" style="color: var(--sub-cd2);">8 bit</span>
+              </div>
+              <input id="bitCountSlider" type="range" min="1" max="24" value="8" oninput="renderPowerOfTwo()" class="lab-slider" />
+              <div id="powerOfTwoBox" class="khtn-lab-readout"></div>
+            </div>
+
+            <div class="khtn-surface p-4 space-y-2">
+              <div class="text-base font-extrabold">📦 Cảm nhận nhanh kích thước Byte → TB</div>
+              <ul class="text-base khtn-muted space-y-1">
+                <li>• <strong>1 Byte (8 bit):</strong> 1 chữ cái tiếng Anh (VD: A).</li>
+                <li>• <strong>1 KB (1 024 B):</strong> 1 trang truyện ngắn.</li>
+                <li>• <strong>4 MB:</strong> 1 bài hát MP3 dài 4 phút.</li>
+                <li>• <strong>16 GB:</strong> ~1 365 ảnh chụp nét (Bài 3 SGK!).</li>
+                <li>• <strong>1 TB (1 024 GB):</strong> Hàng trăm bộ phim HD.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 3: 3 HỆ ĐẾM (DEC · BIN · HEX) & TOÁN + − × ÷ · CỔNG LOGIC     -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-3-he-dem" class="stage-panel hidden space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd3);">Chặng 3 / 8 · Hệ Đếm &amp; Tính Toán</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🔢 3 Hệ Đếm (Thập phân · Nhị phân · Thập lục phân Hex) &amp; Toán + − × ÷</h2>
+          </div>
+          <button type="button" onclick="speakStage(3)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 3</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 3:</strong> Nhị phân quá dài nên lập trình viên gom <strong>đúng 4 bit = 1 chữ số Hex (0–9, A–F)</strong> để đọc gọn gấp 4 lần! Còn mọi phép <strong>+ − × ÷</strong> trong CPU đều quy về <strong>Cộng &amp; Dịch bit</strong> nhờ các <strong>Cổng Logic</strong>!
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">Hệ Thập phân (Cơ số 10)</h3>
+            <p class="text-base khtn-muted">Dùng 10 chữ số <strong>0–9</strong> (vì người có 10 ngón tay). Mỗi hàng sang trái nhân 10: 1, 10, 100, 1000...</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">Hệ Nhị phân (Cơ số 2)</h3>
+            <p class="text-base khtn-muted">Chỉ dùng <strong>0 và 1</strong>. Mỗi hàng sang trái nhân 2: 1, 2, 4, 8, 16, 32, 64, 128... Máy tính xử lí cực nhanh!</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">Hệ Thập lục phân — Hex (16)</h3>
+            <p class="text-base khtn-muted">Dùng 16 kí hiệu: <strong>0–9 và A=10, B=11, C=12, D=13, E=14, F=15</strong>. Đúng <strong>1 Byte = 2 chữ số Hex</strong> (VD: 255 = FF).</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- LAB 3A: MÁY ĐỔI 3 HỆ ĐẾM DEC <-> BIN <-> HEX -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd3);">Lab 3A · Cầu nối 4 bit = 1 chữ số Hex</div>
+          <h3 class="text-xl font-extrabold">🔁 Máy Đổi Sống 3 Hệ Đếm (Thập phân ↔ Nhị phân 4+4 bit ↔ Hex)</h3>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage items-stretch">
+            <div class="grid sm:grid-cols-2 gap-3 w-full">
+              <div class="nibble-box space-y-2 text-center">
+                <div class="text-sm font-extrabold" style="color: var(--sub-cd1);">4 bit trái (Nibble cao × 16)</div>
+                <div id="hexHighBits" class="grid grid-cols-4 gap-1.5"></div>
+                <div id="hexHighDigit" class="text-2xl font-extrabold khtn-nums" style="color: var(--sub-cd1);">D</div>
+              </div>
+              <div class="nibble-box space-y-2 text-center">
+                <div class="text-sm font-extrabold" style="color: var(--sub-cd5);">4 bit phải (Nibble thấp × 1)</div>
+                <div id="hexLowBits" class="grid grid-cols-4 gap-1.5"></div>
+                <div id="hexLowDigit" class="text-2xl font-extrabold khtn-nums" style="color: var(--sub-cd5);">A</div>
+              </div>
+            </div>
+            <div id="baseSummaryConsole" class="console-box khtn-nums text-base font-bold tracking-wider space-y-1"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-3">
+              <label for="decInputBox" class="text-base font-extrabold block">Nhập số Thập phân (0–255):</label>
+              <input id="decInputBox" type="number" min="0" max="255" value="218" oninput="syncFromDec(this.value)"
+                class="khtn-nums w-full min-h-[48px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-lg font-extrabold" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="syncFromDec(10)" class="khtn-cta-subtle min-h-[44px] text-sm">10 (0A)</button>
+                <button type="button" onclick="syncFromDec(15)" class="khtn-cta-subtle min-h-[44px] text-sm">15 (0F)</button>
+                <button type="button" onclick="syncFromDec(218)" class="khtn-cta-subtle min-h-[44px] text-sm">218 (DA)</button>
+                <button type="button" onclick="syncFromDec(255)" class="khtn-cta-subtle min-h-[44px] text-sm">255 (FF)</button>
+              </div>
+            </div>
+
+            <div class="khtn-surface p-4 space-y-2">
+              <div class="text-sm font-extrabold khtn-muted">Bảng bỏ túi 16 kí hiệu Hex (4 bit):</div>
+              <div id="hexCheatGrid" class="grid grid-cols-4 gap-1.5 text-sm khtn-nums font-bold text-center"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 3B: CỘNG TRỪ NHÂN CHIA NHỊ PHÂN & MẠCH CỘNG CỔNG LOGIC (HALF-ADDER) -->
+      <article class="khtn-principle-stage space-y-5">
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd6);">Lab 3B · CPU làm toán như thế nào?</div>
+          <h3 class="text-xl font-extrabold">🧮 Xưởng Phép Toán Nhị Phân (+ − × ÷) &amp; Mạch Cổng Logic XOR + AND</h3>
+        </div>
+
+        <div class="khtn-lab-split">
+          <!-- Đặt tính + - x : nhị phân từng bước -->
+          <div class="khtn-lab-stage items-stretch">
+            <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+              <span class="text-base font-extrabold">1. Đặt tính nhị phân chi tiết</span>
+              <div class="khtn-seg-group" role="tablist" aria-label="Chọn phép toán nhị phân">
+                <button type="button" data-op="+" onclick="setBinOp('+')" class="bin-op-btn khtn-seg-btn is-active">+ Cộng</button>
+                <button type="button" data-op="-" onclick="setBinOp('-')" class="bin-op-btn khtn-seg-btn">− Trừ</button>
+                <button type="button" data-op="*" onclick="setBinOp('*')" class="bin-op-btn khtn-seg-btn">× Nhân</button>
+                <button type="button" data-op="/" onclick="setBinOp('/')" class="bin-op-btn khtn-seg-btn">÷ Chia</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 w-full">
+              <label class="text-sm font-bold flex items-center gap-2">Số A (1–31):
+                <input id="binOpA" type="number" min="1" max="31" value="13" oninput="renderBinCalc()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base font-extrabold"/>
+              </label>
+              <label class="text-sm font-bold flex items-center gap-2">Số B (1–15):
+                <input id="binOpB" type="number" min="1" max="15" value="6" oninput="renderBinCalc()" class="khtn-nums w-20 min-h-[44px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base font-extrabold"/>
+              </label>
+            </div>
+            <div id="binCalcConsole" class="console-box khtn-nums text-base font-bold tracking-wider space-y-1.5 w-full"></div>
+            <div id="binCalcExplain" class="khtn-lab-readout w-full"></div>
+          </div>
+
+          <!-- Mạch Half-Adder XOR + AND -->
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-3">
+              <div class="text-base font-extrabold" style="color: var(--sub-cd6);">2. Mạch cộng 1 bit thật (Cổng XOR + AND)</div>
+              <p class="text-base khtn-muted">Bấm bật/tắt 2 công tắc A và B để thấy dòng điện tự tính phép cộng <strong>A + B</strong> (1+1 = 10: Tổng 0, Nhớ 1)!</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="gateBtnA" onclick="toggleGateInput('A')" class="khtn-step-btn is-active justify-center">Bit A = 1 💡</button>
+                <button type="button" id="gateBtnB" onclick="toggleGateInput('B')" class="khtn-step-btn is-active justify-center">Bit B = 1 💡</button>
+              </div>
+              <div id="halfAdderSvgPane" class="khtn-svg-canvas"></div>
+              <div id="halfAdderStatus" class="text-base font-bold text-center"></div>
+            </div>
+
+            <div class="khtn-trap-callout">
+              <strong>💡 Ghi chú về số âm &amp; dịch bit:</strong> Máy tính biểu diễn số âm bằng bit dấu (bù 2). Nhân với 2 chỉ cần <strong>dịch trái 1 bit</strong> (thêm số 0 bên phải, VD <code>5 = 101 → 10 = 1010</code>), chia 2 chỉ cần dịch phải!
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 4: VĂN BẢN, CHỮ CÁI, CHỮ SỐ, TIẾNG VIỆT & EMOJI (ASCII/UTF-8) -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-4-van-ban" class="stage-panel hidden space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd1);">Chặng 4 / 8 · Tầng Mã Hoá Kí Tự</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🔤 Chữ cái, Chữ số, Tiếng Việt &amp; Emoji hoá thân thành 0–1 (ASCII &amp; UTF-8)</h2>
+          </div>
+          <button type="button" onclick="speakStage(4)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 4</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 4:</strong> Máy tính không biết đọc chữ — nó tra <strong>Bảng mã chung toàn cầu (ASCII &amp; Unicode UTF-8)</strong> để đổi từng kí tự sang số rồi sang dãy bit. Kí tự chữ số <strong>"0" (mã 48)</strong> khác hoàn toàn con số toán học <strong>0</strong>!
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">ASCII (1 Byte = 8 bit)</h3>
+            <p class="text-base khtn-muted">Dùng 1 byte cho chữ cái tiếng Anh (A=65, B=66, C=67 — khớp <strong>Bảng 1.2 SGK</strong> từ CAFE!), chữ số và dấu câu.</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">Unicode &amp; UTF-8 (1–4 Byte)</h3>
+            <p class="text-base khtn-muted">Thế giới có hơn 150 000 kí tự! UTF-8 giữ 1 byte cho tiếng Anh, dùng 2–3 byte cho <strong>tiếng Việt có dấu</strong> (ă, ê, ả...) và 4 byte cho <strong>Emoji</strong>!</p>
+          </article>
+          <article class="khtn-surface-soft p-4 border khtn-divider space-y-1.5">
+            <h3 class="font-extrabold text-base">Phông chữ (Font) vẽ lại nét</h3>
+            <p class="text-base khtn-muted">Khi máy đọc được dãy bit <strong>01000001</strong> (số 65), bộ phông chữ vẽ ngay hình dáng chữ <strong>A</strong> lên màn hình cho Khải đọc!</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- LAB 4: XƯỞNG MÃ HOÁ VĂN BẢN THỰC (ASCII <-> UTF-8) -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd1);">Lab 4 · Bộ giải mã UTF-8 thật</div>
+            <h3 class="text-xl font-extrabold">⌨️ Gõ tên Khải hoặc bất kỳ chữ / Emoji nào để soi từng Byte 0–1!</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setTextSample('CAFE')" class="khtn-cta-subtle min-h-[44px] text-sm">CAFE (SGK)</button>
+            <button type="button" onclick="setTextSample('Khải 6A03 🎮')" class="khtn-cta-subtle min-h-[44px] text-sm">Khải 6A03 🎮</button>
+            <button type="button" onclick="setTextSample('A a 0 9')" class="khtn-cta-subtle min-h-[44px] text-sm">A vs a vs 0</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage items-stretch">
+            <label for="utfInput" class="text-base font-extrabold">Nhập chuỗi kí tự (tối đa 16 kí tự để soi rõ từng ô):</label>
+            <input id="utfInput" type="text" maxlength="16" value="Khải 6A03 🎮" oninput="renderTextEncoder()"
+              class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-lg font-extrabold" />
+            <div id="utfCardsGrid" class="grid sm:grid-cols-2 gap-2.5 w-full"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="console-box space-y-2">
+              <div class="text-sm font-extrabold text-sky-300">📡 Dãy bit UTF-8 hoàn chỉnh trong bộ nhớ:</div>
+              <div id="utfFullBits" class="khtn-nums text-sm font-bold tracking-wider break-all leading-relaxed text-emerald-300"></div>
+              <div id="utfStats" class="pt-2 border-t border-slate-700 text-sm font-semibold text-slate-300"></div>
+            </div>
+            <div class="khtn-lab-readout">
+              <strong>🔍 Phát hiện thú vị:</strong> Hãy bấm nút <strong>A vs a vs 0</strong>! Chữ <strong>A</strong> (65) và <strong>a</strong> (97) cách nhau đúng 32 (chỉ khác đúng 1 bit!), còn kí tự <strong>"0"</strong> mang mã 48 (00110000), không phải 00000000!
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 5: HÌNH ẢNH (PIXEL RGB) & ÂM NHẠC · LỜI NÓI (LẤY MẪU SÓNG)    -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-5-anh-am-thanh" class="stage-panel hidden space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd5);">Chặng 5 / 8 · Nghe &amp; Nhìn Bằng 0–1</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🎨 Hình Ảnh (Pixel RGB 16,7 Triệu Màu) &amp; 🎵 Âm Nhạc · Lời Nói (Sóng Lấy Mẫu)</h2>
+          </div>
+          <button type="button" onclick="speakStage(5)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 5</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 5:</strong> Màn hình chia bức ảnh thành hàng triệu <strong>điểm ảnh (Pixel)</strong> mà mỗi điểm pha 3 đèn <strong>Đỏ–Lục–Lam (3 Byte = 24 bit)</strong>. Còn <strong>Âm thanh</strong> được micrô "chụp độ cao sóng rung" <strong>44 100 lần/giây</strong> thành dãy số nhị phân!
+        </div>
+      </div>
+
+      <!-- LAB 5A: KÍNH HIỂN VI PIXEL RGB 24-BIT -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd4);">Lab 5A · Màn hình pha màu thế nào?</div>
+            <h3 class="text-xl font-extrabold">🔍 Kính Hiển Vi 1 Điểm Ảnh Pixel RGB (24 bit = 3 Byte = 16,7 triệu màu)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setRgbPreset(239,68,68)" class="khtn-cta-subtle min-h-[44px] text-sm">🔴 Đỏ rực</button>
+            <button type="button" onclick="setRgbPreset(250,204,21)" class="khtn-cta-subtle min-h-[44px] text-sm">🟡 Vàng nắng</button>
+            <button type="button" onclick="setRgbPreset(14,165,233)" class="khtn-cta-subtle min-h-[44px] text-sm">🔵 Xanh biển</button>
+            <button type="button" onclick="setRgbPreset(255,255,255)" class="khtn-cta-subtle min-h-[44px] text-sm">⚪ Trắng tinh</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="rgbPixelSvg" class="w-full max-w-[440px]"></div>
+            <div id="rgbBitsConsole" class="console-box khtn-nums text-sm sm:text-base font-bold tracking-wider w-full space-y-1"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-4">
+              <div class="space-y-1">
+                <div class="flex justify-between font-extrabold text-base"><label for="rgbR" style="color:#dc2626;">🔴 Đỏ (Red · 1 Byte):</label><span id="rgbRVal" class="khtn-nums">14</span></div>
+                <input id="rgbR" type="range" min="0" max="255" value="14" oninput="renderRgbLab()" class="lab-slider" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between font-extrabold text-base"><label for="rgbG" style="color:#15803d;">🟢 Lục (Green · 1 Byte):</label><span id="rgbGVal" class="khtn-nums">165</span></div>
+                <input id="rgbG" type="range" min="0" max="255" value="165" oninput="renderRgbLab()" class="lab-slider" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between font-extrabold text-base"><label for="rgbB" style="color:#2563eb;">🔵 Lam (Blue · 1 Byte):</label><span id="rgbBVal" class="khtn-nums">233</span></div>
+                <input id="rgbB" type="range" min="0" max="255" value="233" oninput="renderRgbLab()" class="lab-slider" />
+              </div>
+            </div>
+            <div class="khtn-lab-readout">
+              <strong>Ảnh Full HD (1920 × 1080)</strong> có hơn <strong>2 triệu Pixel</strong>! Nếu không nén, 1 bức ảnh cần <code>2 073 600 × 3 Byte ≈ 6 MB</code>. Định dạng <strong>JPG / PNG</strong> nén thông minh để ảnh chỉ còn vài trăm KB!
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 5B: MÁY LẤY MẪU SÓNG ÂM THANH (WEB AUDIO THẬT) -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd2);">Lab 5B · Nối Hình 1.5 SGK (Nốt La 440 Hz)</div>
+            <h3 class="text-xl font-extrabold">🎵 Máy Lấy Mẫu Sóng Âm Thanh (Biến Sóng Rung thành Dãy Bit &amp; Nghe Thật!)</h3>
+          </div>
+          <button type="button" onclick="playSoundSample()" class="khtn-cta min-h-[44px] text-base">🔊 Phát nốt nhạc đang chọn</button>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="audioWaveSvg" class="w-full"></div>
+            <div id="audioBitsBox" class="console-box khtn-nums text-sm font-bold tracking-wider w-full space-y-1"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-4">
+              <div class="space-y-2">
+                <div class="text-base font-extrabold">1. Chọn cao độ (Tần số rung / giây):</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-note="262" onclick="selectAudioNote(262, 'Đô (C4)')" class="audio-note-btn khtn-step-btn justify-center">🎵 Đô (262 Hz)</button>
+                  <button type="button" data-note="330" onclick="selectAudioNote(330, 'Mi (E4)')" class="audio-note-btn khtn-step-btn justify-center">🎵 Mi (330 Hz)</button>
+                  <button type="button" data-note="392" onclick="selectAudioNote(392, 'Sol (G4)')" class="audio-note-btn khtn-step-btn justify-center">🎵 Sol (392 Hz)</button>
+                  <button type="button" data-note="440" onclick="selectAudioNote(440, 'La chuẩn SGK')" class="audio-note-btn khtn-step-btn is-active justify-center">⭐ La (440 Hz)</button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t khtn-divider">
+                <div class="flex justify-between font-extrabold text-base">
+                  <label for="sampleRateSlider">2. Mật độ lấy mẫu (càng dày càng mượt):</label>
+                  <span id="sampleRateLabel" class="khtn-nums" style="color: var(--sub-cd2);">16 mẫu</span>
+                </div>
+                <input id="sampleRateSlider" type="range" min="6" max="32" step="2" value="16" oninput="renderAudioLab()" class="lab-slider" />
+              </div>
+            </div>
+
+            <div class="khtn-lab-readout">
+              <strong>Lời nói &amp; Nhạc MP3:</strong> Khi Khải nói vào micrô, giọng nói là sóng rung phức tạp. Máy đo chiều cao sóng <strong>44 100 lần/giây</strong> (44,1 kHz), đổi mỗi cột đo thành 16 bit. Khi mở loa, loa rung lại theo đúng các con số đó!
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 6: VIDEO, PHẦN MỀM, LẬP TRÌNH & GAME                          -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-6-video-game" class="stage-panel hidden space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd6);">Chặng 6 / 8 · Khi 0–1 Biết Chuyển Động &amp; Suy Nghĩ</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🎬 Video, Phần Mềm, Lập Trình &amp; Trò Chơi (Game) Hoạt Động Ra Sao?</h2>
+          </div>
+          <button type="button" onclick="speakStage(6)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 6</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 6:</strong> <strong>Video</strong> = chuỗi ảnh tĩnh chạy nhanh (24–60 ảnh/giây) + âm thanh + nén vùng thay đổi. Còn <strong>Phần mềm &amp; Game</strong> hoạt động được vì <strong>chính các câu lệnh lập trình cũng được dịch xuống dãy bit 0–1</strong> (Kiến trúc Von Neumann)!
+        </div>
+      </div>
+
+      <!-- LAB 6A: RẠP FLIPBOOK VIDEO (FPS & NÉN KHUNG HÌNH) -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd5);">Lab 6A · Bí mật của YouTube &amp; Phim ảnh</div>
+            <h3 class="text-xl font-extrabold">🎬 Rạp Chiếu Flipbook Video: Kéo tốc độ FPS &amp; Bật Nén Thông Minh</h3>
+          </div>
+          <button type="button" id="videoPlayBtn" onclick="toggleVideoDemo()" class="khtn-cta min-h-[44px] text-sm">⏸ Tạm dừng</button>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="videoStageSvg" class="w-full max-w-[440px]"></div>
+            <div id="videoStatsLine" class="text-base font-bold khtn-nums text-center"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-extrabold text-base">
+                  <label for="fpsSlider">🎞️ Tốc độ khung hình (FPS):</label>
+                  <span id="fpsLabel" class="khtn-nums" style="color: var(--sub-cd5);">12 ảnh / giây</span>
+                </div>
+                <input id="fpsSlider" type="range" min="1" max="30" value="12" oninput="updateVideoFps()" class="lab-slider" />
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="setFpsVal(2)" class="khtn-cta-subtle min-h-[44px] text-sm">2 FPS (Giật)</button>
+                  <button type="button" onclick="setFpsVal(12)" class="khtn-cta-subtle min-h-[44px] text-sm">12 FPS (Hoạt hình)</button>
+                  <button type="button" onclick="setFpsVal(24)" class="khtn-cta-subtle min-h-[44px] text-sm">24 FPS (Phim mượt)</button>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t khtn-divider">
+                <button type="button" id="compressBtn" onclick="toggleVideoCompress()" class="khtn-step-btn w-full justify-center">
+                  🗜️ Bật chế độ Soi Nén Video (Chỉ lưu phần đổi!)
+                </button>
+              </div>
+            </div>
+            <div id="videoExplainBox" class="khtn-lab-readout">
+              Kéo xuống <strong>2 FPS</strong> để thấy rõ video thực chất chỉ là <strong>từng bức ảnh tĩnh nối nhau</strong>; kéo lên <strong>24 FPS</strong> mắt người sẽ thấy chú rô-bốt chạy cực mượt!
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 6B: LẬP TRÌNH -> MÃ MÁY CPU -> GAME CHẠY THẬT -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold" style="color: var(--sub-cd6);">Lab 6B · Từ Scratch / Python → Mã máy 0–1 → CPU → Game!</div>
+          <h3 class="text-xl font-extrabold">🎮 Máy Dịch Lệnh Phần Mềm &amp; Vòng Lặp Game Mini (60 lần/giây)</h3>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="gameStageSvg" class="w-full max-w-[440px]"></div>
+            <div class="grid grid-cols-3 gap-2 w-full">
+              <div id="cpuFetch" class="cpu-step-pill text-center">1. Lấy lệnh (Fetch)</div>
+              <div id="cpuDecode" class="cpu-step-pill text-center">2. Giải mã (Decode)</div>
+              <div id="cpuExec" class="cpu-step-pill text-center">3. Thực thi (Run)</div>
+            </div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-3">
+              <div class="text-base font-extrabold">Bấm phím điều khiển Game (Đầu vào → 0/1):</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="triggerGameAction('jump')" class="khtn-cta min-h-[48px] text-sm justify-center">⬆️ Nhảy</button>
+                <button type="button" onclick="triggerGameAction('coin')" class="khtn-cta-subtle min-h-[48px] text-sm justify-center">🪙 Ăn xu</button>
+                <button type="button" onclick="triggerGameAction('shield')" class="khtn-cta-subtle min-h-[48px] text-sm justify-center">🛡️ Khiên</button>
+              </div>
+            </div>
+
+            <div id="codeTranslateBox" class="console-box khtn-nums text-sm font-bold space-y-2"></div>
+
+            <div class="khtn-lab-readout">
+              <strong>Bí mật của mọi Game:</strong> Trong 1/60 giây, CPU làm đủ 4 việc bằng 0–1: ① Đọc phím bấm → ② Chạy lệnh tính vị trí &amp; điểm → ③ Vẽ lại hàng triệu Pixel RGB → ④ Phát tiếng hiệu ứng!
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 7: INTERNET & BỨC TRANH TOÀN CẢNH THÁP 7 TẦNG                 -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-7-internet-tong-the" class="stage-panel hidden space-y-6">
+      <div class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd3);">Chặng 7 / 8 · Kết Nối Toàn Cầu</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🌐 Internet Truyền 0–1 Xuyên Đại Dương Thế Nào? &amp; Tháp 7 Tầng Tổng Thể</h2>
+          </div>
+          <button type="button" onclick="speakStage(7)" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Nghe giảng Chặng 7</button>
+        </div>
+
+        <div class="khtn-lab-readout">
+          <strong>Nguyên lý chặng 7:</strong> Để gửi ảnh hay video đi nửa vòng Trái Đất, máy tính <strong>cắt dãy 0–1 thành nhiều Gói tin nhỏ (Packet)</strong> gắn địa chỉ IP, biến thành <strong>tia sáng cáp quang / sóng Wi-Fi / xung điện</strong>, vượt qua các Router rồi ghép nguyên vẹn lại ở máy nhận!
+        </div>
+      </div>
+
+      <!-- LAB 7: PHÒNG TRUYỀN GÓI TIN INTERNET -->
+      <article class="khtn-principle-stage space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold" style="color: var(--sub-cd3);">Lab 7 · Gửi dữ liệu qua Internet</div>
+            <h3 class="text-xl font-extrabold">📡 Mô Phỏng Cắt Gói Tin (Packet) &amp; Tự Động Rẽ Nhánh Khi Đứt Cáp</h3>
+          </div>
+          <button type="button" onclick="launchPackets()" class="khtn-cta min-h-[44px] text-base">🚀 Gửi ảnh 3 gói tin ngay!</button>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="netPacketSvg" class="w-full"></div>
+            <div id="netPacketLog" class="console-box khtn-nums text-sm font-semibold w-full min-h-[76px] space-y-1"></div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface p-4 space-y-3">
+              <div class="text-base font-extrabold">1. Chọn phương tiện mang 0–1:</div>
+              <div class="khtn-seg-group w-full">
+                <button type="button" data-med="fiber" onclick="setNetMedium('fiber')" class="net-med-btn khtn-seg-btn is-active flex-1">💡 Cáp quang</button>
+                <button type="button" data-med="wifi" onclick="setNetMedium('wifi')" class="net-med-btn khtn-seg-btn flex-1">📶 Wi-Fi / 5G</button>
+                <button type="button" data-med="copper" onclick="setNetMedium('copper')" class="net-med-btn khtn-seg-btn flex-1">⚡ Cáp đồng</button>
+              </div>
+              <div id="mediumDescBox" class="text-base khtn-muted"></div>
+              <div class="pt-2 border-t khtn-divider">
+                <button type="button" id="cutCableBtn" onclick="toggleCutCable()" class="khtn-step-btn w-full justify-center">
+                  ✂️ Giả lập đứt cáp nhánh trên (Xem Router tự cứu tuyến!)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SƠ ĐỒ THÁP 7 TẦNG TỔNG THỂ (MINDMAP STAGE CHUẨN LIGHT/DARK AA) -->
+      <article class="khtn-surface p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <h3 class="text-xl sm:text-2xl font-extrabold">🏛️ Bức Tranh Toàn Cảnh: Tháp 7 Tầng Từ 1 Công Tắc Điện → Cả Thế Giới Số</h3>
+          <p class="text-base khtn-muted">Chạm vào bất kỳ tầng nào trên tháp để quay lại xem mô phỏng chi tiết của tầng đó!</p>
+        </div>
+
+        <div class="khtn-mindmap-stage overflow-x-auto">
+          <svg viewBox="0 0 820 440" class="w-full min-w-[540px] h-auto" role="img" aria-label="Tháp 7 tầng trừu tượng của thế giới số từ 0-1 đến Internet">
+            <!-- Mũi tên đi lên bên trái -->
+            <defs><marker id="upArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker></defs>
+            <line x1="48" y1="406" x2="48" y2="34" stroke="var(--accent)" stroke-width="3" marker-end="url(#upArr)"/>
+            <text x="34" y="220" text-anchor="middle" class="mm-bridge-text" font-size="12" font-weight="800" transform="rotate(-90 34 220)">TẦNG TRỪU TƯỢNG CÀNG CAO → CÀNG GẦN ĐỜI SỐNG</text>
+
+            <!-- Tầng 7 -->
+            <g class="mm-node-group" onclick="goStage('ch-7-internet-tong-the')" role="button" tabindex="0">
+              <rect x="92" y="18" width="710" height="48" rx="12" class="mm-cd3-rect" stroke-width="2"/>
+              <text x="112" y="47" class="mm-cd3-title" font-size="14" font-weight="800">Tầng 7 · 🌐 INTERNET</text>
+              <text x="386" y="47" class="mm-cd3-sub" font-size="12.5" font-weight="600">Cắt 0–1 thành Gói tin IP · Cáp quang / Wi-Fi / Router</text>
+            </g>
+            <!-- Tầng 6 -->
+            <g class="mm-node-group" onclick="goStage('ch-6-video-game')" role="button" tabindex="0">
+              <rect x="92" y="76" width="710" height="48" rx="12" class="mm-cd6-rect" stroke-width="2"/>
+              <text x="112" y="105" class="mm-cd6-title" font-size="14" font-weight="800">Tầng 6 · 🎮 GAME &amp; PHẦN MỀM</text>
+              <text x="386" y="105" class="mm-cd6-sub" font-size="12.5" font-weight="600">Scratch/Python → Mã máy 0–1 → CPU chạy 60 FPS</text>
+            </g>
+            <!-- Tầng 5 -->
+            <g class="mm-node-group" onclick="goStage('ch-6-video-game')" role="button" tabindex="0">
+              <rect x="92" y="134" width="710" height="48" rx="12" class="mm-cd5-rect" stroke-width="2"/>
+              <text x="112" y="163" class="mm-cd5-title" font-size="14" font-weight="800">Tầng 5 · 🎬 VIDEO &amp; PHIM</text>
+              <text x="386" y="163" class="mm-cd5-sub" font-size="12.5" font-weight="600">24–60 ảnh tĩnh/giây + Âm thanh + Nén phần thay đổi</text>
+            </g>
+            <!-- Tầng 4 -->
+            <g class="mm-node-group" onclick="goStage('ch-5-anh-am-thanh')" role="button" tabindex="0">
+              <rect x="92" y="192" width="710" height="48" rx="12" class="mm-cd4-rect" stroke-width="2"/>
+              <text x="112" y="221" class="mm-cd4-title" font-size="14" font-weight="800">Tầng 4 · 🎨 ẢNH &amp; 🎵 ÂM THANH</text>
+              <text x="386" y="221" class="mm-cd4-sub" font-size="12.5" font-weight="600">Pixel RGB 24-bit (16,7 triệu màu) · Lấy mẫu sóng 44,1 kHz</text>
+            </g>
+            <!-- Tầng 3 -->
+            <g class="mm-node-group" onclick="goStage('ch-4-van-ban')" role="button" tabindex="0">
+              <rect x="92" y="250" width="710" height="48" rx="12" class="mm-cd1-rect" stroke-width="2"/>
+              <text x="112" y="279" class="mm-cd1-title" font-size="14" font-weight="800">Tầng 3 · 🔤 VĂN BẢN &amp; EMOJI</text>
+              <text x="386" y="279" class="mm-cd1-sub" font-size="12.5" font-weight="600">Bảng mã chuẩn ASCII (1 byte) &amp; Unicode UTF-8 (1–4 byte)</text>
+            </g>
+            <!-- Tầng 2 -->
+            <g class="mm-node-group" onclick="goStage('ch-3-he-dem')" role="button" tabindex="0">
+              <rect x="92" y="308" width="710" height="48" rx="12" class="mm-cd2-rect" stroke-width="2"/>
+              <text x="112" y="337" class="mm-cd2-title" font-size="14" font-weight="800">Tầng 2 · 🔢 HỆ ĐẾM &amp; LOGIC</text>
+              <text x="386" y="337" class="mm-cd2-sub" font-size="12.5" font-weight="600">Bit → Byte (256) · Dec/Bin/Hex · Cổng XOR/AND (+ − × ÷)</text>
+            </g>
+            <!-- Tầng 1 -->
+            <g class="mm-node-group" onclick="goStage('ch-1-ban-chat')" role="button" tabindex="0">
+              <rect x="92" y="366" width="710" height="52" rx="12" class="mm-center-el" stroke-width="2.4"/>
+              <text x="112" y="397" class="mm-center-title" font-size="14.5" font-weight="800">Tầng 1 · ⚡ VẬT LÍ (GỐC RỄ)</text>
+              <text x="386" y="397" class="mm-center-sub" font-size="12.5" font-weight="700">Hàng tỉ Bóng bán dẫn Transistor · Tắt (0V = 0) / Bật (5V = 1)</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHẶNG 8: ĐẤU PHẢN XẠ 60s (20 CÂU) & THỬ THÁCH KIỂM CHỨNG 10 CÂU     -->
+    <!-- =================================================================== -->
+    <section id="panel-ch-8-luyen-tap" class="stage-panel hidden space-y-6">
+
+      <!-- ĐẤU PHẢN XẠ 60 GIÂY COMBO STREAK 🔥 -->
+      <div class="khtn-blitz-box">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h2 class="text-xl sm:text-2xl font-extrabold">⚡ Đấu Phản xạ 60 giây — Bậc Thầy Nhị Phân (20 câu)</h2>
+            <p class="text-base khtn-muted">Trả lời siêu tốc phủ đủ 7 tầng: Transistor, Bit/Byte, Hex, XOR/AND, UTF-8, RGB, FPS, CPU và Gói tin Internet!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="bSoundBtn" onclick="toggleBSound()" class="khtn-cta-subtle min-h-[44px] text-sm">🔊 Âm thanh: Bật</button>
+            <button type="button" id="bStartBtn" onclick="startBinBlitz()" class="khtn-cta min-h-[44px] text-base">🚀 Bắt đầu 60 giây</button>
+          </div>
+        </div>
+
+        <div class="khtn-blitz-hud">
+          <div class="khtn-blitz-stat">⏱️ Thời gian: <span id="bTimer" class="khtn-nums">60</span>s</div>
+          <div class="khtn-blitz-stat">🎯 Điểm: <span id="bScore" class="khtn-nums">0</span></div>
+          <div class="khtn-blitz-stat">🔥 Combo: <span id="bStreak" class="khtn-nums">0</span>x</div>
+          <div class="khtn-blitz-stat">🏆 Kỷ lục: <span id="bBest" class="khtn-nums">0</span>đ</div>
+        </div>
+
+        <div id="bStage" class="space-y-4">
+          <div class="khtn-lab-readout text-center py-5">
+            Bấm <strong>🚀 Bắt đầu 60 giây</strong> để thử tốc độ phản xạ Thế Giới Số! Chuỗi 3 câu đúng liên tiếp được thưởng thêm điểm Combo 🔥!
+          </div>
+        </div>
+
+        <div id="bFeedback" class="hidden rounded-xl p-4 text-base font-semibold border"></div>
+        <div id="bSummary" class="hidden space-y-4"></div>
+      </div>
+
+      <!-- THỬ THÁCH KIỂM CHỨNG HIỂU LÕI 10 CÂU (TRANSFER CHECK) -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h2 class="text-xl sm:text-2xl font-extrabold">⭐ Thử Thách Kiểm Chứng Hiểu Lõi (10 Câu · Kiếm 10 Sao)</h2>
+            <p class="text-base khtn-muted">Những tình huống thực tế ngoài SGK để kiểm tra xem Khải đã thực sự hiểu tận gốc 0–1 chưa!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="binStarBadge" class="khtn-star-pill text-base px-3.5 py-2 rounded-xl border khtn-divider bg-amber-50 dark:bg-amber-950/30">
+              ⭐ 0 / 10 sao
+            </div>
+            <button type="button" onclick="resetBinQuiz()" class="khtn-cta-subtle min-h-[44px] text-sm">🔄 Làm lại</button>
+          </div>
+        </div>
+
+        <div id="binQuizGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t khtn-divider mt-8">
+    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm khtn-muted">
+      <div>Chuyên đề Nguyên lý gốc: <strong>Vì sao 0 và 1 tạo nên cả Thế Giới Số? · Lớp 6A03</strong></div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-bold underline underline-offset-4">← Bản đồ tổng Tin học 6</a>
+        <span aria-hidden="true">·</span>
+        <a href="tin-hoc-tong-quan-on-thi.html" class="font-bold underline underline-offset-4">🏆 Trung tâm Ôn thi 10 điểm</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+     * 1. ĐIỀU HƯỚNG 8 CHẶNG ĐỒNG BỘ CÂY TRI THỨC ATLAS v3.3.2
+     * ===================================================================== */
+    const STAGES = [
+      'ch-1-ban-chat', 'ch-2-bit-byte', 'ch-3-he-dem', 'ch-4-van-ban',
+      'ch-5-anh-am-thanh', 'ch-6-video-game', 'ch-7-internet-tong-the', 'ch-8-luyen-tap'
+    ];
+    const BIN_VISITED_KEY = 'tin6_cd_np_stages_v1';
+    const BIN_BLITZ_KEY = 'tin6_cd_np_blitz_best_v1';
+
+    function getVisitedStages() {
+      try { return JSON.parse(localStorage.getItem(BIN_VISITED_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function markStageVisited(id) {
+      if (id === 'ch-8-luyen-tap') return;
+      const m = getVisitedStages();
+      m[id] = true;
+      try { localStorage.setItem(BIN_VISITED_KEY, JSON.stringify(m)); } catch (e) {}
+    }
+
+    function showStage(stageId) {
+      const safe = STAGES.includes(stageId) ? stageId : 'ch-1-ban-chat';
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.add('hidden'));
+      const el = document.getElementById('panel-' + safe);
+      if (el) el.classList.remove('hidden');
+      markStageVisited(safe);
+      updateBinRank();
+      if (safe === 'ch-6-video-game') startVideoLoop();
+      else stopVideoLoop();
+    }
+
+    function goStage(stageId) {
+      showStage(stageId);
+      if (window.SubjectAtlas && window.SubjectAtlas.setRoute) {
+        window.SubjectAtlas.setRoute('#' + stageId, { scrollTop: true });
+      } else {
+        window.location.hash = '#' + stageId;
+      }
+    }
+
+    window.onAtlasRoute = function (hash) {
+      const clean = (hash || '').replace(/^#/, '');
+      showStage(clean || 'ch-1-ban-chat');
+    };
+
+    /* =====================================================================
+     * 2. THANH CẤP BẬC 4 HẠNG & TTS GIẢNG BÀI TỪNG CHẶNG
+     * ===================================================================== */
+    function getBinBlitzBest() {
+      try { return parseInt(localStorage.getItem(BIN_BLITZ_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+    }
+    function saveBinBlitzBest(sc) {
+      if (sc > getBinBlitzBest()) {
+        try { localStorage.setItem(BIN_BLITZ_KEY, String(sc)); } catch (e) {}
+      }
+    }
+
+    function updateBinRank() {
+      const visCount = Object.keys(getVisitedStages()).length;
+      const blitzBest = getBinBlitzBest();
+      const starRec = window.SubjectProgress ? window.SubjectProgress.getLessonStars('tin6_cd_nhi_phan') : null;
+      const stars = starRec ? Number(starRec.stars) : 0;
+
+      const pct = Math.min(100, Math.round(
+        (Math.min(7, visCount) / 7) * 35 +
+        (Math.min(100, blitzBest) / 100) * 30 +
+        (Math.min(10, stars) / 10) * 35
+      ));
+
+      let rank = '🧭 Người khám phá Bit';
+      if (pct >= 85) rank = '👑 Bậc Thầy Thế Giới Số';
+      else if (pct >= 60) rank = '🛡️ Kiến trúc sư 0–1';
+      else if (pct >= 25) rank = '⚔️ Kỹ sư Hệ Đếm';
+
+      document.getElementById('binRankBadge').textContent = rank;
+      document.getElementById('binRankPct').textContent = pct + '%';
+      document.getElementById('binRankFill').style.width = pct + '%';
+      document.getElementById('binRankBar').setAttribute('aria-valuenow', String(pct));
+      document.getElementById('binRankDetail').textContent = `Đã khám phá: ${visCount}/7 chặng · Phản xạ: ${blitzBest}đ · Thử thách: ${stars}/10 sao`;
+      document.querySelectorAll('#binRankTiers span[data-min]').forEach(sp => {
+        sp.classList.toggle('is-reached', pct >= (Number(sp.getAttribute('data-min')) || 0));
+      });
+    }
+
+    const STAGE_TTS = {
+      1: 'Chặng 1: Vì sao máy tính chỉ dùng 0 và 1? Bên trong con chip có hàng tỉ bóng bán dẫn đóng vai trò công tắc điện siêu nhỏ. Nếu chia điện áp thành 10 mức để biểu diễn 0 đến 9, chỉ cần nhiễu điện nhẹ là máy đọc sai ngay. Khi chỉ dùng hai trạng thái Tắt là 0 và Bật là 1, máy tính chống nhiễu tuyệt đối và bật tắt được nhiều tỉ lần mỗi giây.',
+      2: 'Chặng 2: Từ Bit đến Byte. Bit là đơn vị nhỏ nhất, chỉ nhận 0 hoặc 1. Mỗi lần ghép thêm một bit, số trạng thái tăng gấp đôi. Người ta gom 8 bit thành 1 Byte tạo ra 256 tổ hợp, vừa đủ cho toàn bộ chữ cái, chữ số và dấu câu cơ bản. Các đơn vị lớn hơn như Kilobyte, Megabyte, Gigabyte và Terabyte nhân nhau theo hệ số 1024.',
+      3: 'Chặng 3: Ba hệ đếm và phép toán nhị phân. Hệ thập phân dùng 10 chữ số, hệ nhị phân dùng 0 và 1, còn hệ thập lục phân Hex dùng 16 kí hiệu từ 0 đến 9 và A đến F. Đúng 4 bit ghép gọn thành một chữ số Hex, nên 1 Byte chỉ còn 2 chữ số Hex. Mọi phép cộng trừ nhân chia trong CPU đều quy về phép cộng và dịch bit thực hiện bởi các cổng logic như XOR và AND.',
+      4: 'Chặng 4: Văn bản, chữ cái và Emoji. Máy tính không tự hiểu chữ viết mà tra bảng mã quy ước chung. Bảng mã ASCII dùng 1 byte cho chữ tiếng Anh như chữ A là 65, còn bảng mã Unicode UTF-8 dùng từ 1 đến 4 byte để biểu diễn đủ tiếng Việt có dấu và cả các biểu tượng cảm xúc Emoji.',
+      5: 'Chặng 5: Hình ảnh và Âm thanh. Một bức ảnh được chia thành hàng triệu điểm ảnh pixel, mỗi điểm ảnh pha 3 đèn Đỏ, Lục, Lam, mỗi màu 1 byte tạo ra hơn 16,7 triệu màu. Còn âm thanh là sóng rung trong không khí được đo độ cao 44 nghìn 100 lần mỗi giây và lưu từng con số dưới dạng dãy bit 0 và 1.',
+      6: 'Chặng 6: Video, Phần mềm, Lập trình và Game. Video thực chất là hàng loạt bức ảnh tĩnh chiếu nhanh từ 24 đến 60 khung hình mỗi giây kèm âm thanh và nén phần thay đổi. Đặc biệt, chính câu lệnh lập trình Scratch hay Python cũng được dịch thành mã máy 0 và 1 để CPU liên tục lấy lệnh, giải mã và thực thi, tạo nên phần mềm và trò chơi sống động.',
+      7: 'Chặng 7: Internet và Bức tranh toàn cảnh. Để truyền ảnh, video hay tin nhắn đi khắp thế giới, máy tính cắt dãy bit 0 và 1 thành các gói tin nhỏ gắn địa chỉ IP, biến thành tia sáng trong cáp quang, sóng Wi-Fi hoặc xung điện, vượt qua các bộ định tuyến Router rồi lắp ghép nguyên vẹn lại ở máy người nhận.'
+    };
+    function speakStage(num) {
+      startTTS('np-stage-' + num, 'Giảng bài Chặng ' + num, STAGE_TTS[num] || '');
+    }
+
+    /* =====================================================================
+     * 3. LAB 1: CHỐNG NHIỄU ĐIỆN & TRANSISTOR
+     * ===================================================================== */
+    let transState = 1;
+    function setTransistor(v) {
+      transState = v;
+      document.getElementById('transOffBtn').classList.toggle('is-active', v === 0);
+      document.getElementById('transOnBtn').classList.toggle('is-active', v === 1);
+      renderNoiseLab();
+    }
+
+    function renderNoiseLab() {
+      const noiseRaw = Number(document.getElementById('noiseSlider').value) || 0;
+      const noiseV = noiseRaw / 100;
+      document.getElementById('noiseValLabel').textContent = noiseV.toFixed(2) + ' V';
+
+      /* Dây thập phân: gửi số 5 (mức chuẩn 2.50V; mỗi nấc cách nhau 0.5V -> nhiễu >= 0.25V là đọc sai!) */
+      const decTarget = 5;
+      const decReceivedV = Math.min(5, 2.5 + noiseV);
+      const decReadDigit = Math.min(9, Math.round(decReceivedV / 0.5));
+      const decOk = decReadDigit === decTarget;
+
+      /* Dây nhị phân: Tắt = 0.0V, Bật = 5.0V; ngưỡng 2.5V -> chịu nhiễu tới tận 2.4V vẫn chuẩn! */
+      const binIdealV = transState === 1 ? 5.0 : 0.0;
+      const binReceivedV = transState === 1 ? Math.max(0, 5.0 - noiseV) : Math.min(5, noiseV);
+      const binRead = binReceivedV >= 2.5 ? 1 : 0;
+      const binOk = binRead === transState;
+
+      const decY = 92 - (decReceivedV / 5) * 56;
+      const binY = 202 - (binReceivedV / 5) * 56;
+
+      document.getElementById('noiseSvgPane').innerHTML = `
+        <svg viewBox="0 0 480 230" class="w-full h-auto" role="img" aria-label="So sánh chống nhiễu dây 10 mức và dây nhị phân 2 mức">
+          <!-- Khung 1: Dây 10 mức thập phân -->
+          <rect x="8" y="10" width="464" height="98" rx="12" fill="var(--surface)" stroke="${decOk ? '#15803d' : '#dc2626'}" stroke-width="2"/>
+          <text x="20" y="29" fill="var(--ink)" font-size="11.5" font-weight="800">Cách 1: Dây 10 mức (gửi 5 = 2.5V)</text>
+          <text x="458" y="29" text-anchor="end" fill="${decOk ? '#15803d' : '#dc2626'}" font-size="11.5" font-weight="800">${decOk ? '✅ Đọc đúng: 5' : '❌ Đọc nhầm: ' + decReadDigit + '!'}</text>
+          <line x1="24" y1="64" x2="456" y2="64" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1"/>
+          <path d="M 24 ${decY} Q 96 ${decY - noiseV*6} 168 ${decY} T 312 ${decY} T 456 ${decY}" fill="none" stroke="${decOk ? '#0369a1' : '#dc2626'}" stroke-width="3"/>
+          <text x="24" y="99" fill="var(--muted)" font-size="11" font-weight="600">Điện áp nhận được: ${decReceivedV.toFixed(2)}V (mỗi nấc chỉ rộng 0.50V nên rất dễ lẫn!)</text>
+
+          <!-- Khung 2: Dây 2 mức nhị phân -->
+          <rect x="8" y="120" width="464" height="100" rx="12" fill="var(--surface)" stroke="${binOk ? '#15803d' : '#dc2626'}" stroke-width="2"/>
+          <text x="20" y="139" fill="var(--ink)" font-size="11.5" font-weight="800">Cách 2: Dây Nhị phân (Bit ${transState} = ${binIdealV.toFixed(1)}V)</text>
+          <text x="458" y="139" text-anchor="end" fill="#15803d" font-size="11.5" font-weight="800">✅ Đọc chuẩn: Bit ${binRead}!</text>
+          <line x1="24" y1="174" x2="456" y2="174" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="380" y="170" fill="#d97706" font-size="10.5" font-weight="700">Ngưỡng 2.5V</text>
+          <path d="M 24 ${binY} Q 96 ${binY + (transState ? noiseV*5 : -noiseV*5)} 168 ${binY} T 312 ${binY} T 456 ${binY}" fill="none" stroke="#15803d" stroke-width="3.2"/>
+          <text x="24" y="210" fill="var(--muted)" font-size="11" font-weight="600">Điện áp nhận được: ${binReceivedV.toFixed(2)}V — còn cách xa ngưỡng 2.5V nên không bao giờ nhầm!</text>
+        </svg>
+      `;
+
+      document.getElementById('noiseVerdictBox').innerHTML = decOk
+        ? `Ở mức nhiễu rất nhỏ (<strong>${noiseV.toFixed(2)}V</strong>), cả hai dây đều đọc đúng. Hãy thử kéo nhiễu lên trên <strong>0.30V</strong> xem điều gì xảy ra với dây 10 mức nhé!`
+        : `💥 <strong>Thấy ngay nguyên nhân!</strong> Mới nhiễu <strong>${noiseV.toFixed(2)}V</strong>, dây 10 mức đã đọc nhầm số 5 thành <strong>${decReadDigit}</strong>! Trong khi đó, dây <strong>Nhị phân (0–1)</strong> vẫn đọc chuẩn xác <strong>Bit ${binRead}</strong> 100%!`;
+    }
+
+    /* =====================================================================
+     * 4. LAB 2: 8 BÓNG ĐÈN BIT (1 BYTE) & SỨC MẠNH 2^n
+     * ===================================================================== */
+    let byteBits = [0, 1, 0, 0, 0, 0, 0, 1]; /* 65 = Chữ A */
+    const BIT_WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+
+    function setByteValue(num) {
+      const n = Math.max(0, Math.min(255, parseInt(num, 10) || 0));
+      byteBits = n.toString(2).padStart(8, '0').split('').map(Number);
+      renderByteLab();
+    }
+
+    function toggleByteLamp(idx) {
+      byteBits[idx] = byteBits[idx] ? 0 : 1;
+      renderByteLab();
+    }
+
+    function renderByteLab() {
+      const sumTerms = [];
+      let total = 0;
+      document.getElementById('byteLampsGrid').innerHTML = byteBits.map((b, i) => {
+        const w = BIT_WEIGHTS[i];
+        if (b) { total += w; sumTerms.push(w); }
+        return `
+          <button type="button" onclick="toggleByteLamp(${i})" class="bit-lamp ${b ? 'is-on' : ''}" aria-pressed="${b ? 'true' : 'false'}">
+            <span class="text-sm font-bold opacity-80 khtn-nums">${w}</span>
+            <span class="text-xl" aria-hidden="true">${b ? '💡' : '⚫'}</span>
+            <span class="text-lg font-extrabold khtn-nums">${b}</span>
+          </button>`;
+      }).join('');
+
+      const binStr = byteBits.join('');
+      const hexStr = total.toString(16).toUpperCase().padStart(2, '0');
+      const expr = sumTerms.length ? sumTerms.join(' + ') : '0';
+      document.getElementById('byteFormulaBox').innerHTML = `
+        <div class="text-sky-300">1 Byte = ${binStr.slice(0, 4)} ${binStr.slice(4)} (Nhị phân) = 0x${hexStr} (Hex)</div>
+        <div class="text-emerald-300 text-lg mt-1">Giá trị = ${expr} = ${total}</div>
+      `;
+    }
+
+    function renderPowerOfTwo() {
+      const n = parseInt(document.getElementById('bitCountSlider').value, 10) || 8;
+      const combos = Math.pow(2, n);
+      document.getElementById('bitCountVal').textContent = n + ' bit';
+      let meaning = 'Đủ phân biệt ' + combos.toLocaleString('vi-VN') + ' trạng thái khác nhau!';
+      if (n === 1) meaning = 'Chỉ có 2 trạng thái: 0 (Tắt) hoặc 1 (Bật).';
+      else if (n === 3) meaning = '8 trạng thái (0..7) — đúng Hoạt động 1 Bài 3 SGK!';
+      else if (n === 4) meaning = '16 trạng thái (0..15) = đúng 1 chữ số Hex (0..F)!';
+      else if (n === 8) meaning = '256 trạng thái (1 Byte) — đủ toàn bộ bảng mã ASCII cơ bản!';
+      else if (n === 16) meaning = '65 536 trạng thái (2 Byte) — đủ bảng chữ nhiều ngôn ngữ!';
+      else if (n === 24) meaning = '16 777 216 trạng thái (3 Byte) — hơn 16,7 triệu màu sắc Pixel RGB!';
+
+      document.getElementById('powerOfTwoBox').innerHTML = `
+        <div class="text-lg font-extrabold khtn-nums">2<sup>${n}</sup> = ${combos.toLocaleString('vi-VN')} tổ hợp (số từ 0 đến ${(combos - 1).toLocaleString('vi-VN')})</div>
+        <div class="text-base mt-1">${meaning}</div>
+      `;
+    }
+
+    /* =====================================================================
+     * 5. LAB 3A: MÁY ĐỔI 3 HỆ ĐẾM DEC <-> BIN <-> HEX
+     * ===================================================================== */
+    let baseVal = 218;
+    const HEX_DIGITS = '0123456789ABCDEF';
+
+    function syncFromDec(v) {
+      const n = Math.max(0, Math.min(255, parseInt(v, 10) || 0));
+      baseVal = n;
+      const inp = document.getElementById('decInputBox');
+      if (inp && String(inp.value) !== String(n)) inp.value = String(n);
+      renderBaseLab();
+    }
+
+    function toggleBaseBit(bitIdx) {
+      baseVal = baseVal ^ (1 << (7 - bitIdx));
+      document.getElementById('decInputBox').value = String(baseVal);
+      renderBaseLab();
+    }
+
+    function renderBaseLab() {
+      const bits = baseVal.toString(2).padStart(8, '0').split('').map(Number);
+      const hiVal = (baseVal >> 4) & 0xF;
+      const loVal = baseVal & 0xF;
+      const hiHex = HEX_DIGITS[hiVal];
+      const loHex = HEX_DIGITS[loVal];
+      const w4 = [8, 4, 2, 1];
+
+      document.getElementById('hexHighBits').innerHTML = bits.slice(0, 4).map((b, i) => `
+        <button type="button" onclick="toggleBaseBit(${i})" class="bit-lamp min-h-[58px] ${b ? 'is-on' : ''}">
+          <span class="text-sm khtn-nums opacity-75">${w4[i]}</span>
+          <span class="text-base font-extrabold khtn-nums">${b}</span>
+        </button>`).join('');
+
+      document.getElementById('hexLowBits').innerHTML = bits.slice(4, 8).map((b, i) => `
+        <button type="button" onclick="toggleBaseBit(${i + 4})" class="bit-lamp min-h-[58px] ${b ? 'is-on' : ''}">
+          <span class="text-sm khtn-nums opacity-75">${w4[i]}</span>
+          <span class="text-base font-extrabold khtn-nums">${b}</span>
+        </button>`).join('');
+
+      document.getElementById('hexHighDigit').textContent = `${hiHex} (${hiVal})`;
+      document.getElementById('hexLowDigit').textContent = `${loHex} (${loVal})`;
+
+      document.getElementById('baseSummaryConsole').innerHTML = `
+        <div>Hệ 10 (Thập phân): <span class="text-amber-300">${baseVal}</span> = (${hiVal} × 16) + ${loVal}</div>
+        <div>Hệ 2 (Nhị phân): <span class="text-sky-300">${bits.slice(0, 4).join('')} ${bits.slice(4).join('')}</span></div>
+        <div>Hệ 16 (Thập lục phân): <span class="text-emerald-300">0x${hiHex}${loHex}</span> (ngắn gấp 4 lần nhị phân!)</div>
+      `;
+    }
+
+    function renderHexCheatSheet() {
+      document.getElementById('hexCheatGrid').innerHTML = Array.from({ length: 16 }, (_, i) => `
+        <button type="button" onclick="syncFromDec(${i})" class="px-2 py-2 rounded-lg border khtn-divider khtn-surface-soft hover:border-sky-500">
+          <div>${i} → <span style="color: var(--accent);">${HEX_DIGITS[i]}</span></div>
+          <div class="khtn-muted">${i.toString(2).padStart(4, '0')}</div>
+        </button>
+      `).join('');
+    }
+
+    /* =====================================================================
+     * 6. LAB 3B: CỘNG TRỪ NHÂN CHIA NHỊ PHÂN & HALF-ADDER (XOR + AND)
+     * ===================================================================== */
+    let curBinOp = '+';
+    let gateA = 1;
+    let gateB = 1;
+
+    function setBinOp(op) {
+      curBinOp = op;
+      document.querySelectorAll('.bin-op-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-op') === op));
+      renderBinCalc();
+    }
+
+    function renderBinCalc() {
+      let a = Math.max(1, Math.min(31, parseInt(document.getElementById('binOpA').value, 10) || 1));
+      let b = Math.max(1, Math.min(15, parseInt(document.getElementById('binOpB').value, 10) || 1));
+      if (curBinOp === '-' && a < b) { const tmp = a; a = b; b = tmp; }
+
+      const aBin = a.toString(2);
+      const bBin = b.toString(2);
+      const consoleEl = document.getElementById('binCalcConsole');
+      const expEl = document.getElementById('binCalcExplain');
+
+      if (curBinOp === '+') {
+        const res = a + b;
+        const rBin = res.toString(2);
+        const w = Math.max(aBin.length, bBin.length, rBin.length);
+        let carry = 0, carries = [];
+        for (let i = 0; i < w; i++) {
+          const da = (a >> i) & 1;
+          const db = (b >> i) & 1;
+          carry = (da + db + carry) >= 2 ? 1 : 0;
+          carries.unshift(carry);
+        }
+        consoleEl.innerHTML = `
+          <div class="text-amber-300">Nhớ:   ${carries.join('')}</div>
+          <div class="text-sky-300">  A =  ${aBin.padStart(w, '0')}  (thập phân: ${a})</div>
+          <div class="text-sky-300">+ B =  ${bBin.padStart(w, '0')}  (thập phân: ${b})</div>
+          <div class="border-t border-slate-600 pt-1 text-emerald-300">= KQ:  ${rBin.padStart(w, '0')}  (thập phân: ${res})</div>
+        `;
+        expEl.innerHTML = `<strong>Quy tắc cộng nhị phân:</strong> 0+0=0 · 0+1=1 · 1+0=1 · <strong>1+1=10 (viết 0, nhớ 1 sang cột trái!)</strong>. Nhìn hàng "Nhớ" màu vàng để thấy CPU cộng y hệt học sinh tiểu học!`;
+      } else if (curBinOp === '-') {
+        const res = a - b;
+        const rBin = res.toString(2);
+        const w = Math.max(aBin.length, bBin.length, rBin.length);
+        consoleEl.innerHTML = `
+          <div class="text-sky-300">  A =  ${aBin.padStart(w, '0')}  (thập phân: ${a})</div>
+          <div class="text-sky-300">− B =  ${bBin.padStart(w, '0')}  (thập phân: ${b})</div>
+          <div class="border-t border-slate-600 pt-1 text-emerald-300">= KQ:  ${rBin.padStart(w, '0')}  (thập phân: ${res})</div>
+        `;
+        expEl.innerHTML = `<strong>Quy tắc trừ nhị phân:</strong> 1−0=1 · 1−1=0 · 0−0=0 · <strong>0−1 phải mượn 1 hàng trái thành 10₂ − 1₂ = 1</strong> (trong CPU thật, phép trừ còn được đổi thành phép cộng số bù 2 nên chỉ cần mạch cộng!).`;
+      } else if (curBinOp === '*') {
+        const res = a * b;
+        const rBin = res.toString(2);
+        const partials = [];
+        for (let i = 0; i < bBin.length; i++) {
+          const bit = (b >> i) & 1;
+          if (bit) partials.push(`+ ${(a << i).toString(2)}  (A dịch trái ${i} bit = ${a << i})`);
+        }
+        consoleEl.innerHTML = `
+          <div class="text-sky-300">  A = ${aBin} (${a}) × B = ${bBin} (${b})</div>
+          ${partials.map(p => `<div class="text-amber-300">${p}</div>`).join('')}
+          <div class="border-t border-slate-600 pt-1 text-emerald-300">= KQ: ${rBin} (thập phân: ${res})</div>
+        `;
+        expEl.innerHTML = `<strong>Nhân nhị phân cực nhàn!</strong> Không cần bảng cửu chương: mỗi bit <strong>1</strong> của B chỉ việc <strong>dịch trái A</strong> rồi cộng dồn các hàng lại!`;
+      } else {
+        const q = Math.floor(a / b);
+        const rem = a % b;
+        consoleEl.innerHTML = `
+          <div class="text-sky-300">  ${aBin} (${a}) ÷ ${bBin} (${b})</div>
+          <div class="text-emerald-300">= Thương: ${q.toString(2)} (thập phân: ${q})</div>
+          <div class="text-amber-300">  Số dư:  ${rem.toString(2)} (thập phân: ${rem})</div>
+        `;
+        expEl.innerHTML = `<strong>Chia nhị phân</strong> là trừ lặp từng nhóm bit từ trái sang phải (giống chia đặt tính ở lớp 4, nhưng mỗi lần thương chỉ có thể là <strong>0 hoặc 1</strong>!). Kiểm tra: ${q} × ${b} + ${rem} = ${a}.`;
+      }
+    }
+
+    function toggleGateInput(which) {
+      if (which === 'A') gateA = gateA ? 0 : 1;
+      else gateB = gateB ? 0 : 1;
+      renderHalfAdder();
+    }
+
+    function renderHalfAdder() {
+      const sum = gateA ^ gateB;
+      const carry = gateA & gateB;
+      const bA = document.getElementById('gateBtnA');
+      const bB = document.getElementById('gateBtnB');
+      bA.textContent = `Bit A = ${gateA} ${gateA ? '💡' : '⚫'}`;
+      bB.textContent = `Bit B = ${gateB} ${gateB ? '💡' : '⚫'}`;
+      bA.classList.toggle('is-active', gateA === 1);
+      bB.classList.toggle('is-active', gateB === 1);
+
+      const cA = gateA ? '#f59e0b' : '#64748b';
+      const cB = gateB ? '#f59e0b' : '#64748b';
+      const cSum = sum ? '#16a34a' : '#64748b';
+      const cCar = carry ? '#dc2626' : '#64748b';
+
+      document.getElementById('halfAdderSvgPane').innerHTML = `
+        <svg viewBox="0 0 360 155" class="w-full h-auto" role="img" aria-label="Mạch bộ cộng bán phần dùng cổng XOR và AND">
+          <!-- Dây A & B -->
+          <line x1="48" y1="38" x2="145" y2="38" stroke="${cA}" stroke-width="3.2"/>
+          <line x1="86" y1="38" x2="86" y2="104" stroke="${cA}" stroke-width="2.8"/>
+          <line x1="86" y1="104" x2="145" y2="104" stroke="${cA}" stroke-width="2.8"/>
+
+          <line x1="48" y1="62" x2="145" y2="62" stroke="${cB}" stroke-width="3.2"/>
+          <line x1="106" y1="62" x2="106" y2="126" stroke="${cB}" stroke-width="2.8"/>
+          <line x1="106" y1="126" x2="145" y2="126" stroke="${cB}" stroke-width="2.8"/>
+
+          <!-- Dây ra -->
+          <line x1="230" y1="50" x2="294" y2="50" stroke="${cSum}" stroke-width="3.4"/>
+          <line x1="230" y1="115" x2="294" y2="115" stroke="${cCar}" stroke-width="3.4"/>
+
+          <!-- Đầu vào -->
+          <circle cx="32" cy="38" r="15" fill="${gateA ? '#fef3c7' : '#e2e8f0'}" stroke="${cA}" stroke-width="2"/>
+          <text x="32" y="43" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">A=${gateA}</text>
+          <circle cx="32" cy="62" r="15" fill="${gateB ? '#fef3c7' : '#e2e8f0'}" stroke="${cB}" stroke-width="2"/>
+          <text x="32" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">B=${gateB}</text>
+
+          <!-- Cổng XOR -->
+          <rect x="145" y="26" width="86" height="48" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2"/>
+          <text x="188" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">Cổng XOR</text>
+          <text x="188" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Khác nhau → 1</text>
+
+          <!-- Cổng AND -->
+          <rect x="145" y="91" width="86" height="48" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+          <text x="188" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#78350f">Cổng AND</text>
+          <text x="188" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Cả hai 1 → 1</text>
+
+          <!-- Đèn kết quả -->
+          <rect x="294" y="32" width="58" height="36" rx="10" fill="${sum ? '#dcfce7' : '#f1f5f9'}" stroke="${cSum}" stroke-width="2.2"/>
+          <text x="323" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">TỔNG</text>
+          <text x="323" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="${sum ? '#15803d' : '#475569'}">${sum}</text>
+
+          <rect x="294" y="97" width="58" height="36" rx="10" fill="${carry ? '#fee2e2' : '#f1f5f9'}" stroke="${cCar}" stroke-width="2.2"/>
+          <text x="323" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">NHỚ</text>
+          <text x="323" y="127" text-anchor="middle" font-size="13" font-weight="800" fill="${carry ? '#b91c1c' : '#475569'}">${carry}</text>
+        </svg>
+      `;
+
+      document.getElementById('halfAdderStatus').textContent = `Phép cộng 1 bit: ${gateA} + ${gateB} = ${carry}${sum}₂ (Nhớ ${carry}, viết Tổng ${sum}) = ${gateA + gateB}`;
+    }
+
+    /* =====================================================================
+     * 7. LAB 4: XƯỞNG MÃ HOÁ VĂN BẢN THỰC (ASCII <-> UTF-8)
+     * ===================================================================== */
+    function setTextSample(txt) {
+      document.getElementById('utfInput').value = txt;
+      renderTextEncoder();
+    }
+
+    function renderTextEncoder() {
+      const txt = document.getElementById('utfInput').value || '';
+      const chars = Array.from(txt);
+      const encoder = new TextEncoder();
+      let allBytes = [];
+
+      document.getElementById('utfCardsGrid').innerHTML = chars.map(ch => {
+        const bytes = Array.from(encoder.encode(ch));
+        allBytes = allBytes.concat(bytes);
+        const cp = ch.codePointAt(0);
+        const uHex = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
+        const hexStr = bytes.map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+        const binStr = bytes.map(b => b.toString(2).padStart(8, '0')).join(' ');
+        const tag = bytes.length === 1 ? 'ASCII (1 Byte)' : `UTF-8 (${bytes.length} Byte)`;
+        return `
+          <div class="khtn-surface p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xl font-extrabold">${ch === ' ' ? '␣ (Dấu cách)' : ch}</span>
+              <span class="text-sm font-bold" style="color: var(--sub-cd1);">${tag}</span>
+            </div>
+            <div class="text-sm khtn-muted khtn-nums">Mã: <strong>${uHex}</strong> (Hệ 10: ${cp}) · Hex: <strong>${hexStr}</strong></div>
+            <div class="text-sm khtn-nums font-extrabold tracking-wide break-all" style="color: var(--sub-cd6);">${binStr}</div>
+          </div>`;
+      }).join('') || '<div class="text-base khtn-muted">Hãy gõ vài chữ cái hoặc Emoji vào ô trên nhé!</div>';
+
+      document.getElementById('utfFullBits').textContent = allBytes.map(b => b.toString(2).padStart(8, '0')).join(' ') || '(Trống)';
+      document.getElementById('utfStats').textContent = `Tổng cộng: ${chars.length} kí tự → ${allBytes.length} Byte = ${allBytes.length * 8} bit`;
+    }
+
+    /* =====================================================================
+     * 8. LAB 5A: PIXEL RGB 24-BIT & LAB 5B: SÓNG ÂM THANH WEB AUDIO
+     * ===================================================================== */
+    function setRgbPreset(r, g, b) {
+      document.getElementById('rgbR').value = r;
+      document.getElementById('rgbG').value = g;
+      document.getElementById('rgbB').value = b;
+      renderRgbLab();
+    }
+
+    function renderRgbLab() {
+      const r = Number(document.getElementById('rgbR').value) || 0;
+      const g = Number(document.getElementById('rgbG').value) || 0;
+      const b = Number(document.getElementById('rgbB').value) || 0;
+      document.getElementById('rgbRVal').textContent = String(r);
+      document.getElementById('rgbGVal').textContent = String(g);
+      document.getElementById('rgbBVal').textContent = String(b);
+
+      const hex = '#' + [r, g, b].map(x => x.toString(16).toUpperCase().padStart(2, '0')).join('');
+      const rBin = r.toString(2).padStart(8, '0');
+      const gBin = g.toString(2).padStart(8, '0');
+      const bBin = b.toString(2).padStart(8, '0');
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b);
+      const txtCol = lum > 145 ? '#0f172a' : '#ffffff';
+
+      document.getElementById('rgbPixelSvg').innerHTML = `
+        <svg viewBox="0 0 420 156" class="w-full h-auto" role="img" aria-label="Phóng to 1 điểm ảnh RGB và màu pha thành">
+          <!-- Kính lúp 3 đèn LED phụ -->
+          <rect x="10" y="14" width="166" height="128" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <text x="93" y="34" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Soi kính lúp 1 Pixel</text>
+          <rect x="26" y="44" width="38" height="82" rx="8" fill="rgb(${r},0,0)" stroke="#ef4444" stroke-width="1.5"/>
+          <rect x="74" y="44" width="38" height="82" rx="8" fill="rgb(0,${g},0)" stroke="#22c55e" stroke-width="1.5"/>
+          <rect x="122" y="44" width="38" height="82" rx="8" fill="rgb(0,0,${b})" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="45" y="90" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">R</text>
+          <text x="93" y="90" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">G</text>
+          <text x="141" y="90" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">B</text>
+
+          <text x="206" y="84" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">→</text>
+
+          <!-- Màu mắt nhìn thấy -->
+          <rect x="234" y="14" width="176" height="128" rx="16" fill="${hex}" stroke="var(--border-strong)" stroke-width="2"/>
+          <text x="322" y="72" text-anchor="middle" fill="${txtCol}" font-size="22" font-weight="800">${hex}</text>
+          <text x="322" y="98" text-anchor="middle" fill="${txtCol}" font-size="12" font-weight="700">rgb(${r}, ${g}, ${b})</text>
+          <text x="322" y="118" text-anchor="middle" fill="${txtCol}" font-size="11" font-weight="600">Mắt người thấy màu pha!</text>
+        </svg>
+      `;
+
+      document.getElementById('rgbBitsConsole').innerHTML = `
+        <div><span class="text-rose-400">R (${String(r).padStart(3,' ')})</span>: ${rBin} &nbsp; <span class="text-emerald-400">G (${String(g).padStart(3,' ')})</span>: ${gBin} &nbsp; <span class="text-sky-400">B (${String(b).padStart(3,' ')})</span>: ${bBin}</div>
+        <div class="text-amber-300">Mã màu 24-bit = 3 Byte → Viết gọn bằng Hex: ${hex}</div>
+      `;
+    }
+
+    let audioFreq = 440;
+    let audioLabel = 'La chuẩn SGK';
+    let sharedAudioCtx = null;
+
+    function selectAudioNote(freq, label) {
+      audioFreq = freq;
+      audioLabel = label;
+      document.querySelectorAll('.audio-note-btn').forEach(b => b.classList.toggle('is-active', Number(b.getAttribute('data-note')) === freq));
+      renderAudioLab();
+      playSoundSample();
+    }
+
+    function playSoundSample() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(audioFreq, sharedAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start();
+        osc.stop(sharedAudioCtx.currentTime + 0.46);
+      } catch (e) {}
+    }
+
+    function renderAudioLab() {
+      const samples = parseInt(document.getElementById('sampleRateSlider').value, 10) || 16;
+      document.getElementById('sampleRateLabel').textContent = samples + ' mẫu';
+
+      const cycles = audioFreq / 180;
+      let wavePts = [];
+      for (let x = 20; x <= 440; x += 3) {
+        const t = (x - 20) / 420;
+        const y = 78 - Math.sin(t * Math.PI * 2 * cycles) * 52;
+        wavePts.push(`${x},${y.toFixed(1)}`);
+      }
+
+      let bars = '';
+      let sampleNums = [];
+      for (let i = 0; i < samples; i++) {
+        const t = i / (samples - 1);
+        const x = 20 + t * 420;
+        const raw = (Math.sin(t * Math.PI * 2 * cycles) + 1) / 2;
+        const val = Math.round(raw * 15);
+        sampleNums.push(val);
+        const y = 130 - (val / 15) * 104;
+        bars += `<line x1="${x.toFixed(1)}" y1="130" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#0284c7" stroke-width="2.4" opacity="0.65"/>`;
+        bars += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#d97706"/>`;
+      }
+
+      document.getElementById('audioWaveSvg').innerHTML = `
+        <svg viewBox="0 0 460 150" class="w-full h-auto" role="img" aria-label="Sóng âm thanh và các cột lấy mẫu nhị phân">
+          <rect x="8" y="8" width="444" height="134" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+          <line x1="20" y1="78" x2="440" y2="78" stroke="var(--border)" stroke-dasharray="4 4"/>
+          <polyline points="${wavePts.join(' ')}" fill="none" stroke="var(--sub-cd2)" stroke-width="2.5" opacity="0.45"/>
+          ${bars}
+          <text x="24" y="26" fill="var(--ink)" font-size="11.5" font-weight="800">Nốt ${audioLabel} (${audioFreq} Hz = ${audioFreq.toString(2)}₂)</text>
+        </svg>
+      `;
+
+      document.getElementById('audioBitsBox').innerHTML = `
+        <div class="text-sky-300">Độ cao ${samples} cột mẫu (0–15): ${sampleNums.slice(0, 12).join(', ')}${samples > 12 ? '...' : ''}</div>
+        <div class="text-emerald-300 break-all">Mã hoá thành bit: ${sampleNums.slice(0, 8).map(v => v.toString(2).padStart(4, '0')).join(' ')} ...</div>
+      `;
+    }
+
+    /* =====================================================================
+     * 9. LAB 6A: VIDEO FPS & NÉN | LAB 6B: MÃ MÁY CPU & GAME MINI
+     * ===================================================================== */
+    let videoFps = 12;
+    let videoRunning = true;
+    let videoCompressView = false;
+    let videoFrame = 0;
+    let videoTimer = null;
+
+    function drawVideoFrame() {
+      const box = document.getElementById('videoStageSvg');
+      if (!box) return;
+      const pos = (videoFrame % 24) / 24;
+      const rx = 44 + pos * 310;
+      const bounce = Math.abs(Math.sin(pos * Math.PI * 4)) * 22;
+      const ry = 88 - bounce;
+
+      box.innerHTML = `
+        <svg viewBox="0 0 420 150" class="w-full h-auto" role="img" aria-label="Hoạt hình Flipbook Video">
+          <rect x="0" y="0" width="420" height="150" rx="14" fill="${videoCompressView ? '#0f172a' : '#e0f2fe'}"/>
+          <!-- Nền tĩnh -->
+          <g opacity="${videoCompressView ? '0.18' : '1'}">
+            <circle cx="360" cy="36" r="18" fill="#fbbf24"/>
+            <polygon points="40,122 110,60 180,122" fill="#86efac"/>
+            <polygon points="150,122 230,52 310,122" fill="#4ade80"/>
+            <rect x="0" y="122" width="420" height="28" fill="#16a34a"/>
+          </g>
+          ${videoCompressView ? '<text x="16" y="24" fill="#94a3b8" font-size="11" font-weight="700">Nền mờ (88% ảnh KHÔNG đổi → Không cần lưu lại!)</text>' : ''}
+          <!-- Vùng nhân vật thay đổi -->
+          <g transform="translate(${rx.toFixed(1)}, ${ry.toFixed(1)})">
+            ${videoCompressView ? '<rect x="-26" y="-26" width="52" height="58" rx="8" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3"/>' : ''}
+            <rect x="-18" y="-18" width="36" height="32" rx="8" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="-6" cy="-4" r="3.5" fill="#fef08a"/>
+            <circle cx="6" cy="-4" r="3.5" fill="#fef08a"/>
+            <rect x="-8" y="14" width="6" height="10" rx="2" fill="#f59e0b"/>
+            <rect x="2" y="14" width="6" height="10" rx="2" fill="#f59e0b"/>
+          </g>
+          <text x="406" y="142" text-anchor="end" fill="${videoCompressView ? '#fde047' : '#ffffff'}" font-size="11" font-weight="800">Khung #${(videoFrame % 24) + 1} · ${videoFps} FPS</text>
+        </svg>
+      `;
+
+      const rawMB = (videoFps * 6).toFixed(0);
+      const compMB = (videoFps * 0.6).toFixed(1);
+      document.getElementById('videoStatsLine').textContent = videoCompressView
+        ? `🗜️ Đang nén: Chỉ lưu ~12% điểm ảnh đổi → ~${compMB} MB/giây (nhỏ gấp 10 lần ảnh thô ${rawMB} MB/giây!)`
+        : `🎞️ Chưa nén: ${videoFps} ảnh/giây × 6 MB/ảnh ≈ ${rawMB} MB mỗi giây video`;
+    }
+
+    function startVideoLoop() {
+      stopVideoLoop();
+      if (!videoRunning) return;
+      videoTimer = setInterval(function () {
+        videoFrame++;
+        drawVideoFrame();
+      }, Math.round(1000 / videoFps));
+    }
+
+    function stopVideoLoop() {
+      if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
+    }
+
+    function updateVideoFps() {
+      videoFps = parseInt(document.getElementById('fpsSlider').value, 10) || 12;
+      document.getElementById('fpsLabel').textContent = videoFps + ' ảnh / giây';
+      drawVideoFrame();
+      if (videoRunning) startVideoLoop();
+    }
+
+    function setFpsVal(v) {
+      document.getElementById('fpsSlider').value = v;
+      updateVideoFps();
+    }
+
+    function toggleVideoDemo() {
+      videoRunning = !videoRunning;
+      document.getElementById('videoPlayBtn').textContent = videoRunning ? '⏸ Tạm dừng' : '▶ Phát tiếp';
+      if (videoRunning) startVideoLoop();
+      else stopVideoLoop();
+    }
+
+    function toggleVideoCompress() {
+      videoCompressView = !videoCompressView;
+      const btn = document.getElementById('compressBtn');
+      btn.classList.toggle('is-active', videoCompressView);
+      btn.textContent = videoCompressView ? '✅ Đang soi vùng thay đổi (Nén Video)' : '🗜️ Bật chế độ Soi Nén Video (Chỉ lưu phần đổi!)';
+      drawVideoFrame();
+    }
+
+    /* Lab 6B: Game Mini + CPU Fetch-Decode-Execute */
+    let gameCoins = 0;
+    let gameJumping = false;
+    let gameShield = false;
+
+    function renderGameStage(msg) {
+      const y = gameJumping ? 46 : 86;
+      document.getElementById('gameStageSvg').innerHTML = `
+        <svg viewBox="0 0 420 142" class="w-full h-auto" role="img" aria-label="Sân khấu trò chơi mini chạy bởi mã máy CPU">
+          <rect x="0" y="0" width="420" height="142" rx="14" fill="#0f172a"/>
+          <rect x="0" y="114" width="420" height="28" fill="#15803d"/>
+          <text x="16" y="26" fill="#fde047" font-size="13" font-weight="800">🪙 XU: ${gameCoins}</text>
+          <text x="404" y="26" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="700">${msg || 'Sẵn sàng nhận lệnh 0–1!'}</text>
+          <!-- Đồng xu -->
+          <circle cx="310" cy="72" r="14" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="310" y="77" text-anchor="middle" fill="#713f12" font-size="12" font-weight="800">$</text>
+          <!-- Nhân vật -->
+          <g transform="translate(150, ${y})">
+            ${gameShield ? '<circle cx="0" cy="0" r="28" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.5"/>' : ''}
+            <circle cx="0" cy="0" r="18" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+            <circle cx="-6" cy="-3" r="2.8" fill="#0f172a"/>
+            <circle cx="6" cy="-3" r="2.8" fill="#0f172a"/>
+            <path d="M-5,5 Q0,10 5,5" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function triggerGameAction(act) {
+      const map = {
+        jump: {
+          code: 'Scratch: thay đổi y một lượng (40) · Python: hero.y += 40',
+          opcode: '00010010 00101000',
+          hex: '0x12 0x28',
+          meaning: 'Lệnh 0x12 (NHẢY) với tham số 0x28 (40 pixel)',
+          msg: '⬆️ CPU thực thi lệnh Nhảy!'
+        },
+        coin: {
+          code: 'Scratch: thay đổi [Xu] một lượng (1) · Python: coins += 1',
+          opcode: '00100101 00000001',
+          hex: '0x25 0x01',
+          meaning: 'Lệnh 0x25 (CỘNG BIẾN XU) thêm 0x01 (+1)',
+          msg: '🪙 Cộng +1 xu trong RAM!'
+        },
+        shield: {
+          code: 'Scratch: đặt [Khiên] thành (Bật/Tắt) · Python: shield = not shield',
+          opcode: '00111000 00000001',
+          hex: '0x38 0x01',
+          meaning: 'Lệnh 0x38 (ĐẢO BIT KHIÊN) 0 ↔ 1',
+          msg: '🛡️ Đã đảo trạng thái Khiên!'
+        }
+      };
+      const info = map[act];
+      document.getElementById('codeTranslateBox').innerHTML = `
+        <div class="text-amber-300">👩‍💻 Lệnh con người viết: ${info.code}</div>
+        <div class="text-sky-300">⚙️ Dịch sang Mã máy CPU: ${info.opcode} (${info.hex})</div>
+        <div class="text-emerald-300">🧠 CPU giải mã: ${info.meaning}</div>
+      `;
+
+      const f = document.getElementById('cpuFetch');
+      const d = document.getElementById('cpuDecode');
+      const e = document.getElementById('cpuExec');
+      [f, d, e].forEach(x => x.classList.remove('is-lit'));
+      f.classList.add('is-lit');
+      setTimeout(() => { f.classList.remove('is-lit'); d.classList.add('is-lit'); }, 180);
+      setTimeout(() => {
+        d.classList.remove('is-lit');
+        e.classList.add('is-lit');
+        if (act === 'jump') {
+          gameJumping = true;
+          renderGameStage(info.msg);
+          setTimeout(() => { gameJumping = false; renderGameStage('Đã đáp xuống mặt đất!'); }, 550);
+        } else if (act === 'coin') {
+          gameCoins++;
+          renderGameStage(info.msg);
+        } else {
+          gameShield = !gameShield;
+          renderGameStage(gameShield ? '🛡️ Khiên năng lượng: BẬT (1)' : '🛡️ Khiên năng lượng: TẮT (0)');
+        }
+        setTimeout(() => e.classList.remove('is-lit'), 420);
+      }, 360);
+    }
+
+    /* =====================================================================
+     * 10. LAB 7: TRUYỀN GÓI TIN INTERNET & TỰ ĐỘNG ĐỔI TUYẾN
+     * ===================================================================== */
+    let netMedium = 'fiber';
+    let cableCut = false;
+    let packetStep = 0;
+    let packetTimer = null;
+
+    const MEDIUM_INFO = {
+      fiber: { name: 'Cáp quang (Tia sáng)', color: '#0ea5e9', desc: '💡 <strong>Cáp quang:</strong> Nhấp nháy tia sáng trong sợi thuỷ tinh mảnh như sợi tóc — đi tốc độ gần bằng ánh sáng (300 000 km/s), vượt đáy biển xuyên châu lục!' },
+      wifi: { name: 'Sóng Wi-Fi / 5G', color: '#f59e0b', desc: '📶 <strong>Sóng vô tuyến (Wi-Fi / 4G / 5G):</strong> Biến dãy 0–1 thành sóng điện từ bay trong không khí từ Router tới điện thoại, laptop mà không cần dây!' },
+      copper: { name: 'Cáp đồng (Xung điện)', color: '#10b981', desc: '⚡ <strong>Cáp đồng LAN:</strong> Truyền dãy 0–1 dưới dạng xung điện áp cao/thấp giữa máy tính bàn và bộ chuyển mạch Switch trong phòng máy.' }
+    };
+
+    function setNetMedium(m) {
+      netMedium = m;
+      document.querySelectorAll('.net-med-btn').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-med') === m));
+      document.getElementById('mediumDescBox').innerHTML = MEDIUM_INFO[m].desc;
+      drawNetPacketSvg(0);
+    }
+
+    function toggleCutCable() {
+      cableCut = !cableCut;
+      const btn = document.getElementById('cutCableBtn');
+      btn.classList.toggle('is-active', cableCut);
+      btn.textContent = cableCut ? '⚠️ Nhánh trên đang ĐỨT — Bấm để nối lại cáp' : '✂️ Giả lập đứt cáp nhánh trên (Xem Router tự cứu tuyến!)';
+      drawNetPacketSvg(0);
+    }
+
+    function drawNetPacketSvg(step) {
+      const m = MEDIUM_INFO[netMedium];
+      const topStroke = cableCut ? '#dc2626' : m.color;
+      const pX = step === 0 ? 78 : (step === 1 ? 165 : (step === 2 ? 250 : (step === 3 ? 335 : 408)));
+      const pYTop = cableCut ? 132 : (step === 2 ? 42 : (step === 1 || step === 3 ? 64 : 88));
+      const pYBot = step === 2 ? 132 : (step === 1 || step === 3 ? 112 : 88);
+
+      document.getElementById('netPacketSvg').innerHTML = `
+        <svg viewBox="0 0 480 176" class="w-full h-auto" role="img" aria-label="Sơ đồ truyền 3 gói tin Internet qua các Router">
+          <rect x="6" y="6" width="468" height="164" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+          <!-- Đường truyền nhánh trên & dưới -->
+          <polyline points="72,88 165,42 320,42 408,88" fill="none" stroke="${topStroke}" stroke-width="3" ${cableCut ? 'stroke-dasharray="6 6"' : ''}/>
+          <polyline points="72,88 165,132 320,132 408,88" fill="none" stroke="${m.color}" stroke-width="3"/>
+          ${cableCut ? '<text x="242" y="32" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="800">✂️ ĐỨT CÁP NHÁNH TRÊN</text>' : ''}
+
+          <!-- Máy gửi & Máy nhận -->
+          <rect x="18" y="62" width="64" height="52" rx="10" fill="#0369a1"/>
+          <text x="50" y="85" text-anchor="middle" fill="#fff" font-size="16">💻</text>
+          <text x="50" y="104" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="700">Máy Khải</text>
+
+          <rect x="398" y="62" width="64" height="52" rx="10" fill="#15803d"/>
+          <text x="430" y="85" text-anchor="middle" fill="#fff" font-size="16">📱</text>
+          <text x="430" y="104" text-anchor="middle" fill="#dcfce7" font-size="10" font-weight="700">Máy Bạn</text>
+
+          <!-- 4 Router trung gian -->
+          <circle cx="165" cy="42" r="14" fill="#4f46e5"/><text x="165" y="46" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">R1</text>
+          <circle cx="320" cy="42" r="14" fill="#4f46e5"/><text x="320" y="46" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">R2</text>
+          <circle cx="165" cy="132" r="14" fill="#0f766e"/><text x="165" y="136" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">R3</text>
+          <circle cx="320" cy="132" r="14" fill="#0f766e"/><text x="320" y="136" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">R4</text>
+
+          <!-- Gói tin đang bay -->
+          ${step > 0 && step < 4 ? `
+            <rect x="${pX - 20}" y="${pYTop - 11}" width="40" height="22" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+            <text x="${pX}" y="${pYTop + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">P1 01</text>
+            <rect x="${Math.max(82, pX - 44)}" y="${pYBot - 11}" width="40" height="22" rx="6" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>
+            <text x="${Math.max(102, pX - 24)}" y="${pYBot + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">P2 10</text>
+          ` : ''}
+          ${step === 4 ? '<text x="240" y="92" text-anchor="middle" fill="#15803d" font-size="13" font-weight="800">✅ Ghép đủ P1 + P2 + P3 → Ảnh nguyên vẹn 100%!</text>' : ''}
+        </svg>
+      `;
+    }
+
+    function launchPackets() {
+      if (packetTimer) clearInterval(packetTimer);
+      packetStep = 1;
+      const m = MEDIUM_INFO[netMedium];
+      const log = document.getElementById('netPacketLog');
+      log.innerHTML = `<div class="text-sky-300">① Cắt bức ảnh 0–1 thành 3 gói tin [P1] [P2] [P3] gắn IP đích...</div>`;
+      drawNetPacketSvg(1);
+
+      packetTimer = setInterval(function () {
+        packetStep++;
+        drawNetPacketSvg(packetStep);
+        if (packetStep === 2) {
+          log.innerHTML += `<div class="text-amber-300">② Đang truyền qua ${m.name} ${cableCut ? '— Nhánh trên đứt, Router tự chuyển cả 3 gói sang nhánh R3→R4!' : '— P1 đi nhánh R1→R2, P2/P3 đi nhánh R3→R4!'}</div>`;
+        } else if (packetStep === 3) {
+          log.innerHTML += `<div class="text-sky-300">③ Các gói tin tới gần máy bạn và bắt đầu kiểm tra thứ tự...</div>`;
+        } else if (packetStep >= 4) {
+          log.innerHTML += `<div class="text-emerald-300">④ Hoàn tất! Ghép lại đúng 100% dãy bit ban đầu thành bức ảnh sắc nét!</div>`;
+          clearInterval(packetTimer);
+          packetTimer = null;
+        }
+      }, 650);
+    }
+
+    /* =====================================================================
+     * 11. CHẶNG 8: ĐẤU PHẢN XẠ 60s (20 CÂU) & THỬ THÁCH 10 CÂU HIỂU LÕI
+     * ===================================================================== */
+    const BIN_BLITZ_BANK = [
+      { q: 'Lí do lớn nhất máy tính dùng 2 trạng thái 0–1 thay vì 10 mức 0–9 là gì?', opts: ['Chống nhiễu điện cực tốt & mạch đơn giản', 'Tiết kiệm mực in', 'Không biết đếm tới 9'], ans: 0, note: '2 mức Tắt (0V) và Bật (5V) cách xa nhau nên nhiễu nhẹ không làm đọc nhầm.' },
+      { q: 'Linh kiện siêu nhỏ làm công tắc Bật/Tắt trong CPU gọi là gì?', opts: ['Bóng bán dẫn (Transistor)', 'Bóng đèn sợi đốt', 'Pin tiểu'], ans: 0, note: 'Hàng tỉ Transistor trên 1 chip bật/tắt hàng tỉ lần mỗi giây.' },
+      { q: 'Ghép 8 bit liên tiếp tạo thành đơn vị gì?', opts: ['1 Byte (256 tổ hợp)', '1 Kilobyte', '1 Pixel'], ans: 0, note: '1 Byte = 8 bit = 2⁸ = 256 tổ hợp.' },
+      { q: 'Thêm 1 bit vào dãy bit thì số trạng thái biểu diễn được thay đổi thế nào?', opts: ['Tăng thêm 1', 'Nhân đôi (×2)', 'Nhân mười (×10)'], ans: 1, note: 'Mỗi bit thêm vào có 2 chọn lựa (0/1) nên tổng tổ hợp nhân đôi (2ⁿ).' },
+      { q: 'Hệ Thập lục phân (Hex) có bao nhiêu kí hiệu chữ số?', opts: ['10 kí hiệu (0–9)', '16 kí hiệu (0–9 và A–F)', '2 kí hiệu (0–1)'], ans: 1, note: 'Hex gồm 0–9 và A=10, B=11, C=12, D=13, E=14, F=15.' },
+      { q: 'Mỗi chữ số Hex đại diện cho đúng bao nhiêu bit nhị phân?', opts: ['2 bit', '4 bit', '8 bit'], ans: 1, note: '2⁴ = 16 nên đúng 4 bit = 1 chữ số Hex; 1 Byte = 2 chữ số Hex!' },
+      { q: 'Số nhị phân 1111₂ bằng bao nhiêu ở hệ Thập phân và hệ Hex?', opts: ['15 và F', '10 và A', '16 và FF'], ans: 0, note: '8+4+2+1 = 15, ký hiệu Hex là F.' },
+      { q: 'Trong phép cộng nhị phân, 1 + 1 bằng bao nhiêu?', opts: ['2', '10₂ (viết 0, nhớ 1)', '11₂'], ans: 1, note: 'Giống 9+1=10 ở thập phân: 1+1 = 10₂ (viết 0, nhớ 1 sang cột trái).' },
+      { q: 'Trong bộ cộng 1 bit (Half-Adder), cổng nào tính bit NHỚ (Carry)?', opts: ['Cổng AND (cả hai bằng 1 → nhớ 1)', 'Cổng XOR', 'Cổng NOT'], ans: 0, note: 'Chỉ khi A=1 và B=1 mới sinh nhớ 1 → đó chính là cổng AND!' },
+      { q: 'Nhân một số nhị phân với 2 cực nhanh bằng cách nào?', opts: ['Dịch trái 1 bit (thêm 0 bên phải)', 'Xoá bớt 1 bit', 'Đổi 0 thành 1'], ans: 0, note: 'VD: 5 = 101₂ → thêm 0 thành 1010₂ = 10!' },
+      { q: 'Chữ số "0" trong văn bản (ASCII = 48) và số toán học 0 có giống dãy bit không?', opts: ['Giống hệt nhau', 'Khác nhau (kí tự "0" là 00110000)', 'Tuỳ máy tính'], ans: 1, note: 'Trong bảng mã ASCII, kí tự "0" mang mã 48 (00110000), khác số 0 (00000000).' },
+      { q: 'Bảng mã nào cho phép gõ tiếng Việt có dấu và cả Emoji 🎮?', opts: ['Unicode (UTF-8)', 'Chỉ ASCII 7-bit', 'Mã Morse'], ans: 0, note: 'UTF-8 dùng 1–4 byte, hỗ trợ mọi ngôn ngữ và Emoji.' },
+      { q: 'Một điểm ảnh màu chuẩn RGB 24-bit pha từ 3 màu ánh sáng nào?', opts: ['Đỏ – Lục – Lam (R–G–B)', 'Đỏ – Vàng – Xanh dương', 'Đen – Trắng – Xám'], ans: 0, note: 'Màn hình phát sáng dùng 3 đèn con Red – Green – Blue.' },
+      { q: 'Mã màu Hex #FF0000 biểu diễn màu gì?', opts: ['Đỏ rực (R=255, G=0, B=0)', 'Xanh lá', 'Đen tuyền'], ans: 0, note: 'FF = 255 cho kênh Đỏ, 00 cho Lục và Lam → Đỏ rực!' },
+      { q: 'Để biến giọng nói/nhạc thành 0–1, máy tính làm gì với sóng âm?', opts: ['Đo độ cao sóng hàng chục nghìn lần/giây', 'Chụp ảnh cái loa', 'Đếm số chữ trong lời hát'], ans: 0, note: 'Lấy mẫu (Sampling) chuẩn CD là 44 100 lần/giây.' },
+      { q: 'Video mượt mà thực chất được tạo ra từ gì?', opts: ['Chuỗi ảnh tĩnh chạy 24–60 ảnh/giây + âm thanh', '1 tấm ảnh kéo dãn', 'Văn bản chạy ngang'], ans: 0, note: 'FPS (Frames Per Second) ≥ 24 tạo ảo giác chuyển động mượt.' },
+      { q: 'Vì sao tệp video nén lại nhỏ hơn video thô hàng trăm lần?', opts: ['Chỉ lưu phần điểm ảnh thay đổi giữa các khung', 'Xoá hết màu sắc', 'Giảm còn 1 ảnh'], ans: 0, note: 'Nén video giữ lại phần nền tĩnh và chỉ ghi điểm ảnh thay đổi.' },
+      { q: 'Kiến trúc máy tính hiện đại (Von Neumann) lưu câu lệnh phần mềm bằng gì?', opts: ['Cũng bằng dãy bit 0–1 (Mã máy)', 'Bằng chữ tiếng Anh', 'Bằng băng cassette'], ans: 0, note: 'Cả dữ liệu lẫn câu lệnh chương trình đều là dãy bit 0–1 trong bộ nhớ!' },
+      { q: 'Trong cáp quang xuyên đại dương, dãy 0–1 được truyền đi bằng gì?', opts: ['Tia sáng nhấp nháy', 'Sóng âm thanh', 'Dòng nước'], ans: 0, note: 'Cáp quang truyền xung ánh sáng tốc độ cực nhanh và rất ít suy hao.' },
+      { q: 'Khi gửi ảnh qua Internet, vì sao máy cắt dãy 0–1 thành nhiều Gói tin (Packet)?', opts: ['Dễ đi vòng khi tắc/đứt cáp & gửi lại gói lỗi nhanh', 'Để làm ảnh nhỏ đi một nửa', 'Để xoá màu nền'], ans: 0, note: 'Router có thể dẫn từng gói tin theo đường nhanh nhất rồi ghép lại ở máy nhận.' }
+    ];
+
+    let bSound = true, bTimerId = null, bSec = 60, bScore = 0, bStreak = 0, bMaxStreak = 0, bQueue = [], bIdx = 0, bWrong = [], bLock = false;
+
+    function playBTone(ok) {
+      if (!bSound) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+        const osc = sharedAudioCtx.createOscillator();
+        const g = sharedAudioCtx.createGain();
+        osc.type = ok ? 'triangle' : 'sawtooth';
+        osc.frequency.setValueAtTime(ok ? 640 : 210, sharedAudioCtx.currentTime);
+        if (ok) osc.frequency.exponentialRampToValueAtTime(900, sharedAudioCtx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.11, sharedAudioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.16);
+        osc.connect(g); g.connect(sharedAudioCtx.destination);
+        osc.start(); osc.stop(sharedAudioCtx.currentTime + 0.17);
+      } catch (e) {}
+    }
+
+    function toggleBSound() {
+      bSound = !bSound;
+      document.getElementById('bSoundBtn').textContent = bSound ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+    }
+
+    function updateBHud() {
+      document.getElementById('bTimer').textContent = String(bSec);
+      document.getElementById('bScore').textContent = String(bScore);
+      document.getElementById('bStreak').textContent = String(bStreak);
+      document.getElementById('bBest').textContent = String(Math.max(getBinBlitzBest(), bScore));
+    }
+
+    function startBinBlitz() {
+      if (bTimerId) clearInterval(bTimerId);
+      bSec = 60; bScore = 0; bStreak = 0; bMaxStreak = 0; bWrong = []; bIdx = 0; bLock = false;
+      bQueue = BIN_BLITZ_BANK.slice().sort(() => Math.random() - 0.5);
+      document.getElementById('bSummary').classList.add('hidden');
+      document.getElementById('bFeedback').classList.add('hidden');
+      document.getElementById('bStartBtn').textContent = '🔄 Chơi lại 60s';
+      updateBHud();
+      renderBQuestion();
+      bTimerId = setInterval(function () {
+        bSec--;
+        updateBHud();
+        if (bSec <= 0) finishBinBlitz();
+      }, 1000);
+    }
+
+    function renderBQuestion() {
+      if (bIdx >= bQueue.length) {
+        bQueue = BIN_BLITZ_BANK.slice().sort(() => Math.random() - 0.5);
+        bIdx = 0;
+      }
+      const it = bQueue[bIdx];
+      document.getElementById('bStage').innerHTML = `
+        <div class="space-y-3">
+          <div class="text-sm font-extrabold khtn-muted">Câu phản xạ #${bIdx + 1}</div>
+          <div class="text-lg sm:text-xl font-extrabold leading-snug">${it.q}</div>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            ${it.opts.map((o, oi) => `<button type="button" onclick="answerBinBlitz(${oi})" class="khtn-blitz-opt">${o}</button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function answerBinBlitz(ci) {
+      if (bLock || bSec <= 0) return;
+      bLock = true;
+      const it = bQueue[bIdx];
+      const ok = ci === it.ans;
+      const fb = document.getElementById('bFeedback');
+      fb.classList.remove('hidden');
+
+      document.querySelectorAll('#bStage .khtn-blitz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === it.ans) b.classList.add('is-ok');
+        else if (i === ci && !ok) b.classList.add('is-err');
+      });
+
+      if (ok) {
+        bStreak++;
+        if (bStreak > bMaxStreak) bMaxStreak = bStreak;
+        const bonus = bStreak >= 3 ? 5 : 0;
+        bScore += (10 + bonus);
+        playBTone(true);
+        fb.className = 'rounded-xl p-4 text-base font-semibold border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200';
+        fb.innerHTML = `✅ Chuẩn xác! (+${10 + bonus}đ${bonus ? ' · Combo 🔥' : ''}) — ${it.note}`;
+      } else {
+        bStreak = 0;
+        playBTone(false);
+        bWrong.push({ q: it.q, picked: it.opts[ci], correct: it.opts[it.ans], note: it.note });
+        fb.className = 'rounded-xl p-4 text-base font-semibold border border-rose-400 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200';
+        fb.innerHTML = `❌ Chưa đúng! Đáp án: <strong>${it.opts[it.ans]}</strong> — ${it.note}`;
+      }
+      updateBHud();
+      setTimeout(function () {
+        if (bSec > 0) { bIdx++; bLock = false; renderBQuestion(); }
+      }, 650);
+    }
+
+    function finishBinBlitz() {
+      if (bTimerId) { clearInterval(bTimerId); bTimerId = null; }
+      saveBinBlitzBest(bScore);
+      updateBHud();
+      updateBinRank();
+      document.getElementById('bStage').innerHTML = '';
+      const sum = document.getElementById('bSummary');
+      sum.classList.remove('hidden');
+      sum.innerHTML = `
+        <div class="khtn-sol-drawer space-y-1.5">
+          <div class="text-xl font-extrabold">🏁 Hết 60 giây! Điểm: ${bScore}đ · Combo dài nhất: ${bMaxStreak}x</div>
+          <p class="text-base">${bWrong.length === 0 ? '🎉 Xuất sắc! Không sai câu nào!' : `Xem lại đúng ${bWrong.length} câu vừa sai ngay bên dưới nhé!`}</p>
+        </div>
+        ${bWrong.length ? `
+          <div class="khtn-surface p-4 space-y-2">
+            <h3 class="text-lg font-extrabold" style="color: var(--sub-cd4);">📌 Bảng sửa ${bWrong.length} câu vừa sai</h3>
+            <div class="divide-y khtn-divider">
+              ${bWrong.map(w => `<div class="py-2.5 text-base space-y-1"><div class="font-extrabold">${w.q}</div><div class="text-rose-700 dark:text-rose-300">❌ Đã chọn: ${w.picked}</div><div class="text-emerald-700 dark:text-emerald-300 font-bold">✅ Đúng: ${w.correct} — ${w.note}</div></div>`).join('')}
+            </div>
+          </div>` : ''}
+      `;
+    }
+
+    /* Thử thách Kiểm chứng Hiểu lõi 10 câu (Transfer Check) */
+    const BIN_QUIZ = [
+      { tag: 'Chặng 1', q: 'Nếu dùng 1 bóng đèn pin bật/tắt để gửi tín hiệu cho bạn từ xa trong đêm tối, tín hiệu đó giống hệ nào nhất?', opts: ['Hệ Thập phân (10 mức sáng)', 'Hệ Nhị phân (2 trạng thái Sáng = 1, Tắt = 0)', 'Hệ Thập lục phân', 'Không thuộc hệ nào'], ans: 1, exp: 'Chỉ có 2 trạng thái Sáng/Tắt cực rõ ràng, dễ nhận ra từ xa không sợ nhầm — giống hệt nguyên lí 0–1 của máy tính!' },
+      { tag: 'Chặng 2', q: 'Một bảng đèn có 5 bóng đèn bit (từ 16, 8, 4, 2, 1). Bảng đèn này biểu diễn được tối đa bao nhiêu trạng thái khác nhau?', opts: ['5 trạng thái', '10 trạng thái', '32 trạng thái (2⁵ = 32, từ 0 đến 31)', '256 trạng thái'], ans: 2, exp: 'Mỗi bóng có 2 cách (Tắt/Bật) nên 5 bóng có 2 × 2 × 2 × 2 × 2 = 32 trạng thái!' },
+      { tag: 'Chặng 3', q: 'Lập trình viên thấy dãy bit 1010 1111₂ dài quá nên viết gọn sang hệ Hex. Kết quả là gì?', opts: ['0xAF', '0x15', '0xFF', '0x9E'], ans: 0, exp: '1010₂ = 8+2 = 10 = A; 1111₂ = 8+4+2+1 = 15 = F → ghép lại thành 0xAF!' },
+      { tag: 'Chặng 3', q: 'Thực hiện phép cộng nhị phân: 101₂ + 011₂ (tức là 5 + 3). Kết quả nhị phân là gì?', opts: ['111₂', '1000₂ (bằng 8)', '1010₂', '110₂'], ans: 1, exp: '5 + 3 = 8 = 1000₂ (từ phải sang trái: 1+1=10 nhớ 1; 0+1+1=10 nhớ 1; 1+0+1=10 → 1000₂).' },
+      { tag: 'Chặng 4', q: 'Vì sao chuỗi "Khải" (4 kí tự) trong UTF-8 lại tốn 5 Byte thay vì 4 Byte như từ "CAFE"?', opts: ['Vì máy tính tính nhầm', 'Vì chữ "ả" có dấu tiếng Việt cần 2–3 Byte trong UTF-8', 'Vì chữ K tốn 2 Byte', 'Vì có dấu cách ẩn'], ans: 1, exp: 'K, h, i nằm trong bảng ASCII (mỗi chữ 1 byte), còn chữ có dấu tiếng Việt như "ả" cần nhiều hơn 1 byte trong UTF-8!' },
+      { tag: 'Chặng 5', q: 'Một điểm ảnh màu trên màn hình có mã Hex là #00FF00. Mắt Khải sẽ nhìn thấy màu gì?', opts: ['Màu Đỏ rực', 'Màu Xanh lục rực (G = 255)', 'Màu Xanh lam', 'Màu Đen'], ans: 1, exp: 'R = 00 (0), G = FF (255), B = 00 (0) → chỉ bật tối đa đèn Xanh lục!' },
+      { tag: 'Chặng 5', q: 'Nếu giảm tốc độ lấy mẫu sóng âm thanh xuống quá thấp (chỉ lấy vài điểm mỗi giây), chuyện gì xảy ra khi phát lại nhạc?', opts: ['Nhạc to gấp đôi', 'Âm thanh bị méo, rè vì mất quá nhiều chi tiết sóng rung', 'File nhạc nặng hơn', 'Không đổi gì cả'], ans: 1, exp: 'Lấy mẫu càng dày (như chuẩn 44 100 lần/giây) đường sóng tái tạo càng sát giọng thật!' },
+      { tag: 'Chặng 6', q: 'Tại sao khi chơi game hành động trên màn hình 60 FPS lại thấy mượt hơn nhiều so với 15 FPS?', opts: ['Vì 60 FPS vẽ tới 60 bức ảnh mỗi giây nên mắt thấy chuyển động liên tục', 'Vì 60 FPS tắt bớt âm thanh', 'Vì 60 FPS không dùng pixel', 'Vì 60 FPS chỉ dùng màu đen trắng'], ans: 0, exp: 'Số khung hình mỗi giây (FPS) càng cao, khoảng cách giữa 2 ảnh liên tiếp càng nhỏ nên chuyển động càng mượt.' },
+      { tag: 'Chặng 6', q: 'Điều gì giúp 1 chiếc máy tính duy nhất chạy được cả Word, trình duyệt Web lẫn game Scratch chỉ bằng cách mở phần mềm khác nhau?', opts: ['Vì CPU có thể thay đổi linh kiện bên trong', 'Vì chính câu lệnh phần mềm cũng là dãy 0–1 nạp vào bộ nhớ để CPU chạy', 'Vì màn hình tự chơi game', 'Vì bàn phím chứa sẵn trò chơi'], ans: 1, exp: 'Đó chính là thiên tài của Kiến trúc Von Neumann: đổi chương trình 0–1 nạp vào RAM là máy biến thành công cụ mới ngay!' },
+      { tag: 'Chặng 7', q: 'Khi một tuyến cáp quang biển bị đứt, vì sao tin nhắn và ảnh của Khải gửi cho bạn vẫn tới nơi nguyên vẹn?', opts: ['Vì máy tính tự đi bộ giao thư', 'Vì dữ liệu chia thành các gói tin và Router tự dẫn chúng vòng sang tuyến dự phòng', 'Vì Internet không dùng cáp', 'Vì chỉ gửi được chữ không gửi được ảnh'], ans: 1, exp: 'Mạng Internet là mạng lưới liên kết nhiều tuyến: 1 tuyến đứt thì Router tự động chuyển các gói tin 0–1 sang đường khác!' }
+    ];
+
+    let binQuizState = {};
+    function renderBinQuiz() {
+      const labels = ['A', 'B', 'C', 'D'];
+      let stars = 0;
+      document.getElementById('binQuizGrid').innerHTML = BIN_QUIZ.map((item, idx) => {
+        const picked = binQuizState[idx];
+        const done = picked !== undefined;
+        const ok = picked === item.ans;
+        if (ok) stars++;
+        return `
+          <article class="khtn-surface p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold" style="color: var(--accent);">Câu ${idx + 1} · ${item.tag}</span>
+              ${done ? (ok ? '<span class="text-sm font-extrabold text-amber-600 dark:text-amber-400">⭐ +1 sao!</span>' : '<span class="text-sm font-extrabold text-rose-600 dark:text-rose-400">Chưa đúng</span>') : ''}
+            </div>
+            <div class="font-extrabold text-base leading-snug">${item.q}</div>
+            <div class="space-y-2">
+              ${item.opts.map((opt, oi) => {
+                let cls = '';
+                if (done) {
+                  if (oi === item.ans) cls = 'is-correct';
+                  else if (oi === picked) cls = 'is-wrong';
+                }
+                return `<button type="button" ${done ? 'disabled' : ''} onclick="pickBinQuiz(${idx},${oi})" class="khtn-choice-btn ${cls}"><strong class="shrink-0">${labels[oi]}.</strong><span>${opt}</span></button>`;
+              }).join('')}
+            </div>
+            ${done ? `<div class="khtn-sol-drawer text-base">💡 ${item.exp}</div>` : ''}
+          </article>`;
+      }).join('');
+
+      let best = stars;
+      if (window.SubjectProgress) {
+        if (stars > 0) {
+          window.SubjectProgress.saveLessonStars('tin6_cd_nhi_phan', stars, BIN_QUIZ.length);
+          if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
+        }
+        const saved = window.SubjectProgress.getLessonStars('tin6_cd_nhi_phan');
+        if (saved && saved.stars > best) best = saved.stars;
+      }
+      document.getElementById('binStarBadge').textContent = `⭐ ${stars} / ${BIN_QUIZ.length} sao` + (best > stars ? ` (Kỷ lục: ${best})` : '');
+      updateBinRank();
+    }
+
+    function pickBinQuiz(idx, oi) {
+      if (binQuizState[idx] !== undefined) return;
+      binQuizState[idx] = oi;
+      renderBinQuiz();
+    }
+
+    function resetBinQuiz() {
+      binQuizState = {};
+      renderBinQuiz();
+    }
+
+    /* =====================================================================
+     * 12. KHỞI TẠO TOÀN BỘ 9 PHÒNG THÍ NGHIỆM
+     * ===================================================================== */
+    renderNoiseLab();
+    renderByteLab();
+    renderPowerOfTwo();
+    renderHexCheatSheet();
+    renderBaseLab();
+    renderBinCalc();
+    renderHalfAdder();
+    renderTextEncoder();
+    renderRgbLab();
+    renderAudioLab();
+    drawVideoFrame();
+    renderGameStage('Bấm Nhảy, Ăn xu hoặc Khiên để xem CPU chạy mã 0–1!');
+    triggerGameAction('jump');
+    setNetMedium('fiber');
+    updateBHud();
+    renderBinQuiz();
+    showStage((window.location.hash || '').replace(/^#/, '') || 'ch-1-ban-chat');
+  </script>
+</body>
+</html>

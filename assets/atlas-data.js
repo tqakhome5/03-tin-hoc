@@ -17,11 +17,13 @@ window.SUBJECT_ATLAS_CONFIG = {
   searchFilters: [
     { key: 'all', label: 'Tất cả' },
     { key: 'core-on-thi', label: '🏆 Ôn thi 10đ' },
+    { key: 'core-nhi-phan', label: '⚡ Chuyên đề 0–1' },
     { key: 'interactive', label: '🎮 Mô phỏng & Quiz' },
     { key: 'cd-6', label: '🧩 Thuật toán' }
   ],
   branchShortTitles: {
     'core-on-thi': '🏆 Trọng tâm & Ôn thi',
+    'core-nhi-phan': '⚡ Chuyên đề 0–1 & Thế Giới Số',
     'cd-1': '🖥️ CĐ 1 · Máy tính',
     'cd-2': '🌐 CĐ 2 · Mạng & Internet',
     'cd-3': '🔎 CĐ 3 · Web & Email',
@@ -29,7 +31,7 @@ window.SUBJECT_ATLAS_CONFIG = {
     'cd-5': '📝 CĐ 5 · Ứng dụng Tin học',
     'cd-6': '🧩 CĐ 6 · Thuật toán'
   },
-  flattenPagerFiles: ['tin-hoc-tong-quan-on-thi.html'],
+  flattenPagerFiles: ['tin-hoc-tong-quan-on-thi.html', 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html'],
 
   /* Cây Tri Thức 4 Tầng (section: 'core' mở sẵn trên index.html; 'subjects' thu gọn mặc định) */
   atlas: [
@@ -89,6 +91,80 @@ window.SUBJECT_ATLAS_CONFIG = {
       ]
     },
     {
+      key: 'core-nhi-phan',
+      section: 'core',
+      title: 'Chuyên đề: 0 & 1 → Thế Giới Số',
+      icon: '⚡',
+      accent: 'var(--sub-cd2)',
+      items: [
+        {
+          key: 'np-ch1',
+          title: '⚡ 1. Bản chất Vật lí (0V/5V)',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-1-ban-chat',
+          trackKey: 'tin_np_ch1',
+          kind: 'lab',
+          keywords: 'ban chat vat li transistor bong ban dan chong nhieu dien ap 0 1'
+        },
+        {
+          key: 'np-ch2',
+          title: '💡 2. Bit → Byte → KB..TB',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-2-bit-byte',
+          trackKey: 'tin_np_ch2',
+          kind: 'lab',
+          keywords: 'bit byte 8 bit 256 to hop 2 mu n kb mb gb tb 1024'
+        },
+        {
+          key: 'np-ch3',
+          title: '🔢 3. Dec/Bin/Hex & Toán +−×÷',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-3-he-dem',
+          trackKey: 'tin_np_ch3',
+          kind: 'lab',
+          keywords: 'he dem thap phan nhi phan thap luc phan hex cong tru nhan chia cong logic xor and half adder'
+        },
+        {
+          key: 'np-ch4',
+          title: '🔤 4. Văn bản, Chữ & Emoji',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-4-van-ban',
+          trackKey: 'tin_np_ch4',
+          kind: 'lab',
+          keywords: 'van ban chu cai chu so ascii unicode utf-8 tieng viet emoji cafe'
+        },
+        {
+          key: 'np-ch5',
+          title: '🎨 5. Ảnh RGB & Sóng Âm thanh',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-5-anh-am-thanh',
+          trackKey: 'tin_np_ch5',
+          kind: 'lab',
+          keywords: 'hinh anh pixel rgb 24 bit 16 trieu mau am thanh am nhac loi noi lay mau sampling 440 hz'
+        },
+        {
+          key: 'np-ch6',
+          title: '🎬 6. Video, Phần mềm & Game',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-6-video-game',
+          trackKey: 'tin_np_ch6',
+          kind: 'lab',
+          keywords: 'video fps nen anh phan mem lap trinh ma may opcode cpu von neumann game'
+        },
+        {
+          key: 'np-ch7',
+          title: '🌐 7. Internet & Tháp 7 Tầng',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-7-internet-tong-the',
+          trackKey: 'tin_np_ch7',
+          kind: 'lab',
+          keywords: 'internet goi tin packet ip cap quang tia sang wifi router thap 7 tang tong the'
+        },
+        {
+          key: 'np-ch8',
+          title: '⭐ 8. Phản xạ 60s & 10 Sao',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-8-luyen-tap',
+          trackKey: 'tin_np_ch8',
+          lessonId: 'tin6_cd_nhi_phan',
+          kind: 'quiz',
+          keywords: 'dau phan xa 60s thu thach 10 cau kiem chung hieu loi nhi phan'
+        }
+      ]
+    },
+    {
       key: 'cd-1',
       section: 'subjects',
       title: 'CĐ 1. Máy tính & cộng đồng',
@@ -109,6 +185,14 @@ window.SUBJECT_ATLAS_CONFIG = {
           trackKey: 'tin_lab_pixel',
           kind: 'lab',
           keywords: 'pixel 8x8 day bit 0 1 doi don vi byte kb mb gb tb 1024'
+        },
+        {
+          key: 'cd1-chuyende-np',
+          title: '⚡ Mở rộng: Vì sao 0–1 tạo Thế Giới Số?',
+          href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#start',
+          trackKey: 'tin_np_cd1_ref',
+          kind: 'lab',
+          keywords: 'chuyen de nhi phan bit byte hex cong logic anh video game internet'
         }
       ]
     },
@@ -287,7 +371,8 @@ window.SUBJECT_ATLAS_CONFIG = {
     { title: 'Bài 14. Thực hành tổng hợp: Hoàn thiện sổ lưu niệm', path: 'CĐ 5 · Ứng dụng tin học (SGK tr. 61–62)', href: 'tin-hoc-tong-quan-on-thi.html#topic-5', cat: 'cd-5', kw: 'so luu niem trang bia thuc hanh tong hop bai 14' },
     { title: 'Bài 15. Thuật toán', path: 'CĐ 6 · Thuật toán & Sơ đồ khối (SGK tr. 63–66)', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-1-learn', cat: 'cd-6', kw: 'thuat toan dau vao dau ra liet ke so do khoi 5 ky hieu hinh 6.4 bai 15' },
     { title: 'Bài 16. Các cấu trúc điều khiển', path: 'CĐ 6 · Thuật toán & Sơ đồ khối (SGK tr. 67–70)', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-2-lab', cat: 'cd-6', kw: 'tuan tu re nhanh thieu du lap dieu kien dung hinh 6.10 bai 16' },
-    { title: 'Bài 17. Chương trình máy tính', path: 'CĐ 6 · Thuật toán & Sơ đồ khối (SGK tr. 71–74)', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-2-lab', cat: 'cd-6', kw: 'chuong trinh may tinh ngon ngu lap trinh scratch python hinh 6.13 6.14 6.15 bai 17' }
+    { title: 'Bài 17. Chương trình máy tính', path: 'CĐ 6 · Thuật toán & Sơ đồ khối (SGK tr. 71–74)', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-2-lab', cat: 'cd-6', kw: 'chuong trinh may tinh ngon ngu lap trinh scratch python hinh 6.13 6.14 6.15 bai 17' },
+    { title: 'Chuyên đề sâu: Vì sao 0 và 1 tạo nên cả Thế Giới Số?', path: 'Chuyên đề Nguyên lý gốc · 8 Chặng · 9 Phòng thí nghiệm', href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html#ch-1-ban-chat', cat: 'core-nhi-phan', kind: 'lab', kw: 'nhi phan bit byte hex thap luc phan cong tru nhan chia cong logic xor and utf8 rgb am thanh video fps game lap trinh cpu internet goi tin' }
   ],
 
   /* Cầu nối liên kết giữa bài giảng và Trung tâm Ôn thi */
@@ -297,8 +382,12 @@ window.SUBJECT_ATLAS_CONFIG = {
       href: 'tin-hoc-tong-quan-on-thi.html#tab-exam'
     },
     'tin-hoc-tong-quan-on-thi.html': {
-      label: '🧩 Học sâu 5 phút Chủ đề 6: Sơ đồ khối ↔ Scratch ↔ Sân khấu chạy thật',
-      href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html'
+      label: '⚡ Khám phá chuyên đề sâu: Vì sao 0 và 1 tạo nên cả Thế Giới Số? (8 Chặng · 9 Lab)',
+      href: 'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html'
+    },
+    'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html': {
+      label: '🏆 Quay lại Trung tâm Tổng quan & Ôn thi 10 điểm Tin học 6',
+      href: 'tin-hoc-tong-quan-on-thi.html'
     }
   },
 
@@ -314,6 +403,10 @@ window.SUBJECT_ATLAS_CONFIG = {
       '#traps': '#tab-traps',
       '#essay': '#tab-essay',
       '#exam': '#tab-exam'
+    },
+    'tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html': {
+      '': '#ch-1-ban-chat',
+      '#start': '#ch-1-ban-chat'
     }
   }
 };
