@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chủ đề 1: Máy tính và cộng đồng — Tin học 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/cd01-data.js"></script>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd1">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">🖥️</span>
+        <span class="font-extrabold text-base truncate">Tin học 6 · Chủ đề 1</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép link trang này"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <section class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b khtn-divider">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chủ đề 1: Máy tính và cộng đồng</h1>
+        <p class="text-base khtn-muted">SGK Tin học 6 KNTT (tr. 5–15) · Bài 1, Bài 2, Bài 3 · Nguyên lý gốc &amp; Lab Bit/Byte</p>
+      </div>
+      <div id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);"></div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Phòng Lab Bit/Byte, Ảnh Pixel 8×8 &amp; Đổi Đơn Vị</h2>
+          <p class="text-base khtn-muted">Chạm vào từng ô pixel để bật/tắt bit 0–1 (trắng/đen) hoặc đổi dung lượng thẻ nhớ xem ngay kết quả trực quan.</p>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="space-y-4">
+            <div class="khtn-svg-canvas p-3">
+              <svg id="cd1PixelSvg" viewBox="0 0 420 270" class="w-full h-auto" role="img" aria-label="Lưới ảnh 8x8 pixel và 8 dòng dãy bit tương ứng"></svg>
+            </div>
+            <div class="khtn-lab-readout text-base" id="cd1LabReadout">Chạm vào bất kỳ ô vuông nào trên lưới 8×8 để đổi bit 0 ↔ 1!</div>
+          </div>
+          <div class="khtn-lab-controls space-y-4">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Mẫu ảnh SGK (Bài 3 · Hình 1.4 &amp; 1.6)</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="toan-preset-btn" data-cd1-preset="A">Chữ A (Hình 1.4)</button>
+                <button type="button" class="toan-preset-btn" data-cd1-preset="heart">Trái tim (Hình 1.6)</button>
+                <button type="button" class="toan-preset-btn" data-cd1-preset="clear">Xoá trắng (64 bit 0)</button>
+              </div>
+            </div>
+            <div class="space-y-2.5 pt-3 border-t khtn-divider">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">2. Máy tính đổi đơn vị &amp; ước lượng thẻ nhớ</div>
+              <label class="block text-sm font-bold" for="cd1GbRange">Dung lượng thẻ nhớ: <strong id="cd1GbVal" class="khtn-nums">16 GB</strong></label>
+              <input id="cd1GbRange" type="range" min="1" max="64" step="1" value="16" class="w-full accent-sky-700" />
+              <label class="block text-sm font-bold" for="cd1PhotoRange">Dung lượng mỗi bức ảnh: <strong id="cd1PhotoVal" class="khtn-nums">12 MB</strong></label>
+              <input id="cd1PhotoRange" type="range" min="2" max="24" step="2" value="12" class="w-full accent-sky-700" />
+              <div id="cd1UnitResult" class="khtn-surface-soft p-3.5 text-base space-y-1 khtn-nums"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        A: ['00011000','00111100','01100110','01111110','01100110','01100110','01100110','00000000'],
+        heart: ['01100110','10011001','10000001','01000010','01000010','00100100','00011000','00000000'],
+        clear: ['00000000','00000000','00000000','00000000','00000000','00000000','00000000','00000000']
+      };
+      let grid = PRESETS.A.map(r => r.split('').map(Number));
+
+      function renderPixelLab() {
+        const svg = document.getElementById('cd1PixelSvg');
+        if (!svg) return;
+        let ones = 0;
+        let out = '<rect x="6" y="6" width="408" height="258" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>';
+        out += '<text x="122" y="28" text-anchor="middle" fill="var(--page-accent)" font-size="13" font-weight="800">Lưới ảnh 8×8 (chạm ô đổi 0 ↔ 1)</text>';
+        out += '<text x="322" y="28" text-anchor="middle" fill="var(--active-beacon)" font-size="13" font-weight="800">8 dòng bit (= 8 Byte)</text>';
+        for (let r = 0; r < 8; r++) {
+          let rowStr = '';
+          for (let c = 0; c < 8; c++) {
+            const v = grid[r][c];
+            ones += v;
+            rowStr += v;
+            const x = 18 + c * 26;
+            const y = 40 + r * 26;
+            out += '<rect data-px-r="' + r + '" data-px-c="' + c + '" x="' + x + '" y="' + y + '" width="24" height="24" rx="4" fill="' + (v ? 'var(--ink)' : 'var(--surface)') + '" stroke="var(--border)" stroke-width="1.2" style="cursor:pointer"/>';
+            out += '<text pointer-events="none" x="' + (x + 12) + '" y="' + (y + 16) + '" text-anchor="middle" fill="' + (v ? 'var(--surface)' : 'var(--muted)') + '" font-size="11" font-weight="700">' + v + '</text>';
+          }
+          out += '<rect x="242" y="' + (40 + r * 26) + '" width="156" height="24" rx="5" fill="var(--surface)" stroke="var(--border)"/>';
+          out += '<text x="320" y="' + (56 + r * 26) + '" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800" letter-spacing="2">' + rowStr + '</text>';
+        }
+        svg.innerHTML = out;
+        svg.querySelectorAll('[data-px-r]').forEach(el => {
+          el.addEventListener('click', () => {
+            const r = Number(el.getAttribute('data-px-r'));
+            const c = Number(el.getAttribute('data-px-c'));
+            grid[r][c] = grid[r][c] ? 0 : 1;
+            renderPixelLab();
+          });
+        });
+        const ro = document.getElementById('cd1LabReadout');
+        if (ro) ro.innerHTML = 'Đang tô <strong>' + ones + '/64</strong> điểm ảnh đen (bit 1). Tổng dung lượng lưới ảnh 8×8 luôn là <strong>64 bit = 8 Byte</strong>.';
+      }
+
+      function renderUnitCalc() {
+        const gb = Number(document.getElementById('cd1GbRange').value);
+        const mbPhoto = Number(document.getElementById('cd1PhotoRange').value);
+        document.getElementById('cd1GbVal').textContent = gb + ' GB';
+        document.getElementById('cd1PhotoVal').textContent = mbPhoto + ' MB';
+        const totalMb = gb * 1024;
+        const totalKb = totalMb * 1024;
+        const count = Math.floor(totalMb / mbPhoto);
+        document.getElementById('cd1UnitResult').innerHTML =
+          '<div>• <strong>' + gb + ' GB</strong> = <strong>' + totalMb.toLocaleString('vi-VN') + ' MB</strong> = <strong>' + totalKb.toLocaleString('vi-VN') + ' KB</strong></div>' +
+          '<div>• Chứa tối đa: <strong style="color: var(--ok);">' + count.toLocaleString('vi-VN') + ' bức ảnh</strong> (' + mbPhoto + ' MB/ảnh)</div>';
+      }
+
+      if (window.SubjectProgress) { window.SubjectProgress.getAll(); }
+      window.ChapterEngine.init({
+        id: 'cd01',
+        code: 'Chủ đề 1',
+        title: 'Máy tính và cộng đồng',
+        principleTitle: 'Mọi hiểu biết đi qua 4 bước xử lí và hoá thành dãy bit 0–1 trong máy tính',
+        principle: 'Con người thu nhận <strong>Dữ liệu</strong> từ <strong>Vật mang tin</strong> để tạo ra <strong>Thông tin</strong> qua 4 bước (Thu nhận → Lưu trữ → Xử lí → Truyền); còn máy tính chuyển tất cả số, chữ, ảnh, âm thanh thành <strong>dãy bit 0–1</strong> đo bằng Byte và bội số ×1024.',
+        bridge: {
+          prev: null,
+          why: 'Nền móng đầu tiên của Tin học 6: hiểu Thông tin, Dữ liệu và cách máy tính lưu trữ bằng 0–1.',
+          next: { label: 'Chủ đề 2 · Mạng & Internet', href: 'chu-de-02-mang-va-internet.html' }
+        },
+        lessons: (window.TIN6_CHAPTER_LESSONS && window.TIN6_CHAPTER_LESSONS.cd01) || [],
+        formulaHeading: '🙈 Bảng Quy Ước & Đơn Vị Cốt Lõi Chủ đề 1 (Chạm để tự kiểm tra)',
+        formulaCols: ['Khái niệm / Đơn vị', 'Chuẩn SGK Tin học 6', 'Ví dụ & Mẹo nhớ'],
+        formulaTable: [
+          ['Thông tin ↔ Dữ liệu ↔ Vật mang tin', 'Thông tin = hiểu biết; Dữ liệu = số/chữ/ảnh/âm; Vật mang tin = vật chứa', 'Bảng gỗ (vật) · "40 000đ" (dữ liệu) · Biết giá vé (thông tin)'],
+          ['4 hoạt động xử lí thông tin', 'Thu nhận → Lưu trữ → Xử lí → Truyền', 'Vào (bàn phím) → Bộ nhớ ↔ CPU → Ra (màn hình, máy in)'],
+          ['1 Byte ↔ bit', '1 Byte = 8 bit (Bit là đơn vị nhỏ nhất)', 'Mỗi kí tự tiếng Anh (A, B, C...) tốn 1 Byte = 8 bit'],
+          ['KB · MB · GB · TB', '1 KB = 1024 B · 1 MB = 1024 KB · 1 GB = 1024 MB · 1 TB = 1024 GB', 'Xấp xỉ: nghìn · triệu · tỉ · nghìn tỉ byte']
+        ],
+        traps: [
+          { title: 'Nhầm Dữ liệu với Thông tin', wrong: 'Thấy các con số rời trong bảng thống kê liền gọi là Thông tin.', right: 'Con số thô là <strong>Dữ liệu</strong>; câu kết luận đem lại hiểu biết sau khi đọc bảng mới là <strong>Thông tin</strong>.' },
+          { title: 'Nhầm 1024 với 1000 khi tính dung lượng', wrong: 'Tính 16 GB = 16 000 MB khi giải bài toán thẻ nhớ.', right: 'Tính chính xác luôn nhân <strong>1024</strong>: 16 GB = 16 × 1024 = 16 384 MB (chỉ dùng 1 nghìn/1 tỉ khi hỏi xấp xỉ).' }
+        ],
+        essays: [
+          {
+            id: 'cd1-e1',
+            badge: 'Chuẩn SGK · Bài 1 & 2',
+            title: 'Khi An xem bản tin dự báo thời tiết trên TV và mang áo mưa đi học, hãy chỉ rõ Vật mang tin, Dữ liệu, Thông tin và 4 bước xử lí thông tin.',
+            hint: 'Tách riêng chiếc TV (vật), hình/chữ/giọng nói (dữ liệu), hiểu biết "trời sắp mưa" (thông tin) rồi đi qua 4 bước.',
+            steps: [
+              '<strong>1. Vật mang tin:</strong> Chiếc ti vi phát bản tin dự báo thời tiết.',
+              '<strong>2. Dữ liệu &amp; Thông tin:</strong> Chữ, số nhiệt độ, hình đám mây, giọng phát thanh viên là <strong>dữ liệu</strong>; hiểu biết "hôm nay trời có mưa" là <strong>thông tin</strong>.',
+              '<strong>3. 4 bước xử lí:</strong> Mắt/tai xem TV (<strong>Thu nhận</strong>) → não nhớ dự báo (<strong>Lưu trữ</strong>) → suy luận cần phòng mưa (<strong>Xử lí</strong>) → điều khiển tay cầm áo mưa và nhắc bạn (<strong>Truyền</strong>).'
+            ]
+          },
+          {
+            id: 'cd1-e2',
+            badge: 'Vận dụng 9–10đ · Bài 3',
+            title: 'Một chiếc USB dung lượng 4 GB có chứa hết 350 bức ảnh (mỗi ảnh 12 MB) hay không? Trình bày phép tính rõ ràng.',
+            hint: 'Đổi 4 GB sang MB bằng cách nhân 1024 rồi so sánh với tổng dung lượng 350 ảnh.',
+            steps: [
+              '<strong>Bước 1:</strong> Đổi dung lượng USB sang MB: 4 GB = 4 × 1024 = <strong>4 096 MB</strong>.',
+              '<strong>Bước 2:</strong> Tổng dung lượng 350 bức ảnh: 350 × 12 = <strong>4 200 MB</strong>.',
+              '<strong>Bước 3 (Kết luận):</strong> Vì 4 200 MB &gt; 4 096 MB nên chiếc USB 4 GB <strong>không chứa hết</strong> (chỉ chứa tối đa 4096 : 12 = 341 ảnh).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 1', q: 'Phương án nào mô tả đúng nhất mối quan hệ giữa thông tin và dữ liệu?', opts: ['Thông tin và dữ liệu hoàn toàn giống nhau trong mọi trường hợp', 'Thông tin ghi lên vật mang tin trở thành dữ liệu; dữ liệu đem lại thông tin cho người hiểu nó', 'Dữ liệu chỉ gồm các con số tự nhiên', 'Vật mang tin là hiểu biết trong bộ não người'], ans: 1, exp: 'Thông tin ghi lên vật mang tin thành dữ liệu (số, chữ, ảnh, âm thanh); người tiếp nhận hiểu dữ liệu sẽ thu được thông tin.' },
+          { tag: 'Bài 2', q: 'Bạn Nam ghi chép lại lịch sử thăm quan bảo tàng vào sổ tay. Hành động này thuộc bước nào?', opts: ['Thu nhận thông tin', 'Lưu trữ thông tin', 'Xử lí thông tin', 'Truyền thông tin'], ans: 1, exp: 'Ghi chép vào sổ tay (vật mang tin) để cất giữ dùng sau là Lưu trữ thông tin.' },
+          { tag: 'Bài 2', q: 'Trong máy tính, thành phần nào đóng vai trò như bộ não thực hiện các phép tính và lệnh chương trình?', opts: ['Thiết bị vào', 'Bộ nhớ ngoài', 'Bộ xử lí (CPU)', 'Thiết bị ra'], ans: 2, exp: 'CPU là bộ xử lí trung tâm thực hiện chương trình do con người viết ra.' },
+          { tag: 'Bài 3', q: 'Một thẻ nhớ 8 GB bằng đúng bao nhiêu MB?', opts: ['8 000 MB', '8 192 MB', '800 MB', '64 MB'], ans: 1, exp: '1 GB = 1024 MB nên 8 GB = 8 × 1024 = 8 192 MB.' },
+          { tag: 'Bài 3', q: 'Trong bảng mã ở Bài 3 (A = 01000001, C = 01000011, E = 01000101, F = 01000110), từ CAFE cần bao nhiêu bit để biểu diễn?', opts: ['4 bit', '8 bit', '16 bit', '32 bit'], ans: 3, exp: 'CAFE có 4 kí tự, mỗi kí tự tốn 1 Byte = 8 bit nên tổng là 4 × 8 = 32 bit.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('[data-cd1-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const k = btn.getAttribute('data-cd1-preset');
+              grid = PRESETS[k].map(r => r.split('').map(Number));
+              renderPixelLab();
+            });
+          });
+          document.getElementById('cd1GbRange').addEventListener('input', renderUnitCalc);
+          document.getElementById('cd1PhotoRange').addEventListener('input', renderUnitCalc);
+          renderPixelLab();
+          renderUnitCalc();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

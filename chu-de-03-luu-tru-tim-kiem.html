@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin — Tin học 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/cd03-data.js"></script>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd3">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">🔎</span>
+        <span class="font-extrabold text-base truncate">Tin học 6 · Chủ đề 3</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép link trang này"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <section class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b khtn-divider">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chủ đề 3: Lưu trữ, tìm kiếm &amp; trao đổi thông tin</h1>
+        <p class="text-base khtn-muted">SGK Tin học 6 KNTT (tr. 23–36) · Bài 6, Bài 7, Bài 8 · Nguyên lý gốc &amp; Lab URL / Email</p>
+      </div>
+      <div id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);"></div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Phòng Lab Giải Phẫu URL, Tìm Kiếm &amp; Kiểm Định Email</h2>
+          <p class="text-base khtn-muted">Chuyển 3 công cụ tương tác: giải phẫu đường dẫn Website/URL, so sánh tìm kiếm có dấu ngoặc kép và kiểm tra cú pháp địa chỉ Email.</p>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="space-y-4">
+            <div class="khtn-svg-canvas p-3">
+              <svg id="cd3LabSvg" viewBox="0 0 460 250" class="w-full h-auto" role="img" aria-label="Sơ đồ giải phẫu URL, kết quả tìm kiếm và cấu trúc Email"></svg>
+            </div>
+            <div id="cd3LabReadout" class="khtn-lab-readout text-base">Chọn công cụ bên phải để thực hành ngay!</div>
+          </div>
+          <div class="khtn-lab-controls space-y-4">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Chọn chế độ mô phỏng</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="toan-preset-btn is-active" data-cd3-mode="url">🌐 Giải phẫu URL</button>
+                <button type="button" class="toan-preset-btn" data-cd3-mode="search">🔎 Từ khoá "..."</button>
+                <button type="button" class="toan-preset-btn" data-cd3-mode="email">✉️ Kiểm tra Email</button>
+              </div>
+            </div>
+            <div id="cd3ModeControls" class="space-y-3 pt-3 border-t khtn-divider"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script>
+    (function () {
+      let mode = 'url';
+      let urlPart = 'all';
+      let useQuotes = false;
+      let emailVal = 'khai6a03@gmail.com';
+
+      function escSvg(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+      function renderControls() {
+        const box = document.getElementById('cd3ModeControls');
+        if (!box) return;
+        if (mode === 'url') {
+          box.innerHTML =
+            '<div class="text-sm font-bold">Chạm từng mảnh địa chỉ để phóng to chức năng:</div>' +
+            '<div class="flex flex-wrap gap-2">' +
+              '<button type="button" class="toan-preset-btn" data-url-p="proto">https://</button>' +
+              '<button type="button" class="toan-preset-btn" data-url-p="domain">vi.wikipedia.org</button>' +
+              '<button type="button" class="toan-preset-btn" data-url-p="path">/wiki/Internet</button>' +
+              '<button type="button" class="toan-preset-btn" data-url-p="all">Xem cả URL</button>' +
+            '</div>';
+          box.querySelectorAll('[data-url-p]').forEach(b => {
+            b.classList.toggle('is-active', b.getAttribute('data-url-p') === urlPart);
+            b.addEventListener('click', () => { urlPart = b.getAttribute('data-url-p'); renderControls(); renderSvg(); });
+          });
+        } else if (mode === 'search') {
+          box.innerHTML =
+            '<div class="text-sm font-bold">Thử bật/tắt cặp dấu ngoặc kép ("...") theo Hình 3.5 SGK:</div>' +
+            '<label class="flex items-center gap-2.5 text-base font-bold cursor-pointer min-h-[44px]">' +
+              '<input type="checkbox" id="cd3QuoteToggle" ' + (useQuotes ? 'checked' : '') + ' class="w-5 h-5" />' +
+              '<span>Bọc từ khoá trong dấu ngoặc kép "..."</span>' +
+            '</label>' +
+            '<div class="khtn-surface-soft p-3 text-base">Từ khoá đang gửi Google: <strong>' + (useQuotes ? '"vai trò của tầng ozon"' : 'vai trò của tầng ozon') + '</strong></div>';
+          document.getElementById('cd3QuoteToggle').addEventListener('change', e => {
+            useQuotes = e.target.checked;
+            renderControls();
+            renderSvg();
+          });
+        } else {
+          box.innerHTML =
+            '<label class="block text-sm font-bold" for="cd3EmailInput">Gõ thử địa chỉ Email bất kỳ (hoặc chọn mẫu):</label>' +
+            '<input id="cd3EmailInput" type="text" value="' + escSvg(emailVal) + '" class="w-full min-h-[44px] px-3 py-2 rounded-xl border khtn-divider bg-transparent text-base font-bold" />' +
+            '<div class="flex flex-wrap gap-2">' +
+              '<button type="button" class="toan-preset-btn" data-em-sample="haiha1704200@gmail.com">Hợp lệ (SGK)</button>' +
+              '<button type="button" class="toan-preset-btn" data-em-sample="minhtuan.gmail.com">Thiếu @</button>' +
+              '<button type="button" class="toan-preset-btn" data-em-sample="ban an@yahoo.com">Có dấu cách</button>' +
+            '</div>';
+          document.getElementById('cd3EmailInput').addEventListener('input', e => { emailVal = e.target.value; renderSvg(); });
+          box.querySelectorAll('[data-em-sample]').forEach(b => {
+            b.addEventListener('click', () => {
+              emailVal = b.getAttribute('data-em-sample');
+              document.getElementById('cd3EmailInput').value = emailVal;
+              renderSvg();
+            });
+          });
+        }
+      }
+
+      function renderSvg() {
+        const svg = document.getElementById('cd3LabSvg');
+        const ro = document.getElementById('cd3LabReadout');
+        if (!svg) return;
+
+        if (mode === 'url') {
+          const pHi = urlPart === 'proto' || urlPart === 'all', dHi = urlPart === 'domain' || urlPart === 'all', fHi = urlPart === 'path' || urlPart === 'all';
+          svg.innerHTML =
+            '<rect x="6" y="6" width="448" height="238" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>' +
+            '<text x="230" y="34" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="800">Thanh địa chỉ Trình duyệt (URL trang web)</text>' +
+            '<rect x="20" y="54" width="90" height="46" rx="10" fill="' + (pHi ? 'var(--page-accent-soft)' : 'var(--surface)') + '" stroke="' + (pHi ? 'var(--page-accent)' : 'var(--border)') + '" stroke-width="2"/><text x="65" y="82" text-anchor="middle" fill="var(--page-accent)" font-size="14" font-weight="800">https://</text>' +
+            '<rect x="116" y="54" width="174" height="46" rx="10" fill="' + (dHi ? 'var(--page-accent-soft)' : 'var(--surface)') + '" stroke="' + (dHi ? 'var(--active-beacon)' : 'var(--border)') + '" stroke-width="2"/><text x="203" y="82" text-anchor="middle" fill="var(--active-beacon)" font-size="14" font-weight="800">vi.wikipedia.org</text>' +
+            '<rect x="296" y="54" width="144" height="46" rx="10" fill="' + (fHi ? 'var(--page-accent-soft)' : 'var(--surface)') + '" stroke="' + (fHi ? 'var(--ok)' : 'var(--border)') + '" stroke-width="2"/><text x="368" y="82" text-anchor="middle" fill="var(--ok)" font-size="14" font-weight="800">/wiki/Internet</text>' +
+            '<rect x="20" y="128" width="90" height="82" rx="10" fill="var(--surface)" stroke="var(--border)"/><text x="65" y="154" text-anchor="middle" fill="var(--page-accent)" font-size="11.5" font-weight="800">Giao thức</text><text x="65" y="176" text-anchor="middle" fill="var(--muted)" font-size="11">Truyền web</text><text x="65" y="194" text-anchor="middle" fill="var(--muted)" font-size="11">an toàn</text>' +
+            '<rect x="116" y="128" width="174" height="82" rx="10" fill="var(--surface)" stroke="var(--border)"/><text x="203" y="154" text-anchor="middle" fill="var(--active-beacon)" font-size="11.5" font-weight="800">Địa chỉ Website (Trang chủ)</text><text x="203" y="176" text-anchor="middle" fill="var(--muted)" font-size="11">Tên miền định danh tổ chức</text><text x="203" y="194" text-anchor="middle" fill="var(--muted)" font-size="11">Wikipedia tiếng Việt</text>' +
+            '<rect x="296" y="128" width="144" height="82" rx="10" fill="var(--surface)" stroke="var(--border)"/><text x="368" y="154" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="800">Đường dẫn trang con</text><text x="368" y="176" text-anchor="middle" fill="var(--muted)" font-size="11">Tới đúng 1 bài viết</text><text x="368" y="194" text-anchor="middle" fill="var(--muted)" font-size="11">trong Website</text>';
+          const notes = {
+            proto: '<strong>https://</strong> là giao thức truyền siêu văn bản có mã hoá bảo mật.',
+            domain: '<strong>vi.wikipedia.org</strong> là địa chỉ <strong>Trang chủ</strong> (địa chỉ của cả Website).',
+            path: '<strong>/wiki/Internet</strong> dẫn thẳng tới một <strong>Trang web con</strong> cụ thể nằm bên trong Website.',
+            all: 'Một URL hoàn chỉnh gồm: Giao thức + Địa chỉ Website (Trang chủ) + Đường dẫn tới Trang web con.'
+          };
+          ro.innerHTML = notes[urlPart];
+        } else if (mode === 'search') {
+          const barW = useQuotes ? 36 : 360;
+          const cnt = useQuotes ? '1 510 kết quả (chính xác cụm từ!)' : '52 900 kết quả (rất rộng, nhiều trang rời rạc)';
+          svg.innerHTML =
+            '<rect x="6" y="6" width="448" height="238" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>' +
+            '<rect x="30" y="28" width="400" height="42" rx="21" fill="var(--surface)" stroke="var(--page-accent)" stroke-width="2"/>' +
+            '<text x="54" y="54" fill="var(--ink)" font-size="14" font-weight="800">🔎 ' + (useQuotes ? '"vai trò của tầng ozon"' : 'vai trò của tầng ozon') + '</text>' +
+            '<text x="30" y="102" fill="var(--muted)" font-size="12" font-weight="700">Số lượng liên kết trả về (theo Hình 3.5 SGK):</text>' +
+            '<rect x="30" y="114" width="380" height="30" rx="8" fill="var(--surface)" stroke="var(--border)"/>' +
+            '<rect x="30" y="114" width="' + barW + '" height="30" rx="8" fill="' + (useQuotes ? 'var(--ok)' : 'var(--active-beacon)') + '"/>' +
+            '<text x="30" y="168" fill="' + (useQuotes ? 'var(--ok)' : 'var(--active-beacon)') + '" font-size="14" font-weight="800">' + cnt + '</text>' +
+            '<text x="30" y="200" fill="var(--ink)" font-size="12" font-weight="700">Thẻ lọc nhanh trên Google: [ Tất cả ]  [ Hình ảnh ]  [ Tin tức ]  [ Video ]</text>' +
+            '<text x="30" y="224" fill="var(--muted)" font-size="11.5">Mẹo thêm: dùng dấu + (bắt buộc có) hoặc dấu − (loại bỏ từ không cần).</text>';
+          ro.innerHTML = useQuotes
+            ? '✅ <strong>Đã bật dấu ngoặc kép ("..."):</strong> Máy tìm kiếm thu hẹp từ 52 900 xuống chỉ còn <strong>1 510 liên kết</strong> chứa đúng nguyên cụm từ!'
+            : 'ℹ️ <strong>Chưa có dấu ngoặc kép:</strong> Máy tìm cả các trang chỉ có chữ rời nhau nên trả tới <strong>52 900 liên kết</strong>. Hãy tích ô ngoặc kép để thu hẹp!';
+        } else {
+          const val = String(emailVal || '').trim();
+          const hasSpace = /\s/.test(val);
+          const atParts = val.split('@');
+          const okAt = atParts.length === 2 && atParts[0].length > 0 && atParts[1].indexOf('.') > 0 && !atParts[1].startsWith('.') && !atParts[1].endsWith('.');
+          const valid = !hasSpace && okAt;
+          const userP = atParts[0] || '(trống)';
+          const hostP = atParts.length >= 2 ? atParts.slice(1).join('@') : '(thiếu @)';
+          svg.innerHTML =
+            '<rect x="6" y="6" width="448" height="238" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>' +
+            '<text x="230" y="36" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="800">Phân tích cú pháp địa chỉ Thư điện tử</text>' +
+            '<rect x="24" y="56" width="176" height="50" rx="10" fill="var(--surface)" stroke="var(--page-accent)" stroke-width="2"/>' +
+            '<text x="112" y="86" text-anchor="middle" fill="var(--page-accent)" font-size="14" font-weight="800">' + escSvg(userP.slice(0, 18)) + '</text>' +
+            '<rect x="208" y="56" width="44" height="50" rx="10" fill="var(--surface)" stroke="' + (atParts.length === 2 ? 'var(--ok)' : 'var(--active-beacon)') + '" stroke-width="2.2"/>' +
+            '<text x="230" y="88" text-anchor="middle" fill="' + (atParts.length === 2 ? 'var(--ok)' : 'var(--active-beacon)') + '" font-size="20" font-weight="800">' + (atParts.length === 2 ? '@' : '?') + '</text>' +
+            '<rect x="260" y="56" width="176" height="50" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/>' +
+            '<text x="348" y="86" text-anchor="middle" fill="var(--ok)" font-size="14" font-weight="800">' + escSvg(hostP.slice(0, 18)) + '</text>' +
+            '<rect x="24" y="132" width="412" height="86" rx="12" fill="var(--surface)" stroke="' + (valid ? 'var(--ok)' : 'var(--active-beacon)') + '" stroke-width="2"/>' +
+            '<text x="230" y="166" text-anchor="middle" fill="' + (valid ? 'var(--ok)' : 'var(--active-beacon)') + '" font-size="16" font-weight="800">' + (valid ? '✅ ĐỊA CHỈ EMAIL HỢP LỆ!' : '❌ ĐỊA CHỈ EMAIL CHƯA ĐÚNG!') + '</text>' +
+            '<text x="230" y="196" text-anchor="middle" fill="var(--muted)" font-size="12">' + (valid ? 'Đủ 3 phần: Tên đăng nhập + đúng 1 dấu @ + Máy chủ thư có tên miền' : (hasSpace ? 'Lỗi: Địa chỉ Email không được chứa dấu cách!' : 'Lỗi: Cần đúng 1 kí tự @ và tên máy chủ có dấu chấm (vd: gmail.com)')) + '</text>';
+          ro.innerHTML = valid
+            ? '✅ <strong>Chuẩn xác!</strong> Tên đăng nhập <strong>' + escSvg(userP) + '</strong> · Máy chủ <strong>' + escSvg(hostP) + '</strong>.'
+            : '❌ <strong>Chưa hợp lệ:</strong> Sửa lại sao cho không có khoảng trắng và có đúng 1 dấu <strong>@</strong> ngăn cách tên đăng nhập với máy chủ (vd: gmail.com).';
+        }
+      }
+
+      if (window.SubjectProgress) { window.SubjectProgress.getAll(); }
+      window.ChapterEngine.init({
+        id: 'cd03',
+        code: 'Chủ đề 3',
+        title: 'Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin',
+        principleTitle: 'WWW nối trang siêu văn bản bằng liên kết, tìm bằng Từ khoá và trao đổi qua Email',
+        principle: 'Trên Internet, kho tri thức tổ chức thành <strong>Trang web → Website → WWW</strong> mở bằng <strong>Trình duyệt</strong>; tìm nhanh nhờ <strong>Máy tìm kiếm &amp; Từ khoá ("...")</strong>; trao đổi tức thời qua <strong>Email</strong> (tên_đăng_nhập@máy_chủ).',
+        bridge: {
+          prev: { label: 'Chủ đề 2 · Mạng & Internet', href: 'chu-de-02-mang-va-internet.html' },
+          why: 'Có Internet rồi, ta khai thác 3 dịch vụ quan trọng nhất: duyệt WWW, tìm kiếm thông tin và gửi Email.',
+          next: { label: 'Chủ đề 4 · An toàn thông tin số', href: 'chu-de-04-an-toan-thong-tin.html' }
+        },
+        lessons: (window.TIN6_CHAPTER_LESSONS && window.TIN6_CHAPTER_LESSONS.cd03) || [],
+        formulaHeading: '🙈 Bảng Phân Biệt Các Khái Niệm Web, Tìm Kiếm & Email (Chạm mở đáp án)',
+        formulaCols: ['Khái niệm', 'Định nghĩa chuẩn SGK', 'Ví dụ điển hình'],
+        formulaTable: [
+          ['Trang web ↔ Website ↔ WWW', 'Trang siêu văn bản có địa chỉ → Tập hợp trang liên quan → Toàn bộ Website', 'vi.wikipedia.org (Website) · /wiki/Internet (Trang web)'],
+          ['Trình duyệt ↔ Máy tìm kiếm', 'Trình duyệt = phần mềm mở web; Máy tìm kiếm = website tìm theo từ khoá', 'Chrome/Edge (Trình duyệt) · Google/Bing (Máy tìm kiếm)'],
+          ['Dấu ngoặc kép ("...") & + / −', 'Thu hẹp phạm vi tìm kiếm đúng nguyên cụm từ; + thêm, − bớt từ khoá', '"vai trò của tầng ozon": 52 900 → 1 510 kết quả'],
+          ['Cấu trúc địa chỉ Email', 'tên_đăng_nhập@địa_chỉ_máy_chủ (duy nhất toàn cầu, 0 dấu cách)', 'haiha1704200@gmail.com · nmha@hnmu.edu.vn']
+        ],
+        traps: [
+          { title: 'Nhầm Trình duyệt với Máy tìm kiếm', wrong: 'Gọi Google.com là trình duyệt web để cài lên máy.', right: '<strong>Google Chrome</strong> là Trình duyệt; còn <strong>www.google.com</strong> là Máy tìm kiếm (website).' },
+          { title: 'Quên các hạn chế của Thư điện tử', wrong: 'Cho rằng Email gửi được cả khi mất mạng và hoàn toàn không có virus.', right: 'Email bắt buộc phải có <strong>kết nối mạng</strong> và tiềm ẩn nguy cơ <strong>virus, thư rác, thư giả mạo</strong>.' }
+        ],
+        essays: [
+          {
+            id: 'cd3-e1',
+            badge: 'Chuẩn SGK · Bài 6 & 7',
+            title: 'So sánh điểm khác nhau giữa sách giáo khoa giấy và thông tin trên Mạng thông tin toàn cầu (WWW), đồng thời nêu cách dùng dấu ngoặc kép khi tìm tư liệu.',
+            hint: 'So sánh 2 tiêu chí: dạng dữ liệu & cách di chuyển giữa các trang; nêu tác dụng thu hẹp của "...".',
+            steps: [
+              '<strong>1. Khác biệt về dạng dữ liệu:</strong> Sách giấy chỉ chứa văn bản và ảnh tĩnh; trang siêu văn bản trên WWW tích hợp thêm âm thanh, video, ảnh động.',
+              '<strong>2. Khác biệt về cách xem:</strong> Sách giấy đọc tuần tự theo trang; WWW cho phép nhảy tức thì tới bất kỳ trang nào nhờ <strong>siêu liên kết</strong>.',
+              '<strong>3. Mẹo tìm kiếm:</strong> Bọc cụm từ khoá trong dấu ngoặc kép (<strong>"..."</strong>) để máy tìm kiếm chỉ trả về các liên kết chứa chính xác cụm từ đó.'
+            ]
+          },
+          {
+            id: 'cd3-e2',
+            badge: 'Vận dụng 9–10đ · Bài 8',
+            title: 'Trình bày 4 ưu điểm, 3 nhược điểm của dịch vụ thư điện tử và nêu cách nhận biết thư rác để tự bảo vệ hộp thư.',
+            hint: 'Đối chiếu với thư giấy bưu điện để dễ nhớ ưu/nhược điểm.',
+            steps: [
+              '<strong>1. Ưu điểm:</strong> Gửi/nhận nhanh tức thời; gửi cùng lúc cho nhiều người; đính kèm tệp ảnh/văn bản; chi phí thấp (nhiều dịch vụ miễn phí) và dễ lưu trữ, tìm kiếm.',
+              '<strong>2. Nhược điểm:</strong> Phải có thiết bị kết nối mạng; có thể bị làm phiền bởi thư rác; nguy cơ nhiễm virus và bị lừa đảo bởi thư giả mạo.',
+              '<strong>3. Nhận diện thư rác:</strong> Tiêu đề quảng cáo hấp dẫn quá mức ("Quà miễn phí", "Trúng thưởng lớn", "Nháy chuột nhanh") từ người lạ → tuyệt đối không mở liên kết hoặc tệp đính kèm.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 6', q: 'Địa chỉ của Trang chủ (Homepage) cũng chính là gì?', opts: ['Địa chỉ của một tệp ảnh', 'Địa chỉ của Website đó', 'Địa chỉ hộp thư điện tử', 'Tên của trình duyệt'], ans: 1, exp: 'Trang chủ là trang mở đầu tiên khi vào website và địa chỉ của trang chủ chính là địa chỉ của website.' },
+          { tag: 'Bài 6', q: 'Hoạt động nháy chuột theo các siêu liên kết để đi từ trang web này sang trang web khác gọi là gì?', opts: ['Soạn thảo văn bản', 'Duyệt web', 'Định dạng bảng', 'Gửi thư rác'], ans: 1, exp: 'Di chuyển theo các liên kết để xem các trang web lấy thông tin gọi là duyệt web.' },
+          { tag: 'Bài 7', q: 'Khi tìm kiếm bằng Google, người dùng có thể lọc kết quả theo các dạng liên kết nào?', opts: ['Chỉ có văn bản', 'Văn bản, hình ảnh, tin tức, video', 'Chỉ có hình ảnh', 'Chỉ có tệp âm thanh'], ans: 1, exp: 'Máy tìm kiếm trả về danh sách liên kết gồm văn bản, hình ảnh, tin tức, video.' },
+          { tag: 'Bài 8', q: 'Phương án nào là NHƯỢC ĐIỂM của dịch vụ thư điện tử so với thư giấy?', opts: ['Thời gian gửi rất lâu', 'Không gửi cùng lúc cho nhiều người được', 'Cần có kết nối mạng và phải phòng tránh thư rác, virus', 'Chi phí rất đắt đỏ'], ans: 2, exp: 'Email rất nhanh, rẻ và gửi nhiều người nhưng cần có mạng và dễ gặp thư rác/virus.' },
+          { tag: 'Bài 8', q: 'Thao tác nào BẮT BUỘC làm sau khi dùng xong hộp thư điện tử ở máy tính phòng tin học?', opts: ['Xoá hết thư đã gửi', 'Bấm nút Đăng xuất tài khoản', 'Tắt màn hình mà để nguyên trình duyệt', 'Đổi tên đăng nhập mới'], ans: 1, exp: 'Luôn Đăng xuất sau khi dùng xong để tránh người khác dùng trộm tài khoản của mình.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('[data-cd3-mode]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              mode = btn.getAttribute('data-cd3-mode');
+              document.querySelectorAll('[data-cd3-mode]').forEach(b => b.classList.toggle('is-active', b === btn));
+              renderControls();
+              renderSvg();
+            });
+          });
+          renderControls();
+          renderSvg();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

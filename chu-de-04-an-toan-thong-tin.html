@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chủ đề 4: Đạo đức, pháp luật và văn hoá trong môi trường số — Tin học 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/cd04-data.js"></script>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd4">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">🛡️</span>
+        <span class="font-extrabold text-base truncate">Tin học 6 · Chủ đề 4</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép link trang này"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <section class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b khtn-divider">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chủ đề 4: Đạo đức, pháp luật &amp; An toàn số</h1>
+        <p class="text-base khtn-muted">SGK Tin học 6 KNTT (tr. 37–41) · Bài 9 · Nguyên lý gốc &amp; Lab Mật khẩu / 5 Quy tắc vàng</p>
+      </div>
+      <div id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);"></div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Phòng Lab Kiểm Tra Mật Khẩu &amp; Khiên 5 Quy Tắc Vàng</h2>
+          <p class="text-base khtn-muted">Thử gõ mật khẩu giả định (không gõ mật khẩu thật!) để kiểm tra 5 tiêu chí bảo mật, hoặc bấm các tình huống mạng để kích hoạt đúng Khiên Quy tắc vàng.</p>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="space-y-4">
+            <div class="khtn-svg-canvas p-3">
+              <svg id="cd4SecSvg" viewBox="0 0 460 255" class="w-full h-auto" role="img" aria-label="Bảng đo sức mạnh mật khẩu và 5 tiêu chí bảo mật"></svg>
+            </div>
+            <div id="cd4SecReadout" class="khtn-lab-readout text-base">Nhập thử mật khẩu bên phải để đo độ bền khiên bảo vệ!</div>
+          </div>
+          <div class="khtn-lab-controls space-y-4">
+            <div class="space-y-2">
+              <label class="block text-sm font-extrabold" style="color: var(--page-accent);" for="cd4PwdInput">1. Thử độ mạnh mật khẩu (không nhập mật khẩu thật):</label>
+              <input id="cd4PwdInput" type="text" value="Tin6A03!@26" class="w-full min-h-[44px] px-3 py-2 rounded-xl border khtn-divider bg-transparent text-base font-bold" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="toan-preset-btn" data-pwd="123456">Yếu (123456)</button>
+                <button type="button" class="toan-preset-btn" data-pwd="khai2015">Trung bình</button>
+                <button type="button" class="toan-preset-btn" data-pwd="Sao@6A03!26">Mạnh 5/5</button>
+              </div>
+            </div>
+            <div class="space-y-2 pt-3 border-t khtn-divider">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">2. Tình huống khẩn — Kích hoạt đúng Quy tắc vàng:</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="toan-preset-btn" data-case="0">Người lạ rủ gặp</button>
+                <button type="button" class="toan-preset-btn" data-case="1">Link trúng thưởng</button>
+                <button type="button" class="toan-preset-btn" data-case="2">Bị bắt nạt mạng</button>
+                <button type="button" class="toan-preset-btn" data-case="3">Tin đồn thất thiệt</button>
+              </div>
+              <div id="cd4CaseBox" class="khtn-surface-soft p-3 text-base">Bấm một tình huống ở trên để xem ngay Quy tắc vàng ứng phó!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script>
+    (function () {
+      const CASES = [
+        '🛡️ <strong>Quy tắc 2 — KHÔNG GẶP GỠ:</strong> Tuyệt đối không một mình đi gặp người chỉ quen qua mạng. Nếu cần, phải có bố mẹ đi cùng.',
+        '🛡️ <strong>Quy tắc 3 — ĐỪNG CHẤP NHẬN:</strong> Không nháy vào liên kết lạ, không tải tệp đính kèm từ người lạ để tránh virus và lừa đảo.',
+        '🛡️ <strong>Quy tắc 5 — HÃY NÓI RA:</strong> Chụp bằng chứng, chặn tài khoản kẻ xấu và kể ngay cho bố mẹ hoặc thầy cô giáo giúp đỡ.',
+        '🛡️ <strong>Quy tắc 4 — KIỂM TRA ĐỘ TIN CẬY:</strong> Chỉ tin nguồn chính thống có kiểm duyệt; không chia sẻ tin đồn chưa kiểm chứng làm tổn thương người khác.'
+      ];
+
+      function renderSecLab() {
+        const pwd = String(document.getElementById('cd4PwdInput').value || '');
+        const cLen = pwd.length >= 8;
+        const cUp = /[A-Z]/.test(pwd);
+        const cLo = /[a-z]/.test(pwd);
+        const cNum = /[0-9]/.test(pwd);
+        const cSym = /[^A-Za-z0-9]/.test(pwd);
+        const score = [cLen, cUp, cLo, cNum, cSym].filter(Boolean).length;
+        const pct = Math.round((score / 5) * 100);
+        const color = score >= 5 ? 'var(--ok)' : (score >= 3 ? 'var(--sub-cd5)' : 'var(--active-beacon)');
+        const level = score >= 5 ? '🛡️ RẤT MẠNH (Đạt chuẩn SGK 5/5)' : (score >= 3 ? '⚠️ TRUNG BÌNH (Cần bổ sung thêm)' : '❌ YẾU (Dễ bị chương trình đoán ra)');
+
+        const checks = [
+          { ok: cLen, label: 'Đủ dài ≥ 8 kí tự (' + pwd.length + ')' },
+          { ok: cUp, label: 'Có chữ cái viết HOA (A–Z)' },
+          { ok: cLo, label: 'Có chữ cái viết thường (a–z)' },
+          { ok: cNum, label: 'Có chữ số (0–9)' },
+          { ok: cSym, label: 'Có kí tự đặc biệt (@, #, !, _...)' }
+        ];
+
+        let svg = '<rect x="6" y="6" width="448" height="243" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>';
+        svg += '<text x="24" y="34" fill="var(--ink)" font-size="13.5" font-weight="800">' + level + '</text>';
+        svg += '<rect x="24" y="48" width="412" height="22" rx="11" fill="var(--surface)" stroke="var(--border)"/>';
+        svg += '<rect x="24" y="48" width="' + Math.max(16, Math.round(4.12 * pct)) + '" height="22" rx="11" fill="' + color + '"/>';
+        svg += '<text x="230" y="64" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">' + score + ' / 5 tiêu chí (' + pct + '%)</text>';
+        checks.forEach((ch, idx) => {
+          const y = 86 + idx * 31;
+          svg += '<rect x="24" y="' + y + '" width="412" height="26" rx="7" fill="var(--surface)" stroke="' + (ch.ok ? 'var(--ok)' : 'var(--border)') + '"/>';
+          svg += '<text x="38" y="' + (y + 18) + '" fill="' + (ch.ok ? 'var(--ok)' : 'var(--active-beacon)') + '" font-size="13" font-weight="800">' + (ch.ok ? '✓' : '✕') + '</text>';
+          svg += '<text x="58" y="' + (y + 17) + '" fill="var(--ink)" font-size="12.5" font-weight="700">' + ch.label + '</text>';
+        });
+        document.getElementById('cd4SecSvg').innerHTML = svg;
+        document.getElementById('cd4SecReadout').innerHTML = score === 5
+          ? '✅ <strong>Mật khẩu đạt chuẩn an toàn 5/5!</strong> Nhớ không dùng ngày sinh/tên riêng dễ đoán và che màn hình khi nhập.'
+          : '💡 Gợi ý: Thêm đủ cả <strong>chữ HOA, chữ thường, số, kí tự đặc biệt</strong> và dài tối thiểu <strong>8 kí tự</strong> nhé!';
+      }
+
+      if (window.SubjectProgress) { window.SubjectProgress.getAll(); }
+      window.ChapterEngine.init({
+        id: 'cd04',
+        code: 'Chủ đề 4',
+        title: 'Đạo đức, pháp luật và văn hoá trong môi trường số',
+        principleTitle: 'Internet ẩn danh nhiều rủi ro — hãy tự bảo vệ bằng 5 Quy tắc vàng & mật khẩu mạnh',
+        principle: 'Trên mạng luôn tồn tại <strong>5 nguy cơ</strong> (lộ thông tin, virus, bắt nạt/lừa đảo, tin giả, nghiện mạng); lá chắn số 1 là thuộc lòng <strong>5 Quy tắc vàng</strong>, dùng <strong>mật khẩu mạnh</strong>, đăng xuất xong mới rời máy và luôn <strong>nói ra</strong> với bố mẹ, thầy cô.',
+        bridge: {
+          prev: { label: 'Chủ đề 3 · Web, Tìm kiếm & Email', href: 'chu-de-03-luu-tru-tim-kiem.html' },
+          why: 'Khi đã dùng Web và Email hằng ngày, nắm vững quy tắc an toàn số giúp ta tránh virus, lừa đảo và bắt nạt mạng.',
+          next: { label: 'Chủ đề 5 · Ứng dụng Tin học (Word)', href: 'chu-de-05-ung-dung-tin-hoc.html' }
+        },
+        lessons: (window.TIN6_CHAPTER_LESSONS && window.TIN6_CHAPTER_LESSONS.cd04) || [],
+        formulaHeading: '🙈 Bảng 5 Quy Tắc Vàng An Toàn Internet (Chạm từng ô tự kiểm tra)',
+        formulaCols: ['Quy tắc vàng', 'Hành động cụ thể', 'Phòng tránh nguy cơ nào?'],
+        formulaTable: [
+          ['1. GIỮ AN TOÀN', 'Bảo mật thông tin cá nhân &amp; gia đình, không tiết lộ cho người lạ', 'Lộ/đánh cắp thông tin, lợi dụng tống tiền'],
+          ['2. KHÔNG GẶP GỠ', 'Không tự một mình gặp người chỉ quen qua mạng (đi cùng người lớn)', 'Bị kẻ xấu dụ dỗ, lừa đảo ngoài đời thực'],
+          ['3. ĐỪNG CHẤP NHẬN', 'Không mở thư/link/tệp lạ; từ chối lời mời hội nhóm không rõ nguồn', 'Nhiễm virus/mã độc, thư rác, mất tài khoản'],
+          ['4. KIỂM TRA ĐỘ TIN CẬY', 'Chỉ tin nguồn chính thống có kiểm duyệt; hỏi bố mẹ/thầy cô kiểm chứng', 'Tin giả, nội dung độc hại, hướng dẫn sai lệch'],
+          ['5. HÃY NÓI RA', 'Chia sẻ ngay với bố mẹ, thầy cô khi bị đe doạ, bắt nạt, lừa đảo', 'Tổn thương tâm lí, bị khống chế kéo dài']
+        ],
+        traps: [
+          { title: 'Tin rằng mạng Wi-Fi công cộng miễn phí là hoàn toàn an toàn', wrong: 'Đăng nhập tài khoản quan trọng trên mạng Wi-Fi miễn phí không mật khẩu ở nơi công cộng.', right: 'Mạng công cộng thường <strong>bảo mật kém</strong>, dễ bị nghe lén mật khẩu — hãy tránh đăng nhập tài khoản cá nhân trên đó.' },
+          { title: 'Bỏ qua cảnh báo diệt virus để cài game miễn phí', wrong: 'Như bạn Minh ở phần Khởi động Bài 9: háo hức chơi game nên bấm bỏ qua cảnh báo.', right: 'Phần mềm miễn phí không kiểm duyệt dễ chứa <strong>virus/mã độc</strong> làm treo máy và mất sạch dữ liệu quý.' }
+        ],
+        essays: [
+          {
+            id: 'cd4-e1',
+            badge: 'Chuẩn SGK · Bài 9',
+            title: 'Nêu đủ 5 tác hại, nguy cơ khi sử dụng Internet và viết ra 5 biện pháp cụ thể để bảo vệ tài khoản cá nhân.',
+            hint: 'Kể 5 nguy cơ ở mục 1 và 5 biện pháp bảo vệ tài khoản ở mục 3 SGK.',
+            steps: [
+              '<strong>1. 5 tác hại &amp; nguy cơ:</strong> (1) Lộ/đánh cắp thông tin cá nhân; (2) Máy nhiễm virus/mã độc; (3) Bị lừa đảo, dụ dỗ, đe doạ, bắt nạt trên mạng; (4) Tiếp nhận tin không chính xác; (5) Nghiện Internet, nghiện game.',
+              '<strong>2. 5 biện pháp bảo vệ tài khoản:</strong> (1) Đặt mật khẩu mạnh và giữ bí mật; (2) Luôn đăng xuất sau khi dùng xong; (3) Cài đặt &amp; cập nhật phần mềm diệt virus; (4) Tránh dùng mạng công cộng; (5) Không bấm liên kết lạ, không mở tệp đính kèm từ người không quen.'
+            ]
+          },
+          {
+            id: 'cd4-e2',
+            badge: 'Vận dụng 9–10đ · Bài 9',
+            title: 'Em nhận được tin nhắn từ tài khoản Facebook của bạn thân hỏi mật khẩu hộp thư và địa chỉ nhà. Em xử lí tình huống này như thế nào và vì sao?',
+            hint: 'Nhớ tới "Tính ẩn danh" của Internet và nguy cơ tài khoản bạn thân bị kẻ xấu chiếm đoạt.',
+            steps: [
+              '<strong>Bước 1 (Không cung cấp ngay):</strong> Tuyệt đối <strong>không gửi mật khẩu</strong> và không vội gửi địa chỉ nhà qua tin nhắn.',
+              '<strong>Bước 2 (Xác nhận trực tiếp):</strong> Vì Internet có tính ẩn danh và tài khoản có thể bị chiếm đoạt, em <strong>gọi điện thoại hoặc gặp trực tiếp</strong> bạn để hỏi xem có đúng bạn nhắn không.',
+              '<strong>Bước 3 (Báo người lớn):</strong> Nếu phát hiện tài khoản bị kẻ xấu giả mạo, báo ngay cho bạn và bố mẹ/thầy cô để cảnh báo lớp và chặn tài khoản xấu.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Nguy cơ', q: 'Việc làm nào sau đây được KHUYẾN KHÍCH khi sử dụng Internet?', opts: ['Mở thư điện tử do người lạ gửi', 'Tải phần mềm miễn phí không rõ nguồn gốc', 'Vào máy tìm kiếm để tìm tư liệu làm bài tập về nhà', 'Dùng mạng xã hội liên tục nhiều giờ liền'], ans: 2, exp: 'Tìm tư liệu học tập từ nguồn tin cậy là cách khai thác Internet tích cực và an toàn.' },
+          { tag: '5 Quy tắc', q: 'Thấy bài viết trên mạng hướng dẫn tự uống thuốc chữa bệnh nhưng không rõ nguồn gốc, em cần nhớ quy tắc nào?', opts: ['Làm theo ngay lập tức', 'Chia sẻ cho cả lớp cùng làm', 'Kiểm tra độ tin cậy — chỉ tin nguồn chính thống và hỏi người lớn', 'Kết bạn với tác giả bài viết'], ans: 2, exp: 'Thông tin y tế trên mạng không kiểm duyệt rất nguy hiểm; cần áp dụng quy tắc Kiểm tra độ tin cậy.' },
+          { tag: 'Mật khẩu', q: 'Biện pháp nào KHÔNG giúp bảo vệ tài khoản cá nhân?', opts: ['Đặt mật khẩu kết hợp chữ hoa, thường, số, kí tự đặc biệt', 'Đăng xuất tài khoản sau khi dùng ở phòng máy', 'Dùng chung một mật khẩu "123456" cho mọi tài khoản và chia sẻ với bạn', 'Che bàn phím khi nhập mật khẩu'], ans: 2, exp: 'Dùng mật khẩu yếu và chia sẻ cho người khác khiến tài khoản rất dễ bị đánh cắp.' },
+          { tag: 'Pháp luật', q: 'Thông tin cá nhân và tập thể trên môi trường mạng có được pháp luật bảo vệ không?', opts: ['Không, tự chịu trách nhiệm hoàn toàn', 'Có, được pháp luật bảo vệ và có thể yêu cầu pháp luật can thiệp khi cần', 'Chỉ bảo vệ tài khoản ngân hàng', 'Chỉ bảo vệ người lớn trên 18 tuổi'], ans: 1, exp: 'SGK tr. 40 khẳng định thông tin cá nhân, tập thể được pháp luật bảo vệ.' },
+          { tag: 'Xử lí', q: 'Việc làm nào dưới đây gây NGUY CƠ bị hại khi sử dụng Internet?', opts: ['Định kì thay đổi mật khẩu mạnh', 'Bị kẻ xấu đe doạ trên mạng nhưng giấu kín không nói với bố mẹ, thầy cô', 'Cài đặt và cập nhật phần mềm diệt virus', 'Chỉ chia sẻ thông tin từ cơ quan báo chí chính thống'], ans: 1, exp: 'Giấu kín khi bị đe doạ vi phạm quy tắc "Hãy nói ra", khiến nguy cơ bị khống chế kéo dài.' }
+        ],
+        onLabInit: function () {
+          document.getElementById('cd4PwdInput').addEventListener('input', renderSecLab);
+          document.querySelectorAll('[data-pwd]').forEach(b => {
+            b.addEventListener('click', () => {
+              document.getElementById('cd4PwdInput').value = b.getAttribute('data-pwd');
+              renderSecLab();
+            });
+          });
+          document.querySelectorAll('[data-case]').forEach(b => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-case'));
+              document.querySelectorAll('[data-case]').forEach(x => x.classList.toggle('is-active', x === b));
+              document.getElementById('cd4CaseBox').innerHTML = CASES[i];
+            });
+          });
+          renderSecLab();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chủ đề 5: Ứng dụng tin học — Tin học 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/cd05-data.js"></script>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd5">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">📝</span>
+        <span class="font-extrabold text-base truncate">Tin học 6 · Chủ đề 5</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép link trang này"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <section class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b khtn-divider">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chủ đề 5: Ứng dụng tin học</h1>
+        <p class="text-base khtn-muted">SGK Tin học 6 KNTT (tr. 42–62) · Bài 10 đến Bài 14 · Nguyên lý gốc &amp; Lab Word / Bảng / Replace</p>
+      </div>
+      <div id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);"></div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Phòng Lab Soạn Thảo Word: Định Dạng, Bảng &amp; Replace All</h2>
+          <p class="text-base khtn-muted">Thử chỉnh Căn lề, Hướng trang, Gộp ô bảng 4×4 và bấm Replace All đổi "dưa hấu" → "xoài" ngay trên trang văn bản SVG sống.</p>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="space-y-4">
+            <div class="khtn-svg-canvas p-3">
+              <svg id="cd5WordSvg" viewBox="0 0 460 270" class="w-full h-auto" role="img" aria-label="Trang văn bản Word mô phỏng định dạng, gộp ô bảng và tìm thay thế"></svg>
+            </div>
+            <div id="cd5WordReadout" class="khtn-lab-readout text-base">Bấm các nút lệnh Word bên phải để thấy trang văn bản biến đổi tức thì!</div>
+          </div>
+          <div class="khtn-lab-controls space-y-4">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Chọn góc thực hành Word</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="toan-preset-btn is-active" data-cd5-tab="format">📄 Định dạng &amp; Replace</button>
+                <button type="button" class="toan-preset-btn" data-cd5-tab="table">📊 Bảng 4×4 &amp; Gộp ô</button>
+              </div>
+            </div>
+            <div id="cd5CtrlBox" class="space-y-3 pt-3 border-t khtn-divider"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script>
+    (function () {
+      let labTab = 'format';
+      let align = 'center';
+      let orient = 'portrait';
+      let replaced = false;
+      let merged = false;
+
+      function renderControls() {
+        const box = document.getElementById('cd5CtrlBox');
+        if (!box) return;
+        if (labTab === 'format') {
+          box.innerHTML =
+            '<div class="space-y-1.5">' +
+              '<div class="text-sm font-bold">Home → Paragraph (Căn lề tiêu đề):</div>' +
+              '<div class="flex flex-wrap gap-2">' +
+                '<button type="button" class="toan-preset-btn ' + (align === 'left' ? 'is-active' : '') + '" data-al="left">Trái (Left)</button>' +
+                '<button type="button" class="toan-preset-btn ' + (align === 'center' ? 'is-active' : '') + '" data-al="center">Giữa (Center)</button>' +
+                '<button type="button" class="toan-preset-btn ' + (align === 'right' ? 'is-active' : '') + '" data-al="right">Phải (Right)</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-1.5">' +
+              '<div class="text-sm font-bold">Page Layout → Orientation (Hướng trang):</div>' +
+              '<div class="flex flex-wrap gap-2">' +
+                '<button type="button" class="toan-preset-btn ' + (orient === 'portrait' ? 'is-active' : '') + '" data-or="portrait">Đứng (Portrait)</button>' +
+                '<button type="button" class="toan-preset-btn ' + (orient === 'landscape' ? 'is-active' : '') + '" data-or="landscape">Ngang (Landscape)</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-1.5">' +
+              '<div class="text-sm font-bold">Home → Editing → Replace (Bài 13):</div>' +
+              '<button type="button" id="cd5ReplaceBtn" class="khtn-cta min-h-[44px] w-full">' + (replaced ? '↺ Hoàn tác về "dưa hấu"' : '⚡ Replace All: dưa hấu → xoài') + '</button>' +
+            '</div>';
+          box.querySelectorAll('[data-al]').forEach(b => b.addEventListener('click', () => { align = b.getAttribute('data-al'); renderControls(); renderWordSvg(); }));
+          box.querySelectorAll('[data-or]').forEach(b => b.addEventListener('click', () => { orient = b.getAttribute('data-or'); renderControls(); renderWordSvg(); }));
+          document.getElementById('cd5ReplaceBtn').addEventListener('click', () => { replaced = !replaced; renderControls(); renderWordSvg(); });
+        } else {
+          box.innerHTML =
+            '<div class="text-base">Mô phỏng Hình 5.18 → 5.20 (Bài 12): gộp 4 ô góc trên-trái thành 1 ô lớn chứa ảnh Thầy giáo chủ nhiệm.</div>' +
+            '<button type="button" id="cd5MergeBtn" class="khtn-cta min-h-[44px] w-full">' + (merged ? '↺ Tách lại 16 ô ban đầu (4×4)' : '🧩 Table Tools → Layout → Merge Cells') + '</button>';
+          document.getElementById('cd5MergeBtn').addEventListener('click', () => { merged = !merged; renderControls(); renderWordSvg(); });
+        }
+      }
+
+      function renderWordSvg() {
+        const svg = document.getElementById('cd5WordSvg');
+        const ro = document.getElementById('cd5WordReadout');
+        if (!svg) return;
+
+        if (labTab === 'format') {
+          const isLand = orient === 'landscape';
+          const px = isLand ? 40 : 105;
+          const py = isLand ? 34 : 18;
+          const pw = isLand ? 380 : 250;
+          const ph = isLand ? 202 : 234;
+          const title = replaced ? 'KEM SỮA CHUA XOÀI' : 'KEM SỮA CHUA DƯA HẤU';
+          const fruit = replaced ? 'xoài' : 'dưa hấu';
+          const anchor = align === 'left' ? 'start' : (align === 'right' ? 'end' : 'middle');
+          const tx = align === 'left' ? (px + 22) : (align === 'right' ? (px + pw - 22) : (px + pw / 2));
+          const hiCol = replaced ? 'var(--ok)' : 'var(--active-beacon)';
+
+          let s = '<rect x="6" y="6" width="448" height="258" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>';
+          s += '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8"/>';
+          s += '<rect x="' + (px + 14) + '" y="' + (py + 14) + '" width="' + (pw - 28) + '" height="' + (ph - 28) + '" fill="none" stroke="var(--page-accent)" stroke-dasharray="4 3" stroke-width="1"/>';
+          s += '<text x="' + tx + '" y="' + (py + 42) + '" text-anchor="' + anchor + '" fill="' + hiCol + '" font-size="13.5" font-weight="800">' + title + '</text>';
+          s += '<text x="' + (px + 22) + '" y="' + (py + 72) + '" fill="var(--ink)" font-size="12" font-weight="700">• Nguyên liệu: 250g ' + fruit + ', 100g sữa chua</text>';
+          s += '<text x="' + (px + 22) + '" y="' + (py + 98) + '" fill="var(--ink)" font-size="12">1. Cho ' + fruit + ' vào tô to.</text>';
+          s += '<text x="' + (px + 22) + '" y="' + (py + 122) + '" fill="var(--ink)" font-size="12">2. Nghiền nát ' + fruit + ' và trộn đều.</text>';
+          s += '<text x="' + (px + 22) + '" y="' + (py + 146) + '" fill="var(--ink)" font-size="12">3. Đổ khuôn, để ngăn đá ít nhất 4 giờ.</text>';
+          s += '<text x="' + (px + pw / 2) + '" y="' + (py + ph - 22) + '" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Khổ A4 · ' + (isLand ? 'Landscape (Ngang)' : 'Portrait (Đứng)') + ' · Lề Margins Normal</text>';
+          svg.innerHTML = s;
+          ro.innerHTML = 'Đang áp dụng: Căn lề <strong>' + align.toUpperCase() + '</strong> · Hướng trang <strong>' + (isLand ? 'Ngang (Landscape)' : 'Đứng (Portrait)') + '</strong> · ' + (replaced ? '<strong style="color: var(--ok);">Đã Replace All 4 vị trí "dưa hấu" → "xoài"!</strong>' : 'Chưa chạy Replace All (đang có 4 cụm từ "dưa hấu").');
+        } else {
+          let s = '<rect x="6" y="6" width="448" height="258" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>';
+          s += '<text x="230" y="32" text-anchor="middle" fill="var(--page-accent)" font-size="13" font-weight="800">Bảng Danh sách Lớp 6A (4 cột × 4 hàng)</text>';
+          const ox = 50, oy = 46, cw = 90, ch = 48;
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+              if (merged && r < 2 && c < 2) continue;
+              const sel = !merged && r < 2 && c < 2;
+              s += '<rect x="' + (ox + c * cw) + '" y="' + (oy + r * ch) + '" width="' + cw + '" height="' + ch + '" fill="' + (sel ? 'var(--page-accent-soft)' : 'var(--surface)') + '" stroke="var(--border-strong)" stroke-width="1.4"/>';
+              s += '<text x="' + (ox + c * cw + cw / 2) + '" y="' + (oy + r * ch + 28) + '" text-anchor="middle" fill="' + (sel ? 'var(--page-accent)' : 'var(--muted)') + '" font-size="11.5" font-weight="700">' + (sel ? 'Đang chọn' : 'HS ' + (r * 4 + c + 1)) + '</text>';
+            }
+          }
+          if (merged) {
+            s += '<rect x="' + ox + '" y="' + oy + '" width="' + (cw * 2) + '" height="' + (ch * 2) + '" fill="var(--page-accent-soft)" stroke="var(--ok)" stroke-width="2.4"/>';
+            s += '<text x="' + (ox + cw) + '" y="' + (oy + 42) + '" text-anchor="middle" fill="var(--ok)" font-size="13" font-weight="800">👨‍🏫 Thầy GVCN</text>';
+            s += '<text x="' + (ox + cw) + '" y="' + (oy + 64) + '" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Đã gộp 4 ô (Merge Cells)</text>';
+          }
+          svg.innerHTML = s;
+          ro.innerHTML = merged
+            ? '✅ <strong>Đã gộp 4 ô góc trên-trái thành 1 ô lớn (2×2)!</strong> Lệnh dùng: <strong>Table Tools → Layout → Merge → Merge Cells</strong>.'
+            : 'ℹ️ 4 ô góc trên-trái đang được bôi chọn. Hãy bấm nút <strong>Merge Cells</strong> bên phải để gộp lại!';
+        }
+      }
+
+      if (window.SubjectProgress) { window.SubjectProgress.getAll(); }
+      window.ChapterEngine.init({
+        id: 'cd05',
+        code: 'Chủ đề 5',
+        title: 'Ứng dụng tin học',
+        principleTitle: 'Tổ chức ý tưởng bằng Sơ đồ tư duy rồi trình bày sạch đẹp bằng Word, Bảng & Replace',
+        principle: 'Một tài liệu số chuyên nghiệp đi theo 4 bước: <strong>Lập Sơ đồ tư duy</strong> (Bài 10) → <strong>Định dạng đoạn &amp; trang</strong> (Bài 11) → <strong>Cô đọng số liệu bằng Bảng</strong> (Bài 12) → <strong>Tìm/Thay thế &amp; Gộp tệp tạo Bìa</strong> (Bài 13–14).',
+        bridge: {
+          prev: { label: 'Chủ đề 4 · An toàn thông tin số', href: 'chu-de-04-an-toan-thong-tin.html' },
+          why: 'Chuyển từ khai thác thông tin sang trực tiếp tạo ra sản phẩm số hoàn chỉnh: Sổ lưu niệm lớp 6A.',
+          next: { label: 'Chủ đề 6 · Thuật toán & Scratch', href: 'chu-de-06-thuat-toan-chuong-trinh.html' }
+        },
+        lessons: (window.TIN6_CHAPTER_LESSONS && window.TIN6_CHAPTER_LESSONS.cd05) || [],
+        formulaHeading: '🙈 Bảng Định Vị Nhanh Lệnh Word & MindMap Chủ đề 5 (Chạm mở đáp án)',
+        formulaCols: ['Nhiệm vụ', 'Thẻ → Nhóm → Lệnh chuẩn SGK', 'Lưu ý hay ra thi'],
+        formulaTable: [
+          ['Thêm nhánh Sơ đồ tư duy', 'Chọn chủ đề cha → Insert → Subtopic', 'MindMaple Lite lưu tệp đuôi .emm'],
+          ['Định dạng đoạn văn bản', 'Home → Paragraph (Left, Center, Right, Justify, Spacing)', 'Nhấn Enter để tạo dấu ngắt đoạn'],
+          ['Định dạng trang &amp; In', 'Page Layout → Page Setup (Orientation, Margins, Size) · File → Print', 'Portrait = đứng; Landscape = ngang; A4'],
+          ['Tạo bảng &amp; Gộp ô / Xoá hàng', 'Insert → Table (hoặc Insert Table...) · Table Tools → Layout → Merge Cells / Delete Rows', 'Lưới kéo thả tối đa 10 cột × 8 hàng'],
+          ['Tìm kiếm, Thay thế, Gộp tệp &amp; Bìa', 'Home → Editing → Find / Replace · Insert → Object → Text from File · Insert → Pages → Cover Page', 'Replace đổi từng từ; Replace All đổi tất cả']
+        ],
+        traps: [
+          { title: 'Nhầm nơi đặt lệnh Orientation, Margins và Cover Page', wrong: 'Tưởng tất cả lệnh liên quan tới "trang" đều nằm ở Home hoặc Page Layout.', right: 'Hướng trang/lề trang/khổ giấy ở <strong>Page Layout → Page Setup</strong>; còn chèn trang bìa <strong>Cover Page</strong> nằm ở <strong>Insert → Pages</strong>.' },
+          { title: 'Nhầm Columns (Cột) với Rows (Hàng) khi tạo bảng', wrong: 'Gõ nhầm số hàng vào ô Number of columns khiến bảng bị bè ngang.', right: '<strong>Columns = Cột</strong> (số cột đứng), <strong>Rows = Hàng</strong> (số dòng ngang).' }
+        ],
+        essays: [
+          {
+            id: 'cd5-e1',
+            badge: 'Chuẩn SGK · Bài 10 & 11',
+            title: 'So sánh ưu điểm của việc tạo Sơ đồ tư duy bằng phần mềm máy tính với vẽ thủ công trên giấy, và nêu 3 thông số cơ bản khi định dạng trang văn bản.',
+            hint: 'Nhấn mạnh tính linh hoạt của giấy vs khả năng sửa/chia sẻ của phần mềm; nêu đủ Orientation, Margins, Size.',
+            steps: [
+              '<strong>1. Vẽ tay trên giấy:</strong> Làm được ở mọi nơi chỉ cần giấy bút, mang phong cách riêng; nhưng khó chỉnh sửa bố cục và khó chia sẻ từ xa.',
+              '<strong>2. Phần mềm (MindMaple Lite):</strong> Tạo nhanh, đẹp, dễ thêm bớt/đổi màu, chèn ảnh và dễ in hoặc chia sẻ qua Internet.',
+              '<strong>3. 3 thông số định dạng trang (Page Layout → Page Setup):</strong> Hướng trang (<strong>Orientation</strong>: Portrait/Landscape), Lề trang (<strong>Margins</strong>: Top/Bottom/Left/Right) và Khổ giấy (<strong>Size</strong>: A4).'
+            ]
+          },
+          {
+            id: 'cd5-e2',
+            badge: 'Vận dụng 9–10đ · Bài 12–14',
+            title: 'Để hoàn thiện cuốn Sổ lưu niệm lớp 6A từ các tệp lẻ của các bạn, em nêu trình tự các lệnh Word dùng để: (a) Gộp tệp; (b) Tạo bảng 4 cột 35 hàng; (c) Thay thế từ viết tắt; (d) Chèn trang bìa.',
+            hint: 'Gọi đúng tên Thẻ → Nhóm lệnh → Lệnh cho từng thao tác.',
+            steps: [
+              '<strong>(a) Gộp tệp:</strong> Thẻ <strong>Insert → Text → Object → Text from File...</strong> chọn các tệp bài viết.',
+              '<strong>(b) Tạo bảng 4 cột, 35 hàng:</strong> Thẻ <strong>Insert → Table → Insert Table...</strong> → nhập Columns: 4, Rows: 35.',
+              '<strong>(c) Sửa từ viết tắt hàng loạt:</strong> Thẻ <strong>Home → Editing → Replace</strong> → nhập Find what / Replace with → chọn Replace All.',
+              '<strong>(d) Tạo trang bìa:</strong> Thẻ <strong>Insert → Pages → Cover Page</strong> → chọn mẫu và chỉnh tiêu đề, năm, ảnh bìa.'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 10', q: 'Ai là người sáng tạo ra phương pháp Sơ đồ tư duy (Mind Map)?', opts: ['Bill Gates', 'Tony Buzan', 'Tim Berners-Lee', 'Alan Turing'], ans: 1, exp: 'SGK Bài 10 tr. 42: Tony Buzan (sinh năm 1942 tại Luân Đôn, Anh) là người sáng tạo sơ đồ tư duy.' },
+          { tag: 'Bài 11', q: 'Các lệnh căn lề đoạn văn bản (Left, Center, Right, Justify) nằm ở thẻ và nhóm lệnh nào?', opts: ['Home → Paragraph', 'Page Layout → Page Setup', 'Insert → Tables', 'File → Print'], ans: 0, exp: 'Định dạng đoạn nằm trong thẻ Home, nhóm lệnh Paragraph.' },
+          { tag: 'Bài 12', q: 'Bạn Minh nhập Number of columns = 5, Number of rows = 12 trong hộp thoại Insert Table. Bảng tạo ra có kích thước nào?', opts: ['12 cột, 5 hàng', '5 cột, 12 hàng', '5 cột, 5 hàng', '12 cột, 12 hàng'], ans: 1, exp: 'Columns là số cột (5), Rows là số hàng (12).' },
+          { tag: 'Bài 13', q: 'Nút lệnh nào trong hộp thoại Find and Replace cho phép thay thế LẦN LƯỢT từng từ tìm thấy?', opts: ['Replace', 'Replace All', 'Find', 'Cancel'], ans: 0, exp: 'Replace thay lần lượt từng vị trí; Replace All thay đồng loạt tất cả.' },
+          { tag: 'Bài 14', q: 'Lệnh nào giúp chèn thêm 1 trang bìa có mẫu sẵn cho cuốn sổ lưu niệm trong Microsoft Word?', opts: ['Home → Editing → Find', 'Insert → Pages → Cover Page', 'Page Layout → Margins', 'Table Tools → Merge Cells'], ans: 1, exp: 'Tạo trang bìa bằng thẻ Insert → nhóm Pages → Cover Page.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('[data-cd5-tab]').forEach(b => {
+            b.addEventListener('click', () => {
+              labTab = b.getAttribute('data-cd5-tab');
+              document.querySelectorAll('[data-cd5-tab]').forEach(x => x.classList.toggle('is-active', x === b));
+              renderControls();
+              renderWordSvg();
+            });
+          });
+          renderControls();
+          renderWordSvg();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

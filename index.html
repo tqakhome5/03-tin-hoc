@@ -26,14 +26,12 @@
 </head>
 <body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="tin-tong">
 
-  <!-- HEADER 1 DÒNG GỌN GÀNG (ĐỒNG BỘ ATLAS v3.3.2) -->
   <header class="khtn-header">
     <div class="khtn-header-inner max-w-6xl mx-auto px-4">
       <a href="index.html" class="khtn-brand">
         <span class="khtn-brand-mark" aria-hidden="true">💻</span>
         <span class="font-extrabold text-base truncate">Tin học 6 · 6A03</span>
       </a>
-
       <div class="khtn-header-actions">
         <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép đường link trang này">
           <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
@@ -45,158 +43,149 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-7">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-7 space-y-6">
 
-    <!-- MASTHEAD GỌN NHẸ: MỞ THẲNG VÀO KHÔNG GIAN HỌC TẬP -->
+    <!-- MASTHEAD GỌN: MỞ THẲNG VÀO KHÔNG GIAN HỌC TẬP v4.2 -->
     <section class="khtn-masthead space-y-4">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="space-y-2 max-w-2xl">
+        <div class="space-y-1.5 max-w-2xl">
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Bản đồ Học tập Tin học 6 — Lớp 6A03
+            Bản đồ Học tập Tin học 6 · Lớp 6A03
           </h1>
           <p class="text-base khtn-muted khtn-prose">
-            Hiểu bản chất từ dãy bit 0–1, mạng Internet, 5 quy tắc an toàn đến sơ đồ khối &amp; Scratch — bám sát sách <strong>Kết nối tri thức với cuộc sống</strong>.
+            Trọn bộ <strong>6 Chủ đề · 17 Bài học SGK</strong> (Kết nối tri thức) có Không gian Ôn nhanh 5 phút từng bài, 6 Phòng Lab SVG và Trung tâm Ôn thi 10 điểm.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="tin-hoc-tong-quan-on-thi.html" class="khtn-cta min-h-[44px] text-base">
-            <span>🏆 Vào Trung tâm Ôn thi 10 điểm</span>
-            <span aria-hidden="true">→</span>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="portalLessonPickerBtn" class="khtn-cta min-h-[44px] text-base">
+            <span aria-hidden="true">⚡</span><span>Chọn nhanh 17 Bài</span>
+          </button>
+          <a href="tin-hoc-tong-quan-on-thi.html" class="khtn-cta-subtle min-h-[44px] text-sm">
+            <span aria-hidden="true">🏆</span><span>Ôn thi 10 điểm</span>
           </a>
           <button type="button" onclick="speakPortalIntro()" class="khtn-cta-subtle min-h-[44px] text-sm">
-            <span aria-hidden="true">🔊</span><span>Nghe giới thiệu</span>
+            <span aria-hidden="true">🔊</span><span>Nghe</span>
           </button>
         </div>
       </div>
 
-      <!-- THANH TIẾN ĐỘ SỐNG XUYÊN TRANG (SubjectProgress v3.1+) -->
+      <!-- THANH TIẾN ĐỘ SỐNG XUYÊN TRANG (SubjectProgress v3.2) -->
       <div id="portalProgressStrip" class="khtn-progress-strip">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
-          <span>⭐ Sao đã thu thập: <strong id="progStars" class="khtn-nums">0</strong></span>
-          <span>✓ Mục đã khám phá: <strong id="progVisited" class="khtn-nums">0</strong></span>
-          <span>📝 Điểm thi thử cao nhất: <strong id="progBestExam" class="khtn-nums">Chưa thi</strong></span>
+          <span>⭐ Sao 6 Chủ đề: <strong id="progStars" class="khtn-nums">0 / 30</strong></span>
+          <span>✓ Bài đã ôn 5p: <strong id="progLessonsDone" class="khtn-nums">0 / 17</strong></span>
+          <span>📝 Điểm thi thử: <strong id="progBestExam" class="khtn-nums">Chưa thi</strong></span>
         </div>
         <a href="tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html" class="text-sm font-bold underline decoration-2 underline-offset-4 hover:opacity-80">
-          ⚡ Chuyên đề sâu: Vì sao 0 &amp; 1 tạo nên Thế Giới Số? (10 Lab) →
+          ⚡ Chuyên đề: 0 &amp; 1 → Thế Giới Số →
         </a>
       </div>
 
-      <!-- THẺ HỌC TIẾP TỪ CHỖ ĐANG DỪNG (hiện tự động khi đã học) -->
+      <!-- THẺ HỌC TIẾP TỪ CHỖ ĐANG DỪNG -->
       <div id="resumeLearningCard" class="khtn-resume-card hidden">
         <div class="min-w-0 space-y-0.5">
           <div id="resumePath" class="text-sm font-semibold khtn-muted truncate">Đang học dở</div>
           <div id="resumeTitle" class="text-base font-extrabold truncate">Tiếp tục bài học gần nhất</div>
         </div>
-        <a id="resumeHref" href="tin-hoc-tong-quan-on-thi.html" class="khtn-cta min-h-[44px] text-sm shrink-0">
+        <a id="resumeHref" href="chu-de-01-may-tinh-va-cong-dong.html" class="khtn-cta min-h-[44px] text-sm shrink-0">
           ▶️ Học tiếp ngay
         </a>
       </div>
     </section>
 
-    <!-- SÂN KHẤU MINDMAP SVG TỔNG 6 CHỦ ĐỀ (TỰ THÍCH ỨNG LIGHT/DARK AA) -->
-    <section class="khtn-surface p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div class="space-y-1">
-          <h2 class="text-xl sm:text-2xl font-extrabold">Bản đồ Cây Tri Thức 6 Chủ đề Tin học 6</h2>
-          <p class="text-base khtn-muted">
-            Chạm trực tiếp vào bất kỳ Chủ đề nào trên sơ đồ để nhảy thẳng tới phần tóm tắt, mô phỏng hoặc bài giảng 5 phút.
-          </p>
-        </div>
+    <!-- SÂN KHẤU MINDMAP SVG 6 CHỦ ĐỀ (BẤM THẲNG VÀO 6 TRANG CHỦ ĐỀ) -->
+    <section class="khtn-surface p-5 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-extrabold">Bản đồ Cây Tri Thức 6 Chủ đề Tin học 6</h2>
+        <p class="text-base khtn-muted">
+          Chạm trực tiếp vào từng Chủ đề trên sơ đồ để mở ngay Không gian Ôn 5 phút, Phòng Lab SVG và Thử thách 5 sao.
+        </p>
       </div>
 
       <div class="khtn-mindmap-stage">
         <!-- BẢN NGANG DESKTOP (>= 640px) -->
-        <svg viewBox="0 0 820 380" class="hidden sm:block w-full h-auto" role="img" aria-label="Sơ đồ tư duy 6 Chủ đề Tin học 6">
-          <!-- Đường nối từ tâm tới 6 chủ đề -->
+        <svg viewBox="0 0 820 368" class="hidden sm:block w-full h-auto" role="img" aria-label="Sơ đồ tư duy 6 Chủ đề Tin học 6 nối thẳng tới 6 trang Chủ đề">
           <g fill="none" stroke-width="2.6" stroke-linecap="round" opacity="0.72">
-            <path d="M410 190 C315 162, 280 76, 236 68" stroke="var(--sub-cd1)"/>
-            <path d="M410 190 C315 190, 280 190, 236 190" stroke="var(--sub-cd2)"/>
-            <path d="M410 190 C315 218, 280 304, 236 312" stroke="var(--sub-cd3)"/>
-            <path d="M410 190 C505 162, 540 76, 584 68" stroke="var(--sub-cd4)"/>
-            <path d="M410 190 C505 190, 540 190, 584 190" stroke="var(--sub-cd5)"/>
-            <path d="M410 190 C505 218, 540 304, 584 312" stroke="var(--sub-cd6)"/>
+            <path d="M410 184 C315 156, 280 72, 236 64" stroke="var(--sub-cd1)"/>
+            <path d="M410 184 C315 184, 280 184, 236 184" stroke="var(--sub-cd2)"/>
+            <path d="M410 184 C315 212, 280 296, 236 304" stroke="var(--sub-cd3)"/>
+            <path d="M410 184 C505 156, 540 72, 584 64" stroke="var(--sub-cd4)"/>
+            <path d="M410 184 C505 184, 540 184, 584 184" stroke="var(--sub-cd5)"/>
+            <path d="M410 184 C505 212, 540 296, 584 304" stroke="var(--sub-cd6)"/>
           </g>
 
-          <!-- Cầu nối mạch tri thức -->
           <g fill="none" stroke="var(--mm-bridge)" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.5">
-            <line x1="126" y1="112" x2="126" y2="146"/>
-            <line x1="126" y1="234" x2="126" y2="268"/>
-            <line x1="694" y1="112" x2="694" y2="146"/>
-            <line x1="694" y1="234" x2="694" y2="268"/>
+            <line x1="126" y1="108" x2="126" y2="140"/>
+            <line x1="126" y1="228" x2="126" y2="260"/>
+            <line x1="694" y1="108" x2="694" y2="140"/>
+            <line x1="694" y1="228" x2="694" y2="260"/>
           </g>
-          <text x="136" y="133" class="mm-bridge-text" font-size="11.5" font-weight="600">truyền qua mạng</text>
-          <text x="136" y="255" class="mm-bridge-text" font-size="11.5" font-weight="600">mở web &amp; email</text>
-          <text x="704" y="133" class="mm-bridge-text" font-size="11.5" font-weight="600">ứng dụng số</text>
-          <text x="704" y="255" class="mm-bridge-text" font-size="11.5" font-weight="600">tư duy máy tính</text>
+          <text x="136" y="128" class="mm-bridge-text" font-size="11.5" font-weight="600">truyền qua mạng</text>
+          <text x="136" y="248" class="mm-bridge-text" font-size="11.5" font-weight="600">mở web &amp; email</text>
+          <text x="704" y="128" class="mm-bridge-text" font-size="11.5" font-weight="600">ứng dụng số</text>
+          <text x="704" y="248" class="mm-bridge-text" font-size="11.5" font-weight="600">tư duy máy tính</text>
 
-          <!-- Nút Trung tâm -->
-          <a href="tin-hoc-tong-quan-on-thi.html#tab-mindmap">
+          <a href="tin-hoc-tong-quan-on-thi.html">
             <g class="mm-node-group">
-              <rect x="330" y="144" width="160" height="92" rx="20" class="mm-center-el" stroke-width="2.5"/>
-              <text x="410" y="182" text-anchor="middle" class="mm-center-title" font-size="18" font-weight="800">TIN HỌC 6</text>
-              <text x="410" y="205" text-anchor="middle" class="mm-center-sub" font-size="12.5" font-weight="600">6 Chủ đề · 17 Bài</text>
-              <text x="410" y="223" text-anchor="middle" class="mm-center-sub" font-size="11" font-weight="600">Lớp 6A03 · Ôn thi 10đ</text>
+              <rect x="330" y="138" width="160" height="92" rx="20" class="mm-center-el" stroke-width="2.5"/>
+              <text x="410" y="176" text-anchor="middle" class="mm-center-title" font-size="18" font-weight="800">TIN HỌC 6</text>
+              <text x="410" y="199" text-anchor="middle" class="mm-center-sub" font-size="12.5" font-weight="600">6 Chủ đề · 17 Bài</text>
+              <text x="410" y="217" text-anchor="middle" class="mm-center-sub" font-size="11" font-weight="600">Trung tâm Ôn thi 10đ</text>
             </g>
           </a>
 
-          <!-- CĐ 1 -->
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-1">
+          <a href="chu-de-01-may-tinh-va-cong-dong.html">
             <g class="mm-node-group">
-              <rect x="16" y="24" width="220" height="88" rx="14" class="mm-cd1-rect" stroke-width="2"/>
-              <text x="126" y="50" text-anchor="middle" class="mm-cd1-title" font-size="14" font-weight="800">🖥️ CĐ 1 · Máy tính</text>
-              <text x="126" y="72" text-anchor="middle" class="mm-cd1-sub" font-size="12" font-weight="600">Bài 1–3 · Thông tin &amp; Bit 0–1</text>
-              <text x="126" y="93" text-anchor="middle" class="mm-cd1-sub" font-size="11.5" font-weight="600">4 bước xử lí · B → TB (×1024)</text>
+              <rect x="16" y="20" width="220" height="88" rx="14" class="mm-cd1-rect" stroke-width="2"/>
+              <text x="126" y="46" text-anchor="middle" class="mm-cd1-title" font-size="14" font-weight="800">🖥️ CĐ 1 · Máy tính</text>
+              <text x="126" y="68" text-anchor="middle" class="mm-cd1-sub" font-size="12" font-weight="600">Bài 1–3 · Thông tin &amp; Bit 0–1</text>
+              <text x="126" y="89" text-anchor="middle" class="mm-cd1-sub" font-size="11.5" font-weight="600">Lab Pixel 8×8 · Đổi B→TB</text>
             </g>
           </a>
 
-          <!-- CĐ 2 -->
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-2">
+          <a href="chu-de-02-mang-va-internet.html">
             <g class="mm-node-group">
-              <rect x="16" y="146" width="220" height="88" rx="14" class="mm-cd2-rect" stroke-width="2"/>
-              <text x="126" y="172" text-anchor="middle" class="mm-cd2-title" font-size="14" font-weight="800">🌐 CĐ 2 · Mạng &amp; Internet</text>
-              <text x="126" y="194" text-anchor="middle" class="mm-cd2-sub" font-size="12" font-weight="600">Bài 4–5 · 3 thành phần mạng</text>
-              <text x="126" y="215" text-anchor="middle" class="mm-cd2-sub" font-size="11.5" font-weight="600">Switch · Wi-Fi · 4 đặc điểm</text>
+              <rect x="16" y="140" width="220" height="88" rx="14" class="mm-cd2-rect" stroke-width="2"/>
+              <text x="126" y="166" text-anchor="middle" class="mm-cd2-title" font-size="14" font-weight="800">🌐 CĐ 2 · Mạng &amp; Internet</text>
+              <text x="126" y="188" text-anchor="middle" class="mm-cd2-sub" font-size="12" font-weight="600">Bài 4–5 · 3 thành phần · ISP</text>
+              <text x="126" y="209" text-anchor="middle" class="mm-cd2-sub" font-size="11.5" font-weight="600">Lab Sơ đồ Mạng LAN &amp; Wi-Fi</text>
             </g>
           </a>
 
-          <!-- CĐ 3 -->
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-3">
+          <a href="chu-de-03-luu-tru-tim-kiem.html">
             <g class="mm-node-group">
-              <rect x="16" y="268" width="220" height="88" rx="14" class="mm-cd3-rect" stroke-width="2"/>
-              <text x="126" y="294" text-anchor="middle" class="mm-cd3-title" font-size="14" font-weight="800">🔎 CĐ 3 · Web &amp; Email</text>
-              <text x="126" y="316" text-anchor="middle" class="mm-cd3-sub" font-size="12" font-weight="600">Bài 6–8 · WWW &amp; Từ khoá</text>
-              <text x="126" y="337" text-anchor="middle" class="mm-cd3-sub" font-size="11.5" font-weight="600">URL · tên@máy_chủ · Thư mục</text>
+              <rect x="16" y="260" width="220" height="88" rx="14" class="mm-cd3-rect" stroke-width="2"/>
+              <text x="126" y="286" text-anchor="middle" class="mm-cd3-title" font-size="14" font-weight="800">🔎 CĐ 3 · Web &amp; Email</text>
+              <text x="126" y="308" text-anchor="middle" class="mm-cd3-sub" font-size="12" font-weight="600">Bài 6–8 · WWW · Từ khoá</text>
+              <text x="126" y="329" text-anchor="middle" class="mm-cd3-sub" font-size="11.5" font-weight="600">Lab URL · "..." · Kiểm Email</text>
             </g>
           </a>
 
-          <!-- CĐ 4 -->
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-4">
+          <a href="chu-de-04-an-toan-thong-tin.html">
             <g class="mm-node-group">
-              <rect x="584" y="24" width="220" height="88" rx="14" class="mm-cd4-rect" stroke-width="2"/>
-              <text x="694" y="50" text-anchor="middle" class="mm-cd4-title" font-size="14" font-weight="800">🛡️ CĐ 4 · An toàn số</text>
-              <text x="694" y="72" text-anchor="middle" class="mm-cd4-sub" font-size="12" font-weight="600">Bài 9 · 5 Quy tắc vàng</text>
-              <text x="694" y="93" text-anchor="middle" class="mm-cd4-sub" font-size="11.5" font-weight="600">Mật khẩu mạnh · Hãy nói ra</text>
+              <rect x="584" y="20" width="220" height="88" rx="14" class="mm-cd4-rect" stroke-width="2"/>
+              <text x="694" y="46" text-anchor="middle" class="mm-cd4-title" font-size="14" font-weight="800">🛡️ CĐ 4 · An toàn số</text>
+              <text x="694" y="68" text-anchor="middle" class="mm-cd4-sub" font-size="12" font-weight="600">Bài 9 · 5 Quy tắc vàng</text>
+              <text x="694" y="89" text-anchor="middle" class="mm-cd4-sub" font-size="11.5" font-weight="600">Lab Mật khẩu mạnh · Khiên số</text>
             </g>
           </a>
 
-          <!-- CĐ 5 -->
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-5">
+          <a href="chu-de-05-ung-dung-tin-hoc.html">
             <g class="mm-node-group">
-              <rect x="584" y="146" width="220" height="88" rx="14" class="mm-cd5-rect" stroke-width="2"/>
-              <text x="694" y="172" text-anchor="middle" class="mm-cd5-title" font-size="14" font-weight="800">📝 CĐ 5 · Ứng dụng Word</text>
-              <text x="694" y="194" text-anchor="middle" class="mm-cd5-sub" font-size="12" font-weight="600">Bài 10–14 · MindMap &amp; Bảng</text>
-              <text x="694" y="215" text-anchor="middle" class="mm-cd5-sub" font-size="11.5" font-weight="600">Paragraph · Page Setup · Replace</text>
+              <rect x="584" y="140" width="220" height="88" rx="14" class="mm-cd5-rect" stroke-width="2"/>
+              <text x="694" y="166" text-anchor="middle" class="mm-cd5-title" font-size="14" font-weight="800">📝 CĐ 5 · Ứng dụng Word</text>
+              <text x="694" y="188" text-anchor="middle" class="mm-cd5-sub" font-size="12" font-weight="600">Bài 10–14 · MindMap &amp; Bảng</text>
+              <text x="694" y="209" text-anchor="middle" class="mm-cd5-sub" font-size="11.5" font-weight="600">Lab Định dạng · Merge · Replace</text>
             </g>
           </a>
 
-          <!-- CĐ 6 -->
-          <a href="tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html">
+          <a href="chu-de-06-thuat-toan-chuong-trinh.html">
             <g class="mm-node-group">
-              <rect x="584" y="268" width="220" height="88" rx="14" class="mm-cd6-rect" stroke-width="2"/>
-              <text x="694" y="294" text-anchor="middle" class="mm-cd6-title" font-size="14" font-weight="800">🧩 CĐ 6 · Thuật toán</text>
-              <text x="694" y="316" text-anchor="middle" class="mm-cd6-sub" font-size="12" font-weight="600">Bài 15–17 · Sơ đồ khối &amp; Scratch</text>
-              <text x="694" y="337" text-anchor="middle" class="mm-cd6-sub" font-size="11.5" font-weight="600">Tuần tự · Rẽ nhánh · Lặp ▶</text>
+              <rect x="584" y="260" width="220" height="88" rx="14" class="mm-cd6-rect" stroke-width="2"/>
+              <text x="694" y="286" text-anchor="middle" class="mm-cd6-title" font-size="14" font-weight="800">🧩 CĐ 6 · Thuật toán</text>
+              <text x="694" y="308" text-anchor="middle" class="mm-cd6-sub" font-size="12" font-weight="600">Bài 15–17 · Sơ đồ khối &amp; Scratch</text>
+              <text x="694" y="329" text-anchor="middle" class="mm-cd6-sub" font-size="11.5" font-weight="600">Lab Chạy từng bước 3 cấu trúc</text>
             </g>
           </a>
         </svg>
@@ -204,260 +193,134 @@
         <!-- BẢN DỌC MOBILE (< 640px) -->
         <svg viewBox="0 0 340 536" class="sm:hidden w-full h-auto" role="img" aria-label="Sơ đồ tư duy 6 Chủ đề Tin học 6 bản di động">
           <line x1="28" y1="68" x2="28" y2="494" stroke="var(--mm-bridge)" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"/>
-          <a href="tin-hoc-tong-quan-on-thi.html#tab-mindmap">
+          <a href="tin-hoc-tong-quan-on-thi.html">
             <g class="mm-node-group">
               <rect x="10" y="8" width="320" height="58" rx="14" class="mm-center-el" stroke-width="2"/>
               <text x="170" y="34" text-anchor="middle" class="mm-center-title" font-size="16" font-weight="800">TIN HỌC 6 · 6 CHỦ ĐỀ (17 BÀI)</text>
-              <text x="170" y="53" text-anchor="middle" class="mm-center-sub" font-size="12" font-weight="600">Chạm từng nhánh để mở học liệu</text>
+              <text x="170" y="53" text-anchor="middle" class="mm-center-sub" font-size="12" font-weight="600">Chạm Chủ đề để mở Ôn 5 phút &amp; Lab</text>
             </g>
           </a>
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-1">
-            <g class="mm-node-group">
-              <rect x="44" y="82" width="286" height="62" rx="12" class="mm-cd1-rect" stroke-width="1.8"/>
-              <text x="58" y="108" class="mm-cd1-title" font-size="14" font-weight="800">🖥️ CĐ 1 · Máy tính &amp; cộng đồng</text>
-              <text x="58" y="129" class="mm-cd1-sub" font-size="12" font-weight="600">Bài 1–3 · Thông tin, Xử lí, Bit 0–1</text>
-            </g>
-          </a>
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-2">
-            <g class="mm-node-group">
-              <rect x="44" y="156" width="286" height="62" rx="12" class="mm-cd2-rect" stroke-width="1.8"/>
-              <text x="58" y="182" class="mm-cd2-title" font-size="14" font-weight="800">🌐 CĐ 2 · Mạng &amp; Internet</text>
-              <text x="58" y="203" class="mm-cd2-sub" font-size="12" font-weight="600">Bài 4–5 · 3 thành phần · 4 đặc điểm</text>
-            </g>
-          </a>
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-3">
-            <g class="mm-node-group">
-              <rect x="44" y="230" width="286" height="62" rx="12" class="mm-cd3-rect" stroke-width="1.8"/>
-              <text x="58" y="256" class="mm-cd3-title" font-size="14" font-weight="800">🔎 CĐ 3 · Web, Tìm kiếm &amp; Email</text>
-              <text x="58" y="277" class="mm-cd3-sub" font-size="12" font-weight="600">Bài 6–8 · WWW, URL, Thư điện tử</text>
-            </g>
-          </a>
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-4">
-            <g class="mm-node-group">
-              <rect x="44" y="304" width="286" height="62" rx="12" class="mm-cd4-rect" stroke-width="1.8"/>
-              <text x="58" y="330" class="mm-cd4-title" font-size="14" font-weight="800">🛡️ CĐ 4 · An toàn thông tin số</text>
-              <text x="58" y="351" class="mm-cd4-sub" font-size="12" font-weight="600">Bài 9 · 5 Quy tắc vàng · Mật khẩu mạnh</text>
-            </g>
-          </a>
-          <a href="tin-hoc-tong-quan-on-thi.html#topic-5">
-            <g class="mm-node-group">
-              <rect x="44" y="378" width="286" height="62" rx="12" class="mm-cd5-rect" stroke-width="1.8"/>
-              <text x="58" y="404" class="mm-cd5-title" font-size="14" font-weight="800">📝 CĐ 5 · Ứng dụng Tin học</text>
-              <text x="58" y="425" class="mm-cd5-sub" font-size="12" font-weight="600">Bài 10–14 · MindMap, Word, Bảng, Replace</text>
-            </g>
-          </a>
-          <a href="tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html">
-            <g class="mm-node-group">
-              <rect x="44" y="452" width="286" height="62" rx="12" class="mm-cd6-rect" stroke-width="1.8"/>
-              <text x="58" y="478" class="mm-cd6-title" font-size="14" font-weight="800">🧩 CĐ 6 · Thuật toán &amp; Scratch</text>
-              <text x="58" y="499" class="mm-cd6-sub" font-size="12" font-weight="600">Bài 15–17 · Bài giảng 5 phút tương tác ▶</text>
-            </g>
-          </a>
+          <a href="chu-de-01-may-tinh-va-cong-dong.html"><g class="mm-node-group"><rect x="44" y="82" width="286" height="62" rx="12" class="mm-cd1-rect" stroke-width="1.8"/><text x="58" y="108" class="mm-cd1-title" font-size="14" font-weight="800">🖥️ CĐ 1 · Máy tính &amp; cộng đồng</text><text x="58" y="129" class="mm-cd1-sub" font-size="12" font-weight="600">Bài 1–3 · Thông tin, Xử lí, Bit 0–1</text></g></a>
+          <a href="chu-de-02-mang-va-internet.html"><g class="mm-node-group"><rect x="44" y="156" width="286" height="62" rx="12" class="mm-cd2-rect" stroke-width="1.8"/><text x="58" y="182" class="mm-cd2-title" font-size="14" font-weight="800">🌐 CĐ 2 · Mạng &amp; Internet</text><text x="58" y="203" class="mm-cd2-sub" font-size="12" font-weight="600">Bài 4–5 · 3 thành phần · 4 đặc điểm</text></g></a>
+          <a href="chu-de-03-luu-tru-tim-kiem.html"><g class="mm-node-group"><rect x="44" y="230" width="286" height="62" rx="12" class="mm-cd3-rect" stroke-width="1.8"/><text x="58" y="256" class="mm-cd3-title" font-size="14" font-weight="800">🔎 CĐ 3 · Web, Tìm kiếm &amp; Email</text><text x="58" y="277" class="mm-cd3-sub" font-size="12" font-weight="600">Bài 6–8 · WWW, URL, Thư điện tử</text></g></a>
+          <a href="chu-de-04-an-toan-thong-tin.html"><g class="mm-node-group"><rect x="44" y="304" width="286" height="62" rx="12" class="mm-cd4-rect" stroke-width="1.8"/><text x="58" y="330" class="mm-cd4-title" font-size="14" font-weight="800">🛡️ CĐ 4 · An toàn thông tin số</text><text x="58" y="351" class="mm-cd4-sub" font-size="12" font-weight="600">Bài 9 · 5 Quy tắc vàng · Mật khẩu mạnh</text></g></a>
+          <a href="chu-de-05-ung-dung-tin-hoc.html"><g class="mm-node-group"><rect x="44" y="378" width="286" height="62" rx="12" class="mm-cd5-rect" stroke-width="1.8"/><text x="58" y="404" class="mm-cd5-title" font-size="14" font-weight="800">📝 CĐ 5 · Ứng dụng Tin học</text><text x="58" y="425" class="mm-cd5-sub" font-size="12" font-weight="600">Bài 10–14 · MindMap, Word, Bảng, Replace</text></g></a>
+          <a href="chu-de-06-thuat-toan-chuong-trinh.html"><g class="mm-node-group"><rect x="44" y="452" width="286" height="62" rx="12" class="mm-cd6-rect" stroke-width="1.8"/><text x="58" y="478" class="mm-cd6-title" font-size="14" font-weight="800">🧩 CĐ 6 · Thuật toán &amp; Scratch</text><text x="58" y="499" class="mm-cd6-sub" font-size="12" font-weight="600">Bài 15–17 · Sơ đồ khối &amp; Chương trình</text></g></a>
         </svg>
       </div>
 
-      <!-- 4 LỐI TẮT ĐỒNG BỘ TRUNG TÂM ÔN THI & CHUYÊN ĐỀ SÂU (KHÔNG LỒNG THẺ) -->
-      <div class="khtn-quicklinks cols-4 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6">
+      <!-- LỐI VÀO ĐẤU TRƯỜNG ÔN THI & 2 CHUYÊN ĐỀ MỞ RỘNG (3 CỘT GỌN KHÔNG LỒNG THẺ) -->
+      <div class="khtn-quicklinks -mx-5 -mb-5">
+        <a href="tin-hoc-tong-quan-on-thi.html" class="khtn-quicklink gap-1">
+          <span class="font-extrabold text-base">🏆 Trung tâm Ôn thi 10 điểm</span>
+          <span class="text-sm khtn-muted">6 Lab tổng hợp · Phản xạ 60s · 16 Flashcard · 9 Tự luận · Đề 25 câu</span>
+        </a>
         <a href="tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html" class="khtn-quicklink gap-1">
-          <span class="font-extrabold text-base">⚡ Vì sao 0 &amp; 1 tạo Thế Giới Số?</span>
-          <span class="text-sm khtn-muted">12 màn hình · 10 Lab: Bit/Byte, Hex, +−×÷, UTF-8, RGB, Video, Game, Internet</span>
-        </a>
-        <a href="tin-hoc-tong-quan-on-thi.html#tab-sim" class="khtn-quicklink gap-1">
-          <span class="font-extrabold text-base">🎮 6 Phòng Mô phỏng SGK</span>
-          <span class="text-sm khtn-muted">Pixel 0–1, Mạng, Cây thư mục, URL, Mật khẩu, Word, Scratch</span>
-        </a>
-        <a href="tin-hoc-tong-quan-on-thi.html#tab-blitz" class="khtn-quicklink gap-1">
-          <span class="font-extrabold text-base">🔥 Đấu Phản xạ 60s &amp; 16 Thẻ lật</span>
-          <span class="text-sm khtn-muted">24 câu tốc độ, Combo Streak 🔥 &amp; 6 bẫy thi che ô tự kiểm tra</span>
+          <span class="font-extrabold text-base">⚡ Chuyên đề: 0 &amp; 1 → Thế Giới Số</span>
+          <span class="text-sm khtn-muted">12 màn hình · 10 Lab sâu: Bit/Byte, Hex, UTF-8, RGB, Âm thanh, Video, CPU</span>
         </a>
         <a href="tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html" class="khtn-quicklink gap-1">
-          <span class="font-extrabold text-base">🧩 Bài 15–16–17 (5 phút)</span>
-          <span class="text-sm khtn-muted">Phòng chạy đồng bộ 3 khung: Sơ đồ khối ↔ Scratch ↔ Sân khấu</span>
+          <span class="font-extrabold text-base">🚀 Phòng 3 khung: Sơ đồ khối ↔ Scratch</span>
+          <span class="text-sm khtn-muted">Chạy đồng bộ 3 khung + Mini-game ghép 6 khối Hình 6.4 kiếm 6 sao</span>
         </a>
       </div>
     </section>
 
-    <!-- LỘ TRÌNH 6 CHỦ ĐỀ — 17 BÀI HỌC -->
-    <section class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div class="space-y-1">
-          <h2 class="text-xl sm:text-2xl font-extrabold">Lộ trình 6 Chủ đề — 17 Bài học SGK</h2>
-          <p class="text-base khtn-muted">Chọn chủ đề để lọc nhanh. Mọi bài học đều nối thẳng tới trọng tâm, mô phỏng hoặc bài giảng 5 phút.</p>
+    <!-- LƯỚI 6 CHỦ ĐỀ TIN HỌC 6 (30 SAO TỔNG · GỌN TRONG 1 KHUNG HÌNH) -->
+    <section class="space-y-3.5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div class="space-y-0.5">
+          <h2 class="text-xl sm:text-2xl font-extrabold">6 Chủ đề SGK Tin học 6 (30 ⭐)</h2>
+          <p class="text-base khtn-muted">Mỗi Chủ đề gồm đủ 4 chặng: Ôn nhanh 5 phút từng bài · Phòng Lab SVG · Bẫy &amp; Tự luận · Thử thách 5 sao.</p>
         </div>
+        <button type="button" id="portalLessonPickerBtn2" class="khtn-cta-subtle min-h-[44px] text-sm">
+          ⚡ Mở danh sách 17 Bài học
+        </button>
       </div>
 
-      <!-- Segmented Control lọc 6 Chủ đề -->
-      <div id="topicFilters" class="khtn-seg-group" role="tablist" aria-label="Lọc theo Chủ đề Tin học 6">
-        <button type="button" data-topic="all" class="khtn-seg-btn is-active" role="tab" aria-selected="true">Tất cả (17)</button>
-        <button type="button" data-topic="1" class="khtn-seg-btn" role="tab" aria-selected="false">CĐ 1 · Máy tính</button>
-        <button type="button" data-topic="2" class="khtn-seg-btn" role="tab" aria-selected="false">CĐ 2 · Mạng</button>
-        <button type="button" data-topic="3" class="khtn-seg-btn" role="tab" aria-selected="false">CĐ 3 · Web &amp; Email</button>
-        <button type="button" data-topic="4" class="khtn-seg-btn" role="tab" aria-selected="false">CĐ 4 · An toàn</button>
-        <button type="button" data-topic="5" class="khtn-seg-btn" role="tab" aria-selected="false">CĐ 5 · Word</button>
-        <button type="button" data-topic="6" class="khtn-seg-btn" role="tab" aria-selected="false">CĐ 6 · Thuật toán</button>
-      </div>
-
-      <!-- Danh sách Chủ đề & Bài học -->
-      <div id="topicsContainer" class="space-y-5"></div>
+      <div id="chapterGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
   </main>
 
-  <footer class="border-t khtn-divider mt-8">
-    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm khtn-muted">
-      <div>Học liệu tương tác <strong>Tin học 6 — Lớp 6A03</strong> · Bộ sách <em>Kết nối tri thức với cuộc sống</em></div>
+  <footer class="border-t khtn-divider mt-6">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm khtn-muted">
+      <div>Học liệu tương tác <strong>Tin học 6 · Lớp 6A03</strong> · Bộ sách <em>Kết nối tri thức với cuộc sống</em></div>
       <div class="flex items-center gap-3">
-        <a href="tin-hoc-tong-quan-on-thi.html" class="font-bold underline underline-offset-4 hover:opacity-80">Trung tâm Ôn thi 10 điểm</a>
+        <a href="tin-hoc-tong-quan-on-thi.html" class="font-bold underline underline-offset-4 hover:opacity-80">Ôn thi 10 điểm</a>
         <span aria-hidden="true">·</span>
-        <a href="tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html" class="font-bold underline underline-offset-4 hover:opacity-80">Bài 15–16–17</a>
+        <a href="tin-hoc-chuyen-de-nhi-phan-the-gioi-so.html" class="font-bold underline underline-offset-4 hover:opacity-80">Chuyên đề 0–1</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const TOPICS_DATA = [
-      {
-        id: '1',
-        title: 'Chủ đề 1. Máy tính và cộng đồng',
-        icon: '🖥️',
-        colorVar: 'var(--sub-cd1)',
-        pages: 'SGK tr. 5–15',
-        reviewHref: 'tin-hoc-tong-quan-on-thi.html#topic-1',
-        lessons: [
-          { num: 1, name: 'Thông tin và dữ liệu', key: 'Phân biệt rõ Thông tin, Dữ liệu và Vật mang tin trong đời sống.', href: 'tin-hoc-tong-quan-on-thi.html#topic-1', cta: 'Ôn trọng tâm →' },
-          { num: 2, name: 'Xử lí thông tin', key: '4 hoạt động: Thu nhận → Lưu trữ → Xử lí → Truyền thông tin.', href: 'tin-hoc-tong-quan-on-thi.html#topic-1', cta: 'Ôn trọng tâm →' },
-          { num: 3, name: 'Thông tin trong máy tính', key: 'Dãy bit 0–1, ảnh pixel 8×8 và đổi đơn vị B · KB · MB · GB · TB (×1024).', href: 'tin-hoc-tong-quan-on-thi.html#sim-pixel', cta: 'Mở Lab Pixel & Bit →' }
-        ]
-      },
-      {
-        id: '2',
-        title: 'Chủ đề 2. Mạng máy tính và Internet',
-        icon: '🌐',
-        colorVar: 'var(--sub-cd2)',
-        pages: 'SGK tr. 16–22',
-        reviewHref: 'tin-hoc-tong-quan-on-thi.html#topic-2',
-        lessons: [
-          { num: 4, name: 'Mạng máy tính', key: '3 thành phần: Thiết bị đầu cuối, Thiết bị kết nối (Switch, Router), Phần mềm mạng.', href: 'tin-hoc-tong-quan-on-thi.html#sim-net', cta: 'Mở Lab Sơ đồ Mạng →' },
-          { num: 5, name: 'Internet', key: '4 đặc điểm: Toàn cầu, Tương tác, Dễ tiếp cận, Không chủ sở hữu.', href: 'tin-hoc-tong-quan-on-thi.html#topic-2', cta: 'Ôn trọng tâm →' }
-        ]
-      },
-      {
-        id: '3',
-        title: 'Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin',
-        icon: '🔎',
-        colorVar: 'var(--sub-cd3)',
-        pages: 'SGK tr. 23–36',
-        reviewHref: 'tin-hoc-tong-quan-on-thi.html#topic-3',
-        lessons: [
-          { num: 6, name: 'Mạng thông tin toàn cầu', key: 'Siêu văn bản, Trang web, Website, Trang chủ, WWW, Trình duyệt và giải phẫu URL.', href: 'tin-hoc-tong-quan-on-thi.html#sim-url-folder', cta: 'Mở Lab URL & Thư mục →' },
-          { num: 7, name: 'Tìm kiếm thông tin trên Internet', key: 'Máy tìm kiếm Google/Bing, chọn từ khoá ngắn gọn, đặt trong ngoặc kép "...".', href: 'tin-hoc-tong-quan-on-thi.html#topic-3', cta: 'Ôn trọng tâm →' },
-          { num: 8, name: 'Thư điện tử', key: 'Cấu trúc tên đăng nhập @ địa chỉ máy chủ, ưu và nhược điểm của Email.', href: 'tin-hoc-tong-quan-on-thi.html#sim-url-folder', cta: 'Mở Lab Kiểm tra Email →' }
-        ]
-      },
-      {
-        id: '4',
-        title: 'Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số',
-        icon: '🛡️',
-        colorVar: 'var(--sub-cd4)',
-        pages: 'SGK tr. 37–41',
-        reviewHref: 'tin-hoc-tong-quan-on-thi.html#topic-4',
-        lessons: [
-          { num: 9, name: 'An toàn thông tin trên Internet', key: '5 quy tắc vàng (Giữ an toàn · Không gặp gỡ · Đừng chấp nhận · Kiểm tra · Hãy nói ra) & mật khẩu mạnh.', href: 'tin-hoc-tong-quan-on-thi.html#sim-password', cta: 'Mở Lab Mật khẩu →' }
-        ]
-      },
-      {
-        id: '5',
-        title: 'Chủ đề 5. Ứng dụng tin học',
-        icon: '📝',
-        colorVar: 'var(--sub-cd5)',
-        pages: 'SGK tr. 42–62',
-        reviewHref: 'tin-hoc-tong-quan-on-thi.html#topic-5',
-        lessons: [
-          { num: 10, name: 'Sơ đồ tư duy', key: 'Chủ đề chính, chủ đề nhánh, từ khoá & hình ảnh (phần mềm MindMaple Lite).', href: 'tin-hoc-tong-quan-on-thi.html#topic-5', cta: 'Ôn trọng tâm →' },
-          { num: 11, name: 'Định dạng văn bản', key: 'Định dạng đoạn (Home → Paragraph), định dạng trang (Page Layout → Page Setup) & In.', href: 'tin-hoc-tong-quan-on-thi.html#sim-word', cta: 'Mở Lab Word →' },
-          { num: 12, name: 'Trình bày thông tin ở dạng bảng', key: 'Tạo bảng (Insert → Table), chèn/xoá hàng cột, gộp ô trình bày cô đọng.', href: 'tin-hoc-tong-quan-on-thi.html#topic-5', cta: 'Ôn trọng tâm →' },
-          { num: 13, name: 'Thực hành: Tìm kiếm và thay thế', key: 'Home → Editing → Find / Replace (đổi kem dưa hấu → kem xoài).', href: 'tin-hoc-tong-quan-on-thi.html#sim-word', cta: 'Thử Replace All →' },
-          { num: 14, name: 'Thực hành tổng hợp: Hoàn thiện sổ lưu niệm', key: 'Tổng hợp nội dung, tạo trang bìa và hoàn thiện sổ lưu niệm lớp 6A.', href: 'tin-hoc-tong-quan-on-thi.html#topic-5', cta: 'Ôn trọng tâm →' }
-        ]
-      },
-      {
-        id: '6',
-        title: 'Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính',
-        icon: '🧩',
-        colorVar: 'var(--sub-cd6)',
-        pages: 'SGK tr. 63–74',
-        reviewHref: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html',
-        lessons: [
-          { num: 15, name: 'Thuật toán', key: 'Đầu vào, Đầu ra, mô tả liệt kê và 5 hình quy ước Sơ đồ khối.', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-1-learn', cta: 'Học Bài 5 phút ▶', featured: true },
-          { num: 16, name: 'Các cấu trúc điều khiển', key: 'Tuần tự, Rẽ nhánh (dạng thiếu & dạng đủ), Lặp (luôn có điều kiện dừng).', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-2-lab', cta: 'Chạy 3 khung Scratch ▶', featured: true },
-          { num: 17, name: 'Chương trình máy tính', key: 'Chuyển thuật toán sang khối lệnh Scratch để máy tính tự động thực hiện.', href: 'tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-3-quiz', cta: 'Kiếm 6 sao ngay ▶', featured: true }
-        ]
-      }
+    const CHAPTER_CARDS = [
+      { id: 'cd01', code: 'Chủ đề 1', icon: '🖥️', title: 'Máy tính & cộng đồng', meta: 'Bài 1–3 · SGK tr. 5–15', desc: 'Thông tin, Dữ liệu, 4 bước xử lí, Bit/Byte & Lab Pixel 8×8.', href: 'chu-de-01-may-tinh-va-cong-dong.html', accent: 'var(--sub-cd1)', count: 3 },
+      { id: 'cd02', code: 'Chủ đề 2', icon: '🌐', title: 'Mạng & Internet', meta: 'Bài 4–5 · SGK tr. 16–22', desc: '3 thành phần mạng, Wi-Fi, ISP, 4 đặc điểm & Lab Mạng LAN.', href: 'chu-de-02-mang-va-internet.html', accent: 'var(--sub-cd2)', count: 2 },
+      { id: 'cd03', code: 'Chủ đề 3', icon: '🔎', title: 'Lưu trữ, Tìm kiếm & Email', meta: 'Bài 6–8 · SGK tr. 23–36', desc: 'WWW, Trình duyệt, Từ khoá "...", Email & Lab giải phẫu URL.', href: 'chu-de-03-luu-tru-tim-kiem.html', accent: 'var(--sub-cd3)', count: 3 },
+      { id: 'cd04', code: 'Chủ đề 4', icon: '🛡️', title: 'Đạo đức & An toàn số', meta: 'Bài 9 · SGK tr. 37–41', desc: '5 nguy cơ mạng, 5 Quy tắc vàng & Lab kiểm tra Mật khẩu.', href: 'chu-de-04-an-toan-thong-tin.html', accent: 'var(--sub-cd4)', count: 1 },
+      { id: 'cd05', code: 'Chủ đề 5', icon: '📝', title: 'Ứng dụng Tin học', meta: 'Bài 10–14 · SGK tr. 42–62', desc: 'MindMap, định dạng Word, Bảng, Replace & Sổ lưu niệm.', href: 'chu-de-05-ung-dung-tin-hoc.html', accent: 'var(--sub-cd5)', count: 5 },
+      { id: 'cd06', code: 'Chủ đề 6', icon: '🧩', title: 'Thuật toán & Chương trình', meta: 'Bài 15–17 · SGK tr. 63–74', desc: '5 kí hiệu Sơ đồ khối, 3 cấu trúc điều khiển & Lab Scratch.', href: 'chu-de-06-thuat-toan-chuong-trinh.html', accent: 'var(--sub-cd6)', count: 3 }
     ];
 
-    function renderTopics(filterId) {
-      const container = document.getElementById('topicsContainer');
-      const list = filterId === 'all' ? TOPICS_DATA : TOPICS_DATA.filter(t => t.id === filterId);
+    function renderChapterGrid() {
+      const api = window.SubjectProgress;
+      const allProg = api ? api.getAll() : { lessons: {}, hk1Tasks: {} };
+      const tasks = allProg.hk1Tasks || {};
+      let chapterStars = 0;
+      let lessonsDone = 0;
 
-      container.innerHTML = list.map(topic => `
-        <article class="khtn-surface overflow-hidden" style="border-left: 3px solid ${topic.colorVar};">
-          <div class="px-5 py-4 border-b khtn-divider flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-2xl shrink-0" aria-hidden="true">${topic.icon}</span>
-              <div class="min-w-0">
-                <h3 class="text-lg font-extrabold leading-snug">${topic.title}</h3>
-                <div class="text-sm khtn-muted">${topic.pages} · ${topic.lessons.length} bài học</div>
+      const grid = document.getElementById('chapterGrid');
+      grid.innerHTML = CHAPTER_CARDS.map(ch => {
+        const rec = api ? api.getLessonStars(ch.id) : null;
+        const st = rec ? (rec.stars || 0) : 0;
+        chapterStars += Math.min(5, st);
+        let chDone = 0;
+        for (let i = 0; i < ch.count; i++) {
+          if (tasks['lesson-' + ch.id + '-' + i]) { chDone++; lessonsDone++; }
+        }
+        return `
+          <a href="${ch.href}" class="toan-ch-tile" style="--tile-accent: ${ch.accent};">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-sm font-extrabold">
+                <span style="color: ${ch.accent};">${ch.icon} ${ch.code}</span>
+                <span class="khtn-nums khtn-muted">${st > 0 ? ('⭐ ' + st + '/5') : '0/5 ⭐'}</span>
               </div>
+              <h3 class="text-lg font-extrabold leading-snug">${ch.title}</h3>
+              <p class="text-base khtn-muted">${ch.desc}</p>
             </div>
-            <a href="${topic.reviewHref}" class="khtn-cta-subtle min-h-[44px] text-sm">
-              ⚡ Ôn nhanh Chủ đề ${topic.id}
-            </a>
-          </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t khtn-divider text-sm font-bold">
+              <span class="khtn-muted">${ch.meta}</span>
+              <span class="khtn-nums" style="color: ${chDone === ch.count ? 'var(--ok)' : ch.accent};">${chDone}/${ch.count} bài ✓</span>
+            </div>
+          </a>
+        `;
+      }).join('');
 
-          <div class="divide-y khtn-divider">
-            ${topic.lessons.map(lesson => `
-              <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-1 max-w-2xl">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-sm font-extrabold" style="color: ${topic.colorVar};">Bài ${lesson.num}</span>
-                    <span class="text-base font-extrabold">${lesson.name}</span>
-                  </div>
-                  <p class="text-base khtn-muted">${lesson.key}</p>
-                </div>
-                <div class="shrink-0">
-                  <a href="${lesson.href}" class="${lesson.featured ? 'khtn-cta' : 'khtn-cta-subtle'} min-h-[44px] text-sm">
-                    ${lesson.cta}
-                  </a>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </article>
-      `).join('');
+      const starsEl = document.getElementById('progStars');
+      const doneEl = document.getElementById('progLessonsDone');
+      const examEl = document.getElementById('progBestExam');
+      if (starsEl) starsEl.textContent = chapterStars + ' / 30';
+      if (doneEl) doneEl.textContent = lessonsDone + ' / 17';
+
+      if (api) {
+        const bestRec = api.getBestScore('tin6_tonghop');
+        if (examEl) examEl.textContent = bestRec ? (String(bestRec.best).replace('.', ',') + ' / 10') : 'Chưa thi';
+        const last = api.getLastVisited();
+        const card = document.getElementById('resumeLearningCard');
+        if (last && last.href && card) {
+          document.getElementById('resumePath').textContent = last.path ? ('Học tiếp · ' + last.path) : 'Học tiếp từ chỗ đang dừng';
+          document.getElementById('resumeTitle').textContent = last.title || 'Tiếp tục bài học gần nhất';
+          document.getElementById('resumeHref').setAttribute('href', last.href);
+          card.classList.remove('hidden');
+        }
+      }
     }
 
-    function renderPortalProgress() {
-      if (!window.SubjectProgress) return;
-      const summary = window.SubjectProgress.getSummary();
-      const starsEl = document.getElementById('progStars');
-      const visEl = document.getElementById('progVisited');
-      const examEl = document.getElementById('progBestExam');
-
-      if (starsEl) starsEl.textContent = String(summary.totalStars || 0);
-      if (visEl) visEl.textContent = String(summary.visitedCount || 0);
-
-      const bestRec = window.SubjectProgress.getBestScore('tin6_tonghop');
-      if (examEl) {
-        examEl.textContent = bestRec ? (String(bestRec.best).replace('.', ',') + ' / 10') : 'Chưa thi';
-      }
-
-      const last = window.SubjectProgress.getLastVisited();
-      const card = document.getElementById('resumeLearningCard');
-      if (last && last.href && card) {
-        document.getElementById('resumePath').textContent = last.path ? ('Học tiếp · ' + last.path) : 'Học tiếp từ chỗ đang dừng';
-        document.getElementById('resumeTitle').textContent = last.title || 'Tiếp tục bài học gần nhất';
-        document.getElementById('resumeHref').setAttribute('href', last.href);
-        card.classList.remove('hidden');
+    function openPicker() {
+      if (window.SubjectAtlas && typeof window.SubjectAtlas.openLessonPicker === 'function') {
+        window.SubjectAtlas.openLessonPicker();
       }
     }
 
@@ -465,23 +328,13 @@
       startTTS(
         'portal-intro',
         'Giới thiệu Cổng học tập Tin học 6',
-        'Chào Khải và các bạn lớp 6A03 đến với Bản đồ Học tập Tin học 6 Kết nối tri thức với cuộc sống! Cả 6 chủ đề và 17 bài học đều được sắp xếp rõ ràng trên Cây Tri Thức bên trái và sơ đồ tư duy tương tác, kèm 6 phòng mô phỏng, Đấu Phản xạ 60 giây, 16 thẻ lật và Đề thi thử 25 câu chấm thang 10. Chạm nút Vào Trung tâm Ôn thi hoặc chọn một nhánh trên sơ đồ để bắt đầu nhé!'
+        'Chào Khải và các bạn lớp 6A03 đến với Bản đồ Học tập Tin học 6 Kết nối tri thức với cuộc sống! Cả 6 chủ đề và 17 bài học đều đã có Không gian Ôn nhanh 5 phút từng bài, 6 phòng Lab SVG tương tác, Trung tâm Ôn thi 10 điểm và 2 chuyên đề mở rộng. Bấm Chọn nhanh 17 Bài hoặc chọn một Chủ đề trên sơ đồ để học ngay nhé!'
       );
     }
 
-    document.getElementById('topicFilters').addEventListener('click', function (e) {
-      const btn = e.target.closest('.khtn-seg-btn');
-      if (!btn) return;
-      document.querySelectorAll('#topicFilters .khtn-seg-btn').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      renderTopics(btn.getAttribute('data-topic'));
-    });
-
-    renderTopics('all');
-    renderPortalProgress();
+    document.getElementById('portalLessonPickerBtn').addEventListener('click', openPicker);
+    document.getElementById('portalLessonPickerBtn2').addEventListener('click', openPicker);
+    renderChapterGrid();
   </script>
 </body>
 </html>

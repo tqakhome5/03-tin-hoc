@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chủ đề 6: Giải quyết vấn đề với sự trợ giúp của máy tính — Tin học 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/cd06-data.js"></script>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd6">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">🧩</span>
+        <span class="font-extrabold text-base truncate">Tin học 6 · Chủ đề 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép link trang này"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <section class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b khtn-divider">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chủ đề 6: Thuật toán &amp; Chương trình máy tính</h1>
+        <p class="text-base khtn-muted">SGK Tin học 6 KNTT (tr. 63–74) · Bài 15, Bài 16, Bài 17 · Nguyên lý gốc &amp; Lab Sơ đồ khối ↔ Scratch</p>
+      </div>
+      <div id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);"></div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Phòng Lab Chạy Từng Bước Sơ Đồ Khối ↔ Khối Lệnh Scratch</h2>
+            <p class="text-base khtn-muted">Chọn 1 trong 3 cấu trúc điều khiển (Tuần tự · Rẽ nhánh bán thiệp · Lặp chú mèo), đổi dữ liệu đầu vào và bấm <strong>▶ Chạy bước tiếp</strong>.</p>
+          </div>
+          <a href="tin-hoc-bai-15-16-17-thuat-toan-chuong-trinh.html#step-2-lab" class="khtn-cta-subtle min-h-[44px]">🚀 Mở Phòng 3 khung nâng cao →</a>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="space-y-4">
+            <div class="khtn-svg-canvas p-3">
+              <svg id="cd6FlowSvg" viewBox="0 0 460 270" class="w-full h-auto" role="img" aria-label="Sơ đồ khối chạy từng bước đồng bộ với khối lệnh Scratch"></svg>
+            </div>
+            <div id="cd6FlowReadout" class="khtn-lab-readout text-base">Bấm <strong>▶ Chạy bước tiếp</strong> bên phải để quan sát máy tính chạy từng khối lệnh!</div>
+          </div>
+          <div class="khtn-lab-controls space-y-4">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Chọn kịch bản SGK</div>
+              <div class="flex flex-col gap-2">
+                <button type="button" class="toan-preset-btn is-active text-left" data-cd6-sc="seq">⬇️ Tuần tự · Tính tổng a + b (Hình 6.13)</button>
+                <button type="button" class="toan-preset-btn text-left" data-cd6-sc="branch">🔀 Rẽ nhánh đủ · Bán thiệp lãi/lỗ (Hình 6.14)</button>
+                <button type="button" class="toan-preset-btn text-left" data-cd6-sc="loop">🔁 Vòng lặp · Mèo đi 10 bước tới biên (Hình 6.10)</button>
+              </div>
+            </div>
+            <div id="cd6InputsBox" class="space-y-2.5 pt-3 border-t khtn-divider"></div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" id="cd6StepBtn" class="khtn-cta min-h-[44px] flex-1">▶ Chạy bước tiếp</button>
+              <button type="button" id="cd6ResetBtn" class="khtn-cta-subtle min-h-[44px]">↺ Đặt lại</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script>
+    (function () {
+      let sc = 'seq';
+      let stepIdx = 0;
+      let valA = 250;
+      let valB = 180;
+      let stepsNeed = 3;
+
+      function getFlowSteps() {
+        if (sc === 'seq') {
+          const sum = valA + valB;
+          return [
+            { node: 0, msg: 'Bước 1 (Oval): Bắt đầu chương trình khi nhấn lá cờ xanh.', scratch: 'khi nhấn vào ⚑' },
+            { node: 1, msg: 'Bước 2 (Bình hành): Nhập đầu vào a = ' + valA + ', b = ' + valB + '.', scratch: 'đặt a = ' + valA + '; đặt b = ' + valB },
+            { node: 2, msg: 'Bước 3 (Chữ nhật): CPU xử lí phép tính Tổng ← ' + valA + ' + ' + valB + ' = ' + sum + '.', scratch: 'đặt tong là (a + b) → ' + sum },
+            { node: 3, msg: 'Bước 4 (Bình hành): Thông báo đầu ra "Tổng a và b là: ' + sum + '" rồi Kết thúc!', scratch: 'nói "Tổng là: ' + sum + '"' }
+          ];
+        }
+        if (sc === 'branch') {
+          const isProfit = valA >= valB;
+          const diff = isProfit ? (valA - valB) : (valB - valA);
+          return [
+            { node: 0, msg: 'Bước 1: Nhập tiền bán a = ' + valA + 'k và tiền vật liệu b = ' + valB + 'k.', scratch: 'hỏi nhập a = ' + valA + ', b = ' + valB },
+            { node: 1, msg: 'Bước 2 (Hình thoi): Kiểm tra điều kiện a ≥ b (' + valA + ' ≥ ' + valB + ') → Kết quả: ' + (isProfit ? 'ĐÚNG!' : 'SAI!'), scratch: 'nếu (a ≥ b) thì ... còn không thì ...' },
+            { node: isProfit ? 2 : 3, msg: isProfit ? ('Bước 3 (Nhánh ĐÚNG): Tiền lãi = ' + valA + ' − ' + valB + ' = ' + diff + 'k. Kết thúc!') : ('Bước 3 (Nhánh SAI): Tiền bị lỗ = ' + valB + ' − ' + valA + ' = ' + diff + 'k. Kết thúc!'), scratch: isProfit ? ('nói "Tiền lãi: ' + diff + 'k"') : ('nói "Tiền lỗ: ' + diff + 'k"') }
+          ];
+        }
+        const arr = [{ node: 0, msg: 'Chuẩn bị: Chú mèo cách biên ' + (stepsNeed * 10) + ' bước (mỗi lần đi 10 bước).', scratch: 'bắt đầu lặp cho đến khi chạm biên' }];
+        for (let i = 1; i <= stepsNeed; i++) {
+          arr.push({ node: 1, msg: 'Kiểm tra lần ' + i + ': "Chưa chạm biên?" → ĐÚNG (đã đi ' + ((i - 1) * 10) + '/' + (stepsNeed * 10) + ' bước).', scratch: 'kiểm tra: chưa chạm biên? (Đúng)' });
+          arr.push({ node: 2, msg: 'Thực hiện thân lặp: Mèo di chuyển +10 bước (tổng ' + (i * 10) + ' bước), rồi vòng ngược lên kiểm tra lại!', scratch: 'di chuyển (10) bước' });
+        }
+        arr.push({ node: 3, msg: 'Kiểm tra cuối: "Chưa chạm biên?" → SAI (đã chạm biên!). Thoát vòng lặp → Dừng lại!', scratch: 'dừng lại (thoát vòng lặp)' });
+        return arr;
+      }
+
+      function renderInputs() {
+        const box = document.getElementById('cd6InputsBox');
+        if (!box) return;
+        if (sc === 'loop') {
+          box.innerHTML =
+            '<label class="block text-sm font-bold" for="cd6LoopN">Số lần lặp cần đi tới biên: <strong class="khtn-nums">' + stepsNeed + ' lần (' + (stepsNeed * 10) + ' bước)</strong></label>' +
+            '<input id="cd6LoopN" type="range" min="2" max="5" step="1" value="' + stepsNeed + '" class="w-full" />';
+          document.getElementById('cd6LoopN').addEventListener('input', e => { stepsNeed = Number(e.target.value); stepIdx = 0; renderInputs(); renderFlow(); });
+        } else {
+          const la = sc === 'seq' ? 'Số a' : 'Tiền bán a (nghìn đ)';
+          const lb = sc === 'seq' ? 'Số b' : 'Tiền vật liệu b (nghìn đ)';
+          box.innerHTML =
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<label class="text-sm font-bold">' + la + '<input id="cd6InA" type="number" value="' + valA + '" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border khtn-divider bg-transparent text-base font-bold khtn-nums" /></label>' +
+              '<label class="text-sm font-bold">' + lb + '<input id="cd6InB" type="number" value="' + valB + '" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border khtn-divider bg-transparent text-base font-bold khtn-nums" /></label>' +
+            '</div>';
+          document.getElementById('cd6InA').addEventListener('input', e => { valA = Number(e.target.value) || 0; stepIdx = 0; renderFlow(); });
+          document.getElementById('cd6InB').addEventListener('input', e => { valB = Number(e.target.value) || 0; stepIdx = 0; renderFlow(); });
+        }
+      }
+
+      function renderFlow() {
+        const steps = getFlowSteps();
+        const cur = steps[Math.min(stepIdx, steps.length - 1)];
+        const active = cur.node;
+        const svg = document.getElementById('cd6FlowSvg');
+        const ro = document.getElementById('cd6FlowReadout');
+        if (!svg) return;
+
+        function boxStyle(idx) {
+          return idx === active ? 'fill="var(--page-accent-soft)" stroke="var(--active-beacon)" stroke-width="2.6"' : 'fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6"';
+        }
+        let s = '<rect x="6" y="6" width="448" height="258" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>';
+        s += '<text x="148" y="28" text-anchor="middle" fill="var(--page-accent)" font-size="12.5" font-weight="800">Sơ đồ khối (Flowchart)</text>';
+        s += '<text x="360" y="28" text-anchor="middle" fill="var(--ok)" font-size="12.5" font-weight="800">Lệnh Scratch đang chạy</text>';
+        s += '<rect x="278" y="44" width="164" height="196" rx="12" fill="var(--surface)" stroke="var(--border)"/>';
+        s += '<rect x="290" y="68" width="140" height="54" rx="10" fill="var(--page-accent-soft)" stroke="var(--ok)" stroke-width="2"/>';
+        s += '<text x="360" y="92" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="800">Bước ' + (stepIdx + 1) + ' / ' + steps.length + '</text>';
+        s += '<text x="360" y="110" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">' + cur.scratch.slice(0, 22) + '</text>';
+        s += '<text x="360" y="160" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="700">Trạng thái biến:</text>';
+        s += '<text x="360" y="182" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="800">' + (sc === 'loop' ? ('Mục tiêu: ' + (stepsNeed * 10) + ' bước') : ('a = ' + valA + ' · b = ' + valB)) + '</text>';
+        s += '<text x="360" y="212" text-anchor="middle" fill="var(--page-accent)" font-size="12" font-weight="800">' + (sc === 'seq' ? ('Tổng = ' + (valA + valB)) : (sc === 'branch' ? (valA >= valB ? 'Lãi = ' + (valA - valB) : 'Lỗ = ' + (valB - valA)) : ('Lặp ' + stepsNeed + ' vòng'))) + '</text>';
+
+        if (sc === 'seq') {
+          s += '<line x1="148" y1="74" x2="148" y2="216" stroke="var(--page-accent)" stroke-width="2"/>';
+          s += '<rect x="78" y="44" width="140" height="32" rx="16" ' + boxStyle(0) + '/><text x="148" y="64" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Bắt đầu</text>';
+          s += '<polygon points="82,92 224,92 214,126 72,126" ' + boxStyle(1) + '/><text x="148" y="113" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">Nhập a, b</text>';
+          s += '<rect x="70" y="144" width="156" height="34" rx="6" ' + boxStyle(2) + '/><text x="148" y="166" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">Tổng ← a + b</text>';
+          s += '<polygon points="78,196 228,196 218,232 68,232" ' + boxStyle(3) + '/><text x="148" y="219" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">Xuất Tổng · Kết thúc</text>';
+        } else if (sc === 'branch') {
+          s += '<line x1="148" y1="74" x2="148" y2="94" stroke="var(--page-accent)" stroke-width="2"/>';
+          s += '<path d="M98 128 L76 128 L76 176" fill="none" stroke="var(--ok)" stroke-width="2"/>';
+          s += '<path d="M198 128 L218 128 L218 176" fill="none" stroke="var(--active-beacon)" stroke-width="2"/>';
+          s += '<polygon points="84,42 222,42 212,74 74,74" ' + boxStyle(0) + '/><text x="148" y="62" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">Nhập bán a, vốn b</text>';
+          s += '<polygon points="148,94 202,128 148,162 94,128" ' + boxStyle(1) + '/><text x="148" y="132" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">a ≥ b?</text>';
+          s += '<text x="64" y="122" fill="var(--ok)" font-size="11" font-weight="800">Đúng</text>';
+          s += '<text x="206" y="122" fill="var(--active-beacon)" font-size="11" font-weight="800">Sai</text>';
+          s += '<rect x="20" y="176" width="114" height="56" rx="8" ' + boxStyle(2) + '/><text x="77" y="200" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="800">Lãi ← a − b</text><text x="77" y="220" text-anchor="middle" fill="var(--muted)" font-size="10.5">Báo tiền lãi</text>';
+          s += '<rect x="150" y="176" width="114" height="56" rx="8" ' + boxStyle(3) + '/><text x="207" y="200" text-anchor="middle" fill="var(--active-beacon)" font-size="11.5" font-weight="800">Lỗ ← b − a</text><text x="207" y="220" text-anchor="middle" fill="var(--muted)" font-size="10.5">Báo tiền lỗ</text>';
+        } else {
+          s += '<line x1="128" y1="70" x2="128" y2="86" stroke="var(--page-accent)" stroke-width="2"/>';
+          s += '<line x1="128" y1="154" x2="128" y2="178" stroke="var(--ok)" stroke-width="2"/>';
+          s += '<path d="M128 218 L128 238 L30 238 L30 78 L128 78" fill="none" stroke="var(--ok)" stroke-width="2.2"/>';
+          s += '<path d="M188 120 L224 120 L224 178" fill="none" stroke="var(--active-beacon)" stroke-width="2"/>';
+          s += '<rect x="74" y="40" width="108" height="28" rx="14" ' + boxStyle(0) + '/><text x="128" y="58" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">Bắt đầu</text>';
+          s += '<polygon points="128,86 190,120 128,154 66,120" ' + boxStyle(1) + '/><text x="128" y="124" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="800">Chưa chạm?</text>';
+          s += '<text x="136" y="170" fill="var(--ok)" font-size="11" font-weight="800">Đúng</text>';
+          s += '<text x="204" y="112" fill="var(--active-beacon)" font-size="11" font-weight="800">Sai</text>';
+          s += '<rect x="56" y="178" width="132" height="40" rx="7" ' + boxStyle(2) + '/><text x="122" y="202" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="800">Đi 10 bước</text>';
+          s += '<rect x="196" y="178" width="72" height="40" rx="7" ' + boxStyle(3) + '/><text x="232" y="202" text-anchor="middle" fill="var(--active-beacon)" font-size="11.5" font-weight="800">Dừng lại</text>';
+        }
+        svg.innerHTML = s;
+        ro.innerHTML = '<strong>Bước ' + (stepIdx + 1) + '/' + steps.length + ':</strong> ' + cur.msg;
+      }
+
+      if (window.SubjectProgress) { window.SubjectProgress.getAll(); }
+      window.ChapterEngine.init({
+        id: 'cd06',
+        code: 'Chủ đề 6',
+        title: 'Giải quyết vấn đề với sự trợ giúp của máy tính',
+        principleTitle: 'Mọi bài toán đều giải bằng 3 cấu trúc (Tuần tự · Rẽ nhánh · Lặp) rồi dịch sang Chương trình Scratch',
+        principle: '<strong>Thuật toán</strong> biến Đầu vào thành Đầu ra qua dãy chỉ dẫn đúng trình tự, mô tả bằng <strong>Sơ đồ khối</strong> (5 kí hiệu quy ước) chỉ dùng đúng <strong>3 cấu trúc điều khiển</strong> (Tuần tự · Rẽ nhánh · Lặp có điều kiện dừng), rồi dịch sang <strong>Chương trình</strong> (Scratch, Python...) cho máy tính tự động chạy.',
+        bridge: {
+          prev: { label: 'Chủ đề 5 · Ứng dụng Tin học', href: 'chu-de-05-ung-dung-tin-hoc.html' },
+          why: 'Đỉnh cao tư duy Tin học 6: từ người dùng phần mềm trở thành người lập trình chỉ dẫn máy tính giải quyết vấn đề!',
+          next: { label: '🏆 Trung tâm Ôn thi 10 điểm (25 câu)', href: 'tin-hoc-tong-quan-on-thi.html' }
+        },
+        lessons: (window.TIN6_CHAPTER_LESSONS && window.TIN6_CHAPTER_LESSONS.cd06) || [],
+        formulaHeading: '🙈 Bảng 5 Kí Hiệu Sơ Đồ Khối & 3 Cấu Trúc Điều Khiển (Chạm mở đáp án)',
+        formulaCols: ['Kí hiệu / Cấu trúc', 'Quy ước chuẩn SGK Tin học 6', 'Ví dụ nhận diện nhanh'],
+        formulaTable: [
+          ['Hình oval · Hình bình hành', 'Oval = Bắt đầu / Kết thúc · Bình hành = Đầu vào / Đầu ra', 'Nhập a, b (bình hành) · Thông báo Tổng (bình hành)'],
+          ['Hình chữ nhật · Hình thoi · Mũi tên', 'Chữ nhật = Xử lí · Hình thoi = Điều kiện · Mũi tên = Hướng thực hiện', 'Tổng ← a + b (chữ nhật) · a ≥ b? (hình thoi)'],
+          ['Tuần tự · Rẽ nhánh thiếu · Rẽ nhánh đủ', 'Tuần tự: làm lần lượt · Thiếu: Đúng mới làm · Đủ: Đúng làm 1, Sai làm 2', 'Hình 6.6 (Tuần tự) · 6.7 (Thiếu) · 6.8 &amp; 6.14 (Đủ)'],
+          ['Cấu trúc Lặp', 'Lặp lại lệnh nhiều lần, LUÔN có điều kiện dừng &amp; mũi tên vòng ngược lên', 'Hình 6.9 (Còn thời gian?) · 6.10 (Chưa chạm biên?)'],
+          ['Chương trình máy tính', 'Mô tả thuật toán bằng Ngôn ngữ lập trình (Scratch, Python, C, Java)', 'Máy tính luôn chạy đúng trình tự, KHÔNG chạy tuỳ ý']
+        ],
+        traps: [
+          { title: 'Nhầm Hình 6.11a / 6.12b (Lặp) với Hình 6.11b / 6.12a (Rẽ nhánh thiếu)', wrong: 'Nhìn thoáng qua hình thoi rồi kết luận vội đều là rẽ nhánh.', right: 'Luôn soi đuôi mũi tên: <strong>vòng ngược lên trước hình thoi = Lặp</strong>; đi thẳng xuống nhập nhánh chính = <strong>Rẽ nhánh dạng thiếu</strong>.' },
+          { title: 'Cho rằng máy tính đọc thẳng được Sơ đồ khối hoặc tự đảo lệnh', wrong: 'Chọn đáp án "Máy tính hiểu sơ đồ khối" hoặc "Thực hiện lệnh theo trình tự tuỳ ý".', right: 'Máy tính chỉ chạy <strong>Chương trình viết bằng ngôn ngữ lập trình</strong> và luôn chạy <strong>đúng trình tự</strong> từng lệnh.' }
+        ],
+        essays: [
+          {
+            id: 'cd6-e1',
+            badge: 'Chuẩn SGK · Bài 15 & 16',
+            title: 'Mô tả thuật toán tính điểm trung bình 3 môn Toán, Ngữ văn, Ngoại ngữ theo 2 cách (Liệt kê bước & Sơ đồ khối) và chỉ rõ Đầu vào, Đầu ra.',
+            hint: 'Dùng đúng thứ tự: Đầu vào → tính Tổng → chia 3 → Đầu ra.',
+            steps: [
+              '<strong>1. Đầu vào &amp; Đầu ra:</strong> Đầu vào: 3 điểm Toán (a), Ngữ văn (b), Ngoại ngữ (c). Đầu ra: Điểm trung bình 3 môn (DTB).',
+              '<strong>2. Liệt kê bước:</strong> Bước 1: Nhập a, b, c. Bước 2: Tính DTB ← (a + b + c) : 3. Bước 3: Thông báo giá trị DTB.',
+              '<strong>3. Sơ đồ khối (Tuần tự):</strong> [Oval] Bắt đầu → [Bình hành] Nhập a, b, c → [Chữ nhật] DTB ← (a + b + c) : 3 → [Bình hành] Xuất DTB → [Oval] Kết thúc.'
+            ]
+          },
+          {
+            id: 'cd6-e2',
+            badge: 'Vận dụng 9–10đ · Bài 16 & 17',
+            title: 'Trình bày thuật toán tìm số lớn hơn trong hai số a và b (a ≠ b) bằng Sơ đồ khối và viết tương ứng các khối lệnh Scratch.',
+            hint: 'Sử dụng cấu trúc rẽ nhánh dạng đủ với điều kiện a > b.',
+            steps: [
+              '<strong>1. Đầu vào / Đầu ra:</strong> Đầu vào: hai số a, b (a ≠ b). Đầu ra: số lớn hơn.',
+              '<strong>2. Sơ đồ khối (Rẽ nhánh đủ):</strong> Bắt đầu → [Bình hành] Nhập a, b → [Hình thoi] a &gt; b? → Nhánh Đúng: Thông báo "a lớn hơn" · Nhánh Sai: Thông báo "b lớn hơn" → Kết thúc.',
+              '<strong>3. Khối lệnh Scratch:</strong> Khi nhấn lá cờ xanh → hỏi &amp; đặt a, b → khối <strong>nếu (a &gt; b) thì</strong> nói "Số lớn hơn là a" <strong>còn không thì</strong> nói "Số lớn hơn là b".'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 15', q: 'Trong sơ đồ khối, hình nào biểu diễn bước kiểm tra điều kiện?', opts: ['Hình oval', 'Hình bình hành', 'Hình chữ nhật', 'Hình thoi'], ans: 3, exp: 'Hình thoi dùng để biểu diễn bước kiểm tra điều kiện.' },
+          { tag: 'Bài 16', q: 'Để mô tả MỌI thuật toán trong Tin học, ta cần tối thiểu mấy cấu trúc điều khiển cơ bản?', opts: ['1 cấu trúc', '2 cấu trúc', '3 cấu trúc (Tuần tự, Rẽ nhánh, Lặp)', '5 cấu trúc'], ans: 2, exp: 'SGK tr. 69 khẳng định: Ba cấu trúc tuần tự, rẽ nhánh và lặp là đủ để mô tả mọi thuật toán.' },
+          { tag: 'Bài 16', q: 'Câu "Nếu được nghỉ 3 ngày thì nhà em đi du lịch, còn không sẽ có kế hoạch khác" dùng cấu trúc nào?', opts: ['Cấu trúc tuần tự', 'Cấu trúc rẽ nhánh dạng thiếu', 'Cấu trúc rẽ nhánh dạng đủ', 'Cấu trúc lặp'], ans: 2, exp: 'Có đủ 2 hành động cho cả nhánh Đúng ("đi du lịch") và nhánh Sai ("kế hoạch khác") → Rẽ nhánh dạng đủ.' },
+          { tag: 'Bài 16', q: 'Trong Hình 6.12b SGK, công việc nào được lặp đi lặp lại khi điều kiện "Chưa hiểu bài?" còn Đúng?', opts: ['Cả Đọc lại sách và Làm bài tập', 'Chỉ riêng việc Đọc lại sách', 'Chỉ riêng việc Làm bài tập', 'Không có việc nào lặp lại'], ans: 1, exp: 'Mũi tên vòng ngược chỉ ôm riêng khối "Đọc lại sách"; chỉ làm bài tập 1 lần sau khi thoát vòng lặp.' },
+          { tag: 'Bài 17', q: 'Trong chương trình Scratch Hình 6.15 (nếu DTB > 8.0 thì thưởng ngôi sao), nếu 3 môn đạt 8, 8, 8 thì máy tính thông báo gì?', opts: ['Bạn được thưởng ngôi sao', 'Bạn cố gắng lên nhé', 'Báo lỗi chương trình', 'Không hiện gì cả'], ans: 1, exp: 'DTB = (8+8+8)/3 = 8.0. Điều kiện DTB > 8.0 (lớn hơn hẳn 8.0) là Sai → đi nhánh "còn không thì": Bạn cố gắng lên nhé!' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('[data-cd6-sc]').forEach(b => {
+            b.addEventListener('click', () => {
+              sc = b.getAttribute('data-cd6-sc');
+              stepIdx = 0;
+              document.querySelectorAll('[data-cd6-sc]').forEach(x => x.classList.toggle('is-active', x === b));
+              renderInputs();
+              renderFlow();
+            });
+          });
+          document.getElementById('cd6StepBtn').addEventListener('click', () => {
+            const total = getFlowSteps().length;
+            stepIdx = (stepIdx + 1) % total;
+            renderFlow();
+          });
+          document.getElementById('cd6ResetBtn').addEventListener('click', () => {
+            stepIdx = 0;
+            renderFlow();
+          });
+          renderInputs();
+          renderFlow();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="tin_hoc_6_theme" />
+  <title>Chủ đề 2: Mạng máy tính và Internet — Tin học 6 · 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } } };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/cd02-data.js"></script>
+</head>
+<body class="khtn-page antialiased min-h-screen flex flex-col" data-subject="cd2">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">🌐</span>
+        <span class="font-extrabold text-base truncate">Tin học 6 · Chủ đề 2</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button type="button" id="shareBtn" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" aria-label="Sao chép link trang này"><span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span></button>
+        <button type="button" id="themeToggle" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <section class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b khtn-divider">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chủ đề 2: Mạng máy tính và Internet</h1>
+        <p class="text-base khtn-muted">SGK Tin học 6 KNTT (tr. 16–22) · Bài 4, Bài 5 · Nguyên lý gốc &amp; Lab Sơ đồ Mạng</p>
+      </div>
+      <div id="chStarStatus" class="text-sm font-extrabold khtn-nums" style="color: var(--page-accent);"></div>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Phòng Lab Sơ đồ Mạng LAN &amp; Internet (Hình 2.1 · 2.2)</h2>
+          <p class="text-base khtn-muted">Chọn lộ trình truyền tin hoặc bật/tắt đường truyền có dây &amp; Wi-Fi để xem gói tin đi qua Switch, Wireless Router và ISP.</p>
+        </div>
+        <div class="khtn-lab-split">
+          <div class="space-y-4">
+            <div class="khtn-svg-canvas p-3">
+              <svg id="cd2NetSvg" viewBox="0 0 460 270" class="w-full h-auto" role="img" aria-label="Sơ đồ mô phỏng mạng LAN và kết nối Internet"></svg>
+            </div>
+            <div id="cd2NetReadout" class="khtn-lab-readout text-base">Chọn một tình huống truyền dữ liệu bên phải để mô phỏng đường đi gói tin!</div>
+          </div>
+          <div class="khtn-lab-controls space-y-4">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">1. Chọn kịch bản truyền tin</div>
+              <div class="flex flex-col gap-2">
+                <button type="button" class="toan-preset-btn text-left" data-cd2-route="pc-printer">🖨️ PC → Máy in (Dùng chung thiết bị)</button>
+                <button type="button" class="toan-preset-btn text-left" data-cd2-route="phone-pc">📱 Điện thoại (Wi-Fi) → PC (Trao đổi ảnh)</button>
+                <button type="button" class="toan-preset-btn text-left" data-cd2-route="laptop-web">🌍 Laptop (Wi-Fi) → Internet (Qua ISP)</button>
+              </div>
+            </div>
+            <div class="space-y-2 pt-3 border-t khtn-divider">
+              <div class="text-sm font-extrabold" style="color: var(--page-accent);">2. Thử tắt/bật đường truyền để hiểu tính Kết nối</div>
+              <label class="flex items-center gap-2.5 text-base font-semibold cursor-pointer min-h-[44px]">
+                <input type="checkbox" id="cd2WireOn" checked class="w-5 h-5" />
+                <span>Đường dây cáp mạng (Switch ↔ PC/Máy in)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-base font-semibold cursor-pointer min-h-[44px]">
+                <input type="checkbox" id="cd2WifiOn" checked class="w-5 h-5" />
+                <span>Sóng Wi-Fi (Wireless Router ↔ Laptop/Điện thoại)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-base font-semibold cursor-pointer min-h-[44px]">
+                <input type="checkbox" id="cd2IspOn" checked class="w-5 h-5" />
+                <span>Đường truyền ISP (Router ↔ Internet toàn cầu)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-5"><div id="chQuizMount" class="space-y-5"></div></section>
+  </main>
+
+  <script>
+    (function () {
+      let activeRoute = 'pc-printer';
+
+      function renderNetLab() {
+        const wireOn = document.getElementById('cd2WireOn').checked;
+        const wifiOn = document.getElementById('cd2WifiOn').checked;
+        const ispOn = document.getElementById('cd2IspOn').checked;
+        const svg = document.getElementById('cd2NetSvg');
+        const ro = document.getElementById('cd2NetReadout');
+        if (!svg) return;
+
+        let ok = false;
+        let msg = '';
+        let hiLinks = {};
+        if (activeRoute === 'pc-printer') {
+          ok = wireOn;
+          hiLinks = { pcSw: true, swPr: true };
+          msg = ok
+            ? '✅ <strong>Thành công!</strong> PC (đầu cuối) → dây cáp → <strong>Switch</strong> (kết nối) → Máy in (đầu cuối). Đang chia sẻ máy in dùng chung!'
+            : '❌ <strong>Đứt kết nối có dây!</strong> Cáp nối Switch đang ngắt nên PC không in được. Bật lại dây cáp để thông mạng.';
+        } else if (activeRoute === 'phone-pc') {
+          ok = wireOn && wifiOn;
+          hiLinks = { phWr: true, wrSw: true, pcSw: true };
+          msg = ok
+            ? '✅ <strong>Thành công!</strong> Điện thoại → <strong>sóng Wi-Fi</strong> → Wireless Router → Switch → PC. Kết hợp mượt cả mạng không dây và có dây!'
+            : '❌ <strong>Mất kết nối!</strong> Truyền ảnh từ Điện thoại sang PC cần cả sóng Wi-Fi và cáp nối Switch đều đang bật.';
+        } else {
+          ok = wifiOn && ispOn;
+          hiLinks = { lapWr: true, wrSw: true, swNet: true };
+          msg = ok
+            ? '✅ <strong>Thành công!</strong> Laptop → sóng Wi-Fi → Wireless Router → Switch/Router → <strong>ISP</strong> → <strong>Internet toàn cầu</strong>!'
+            : '❌ <strong>Chưa ra được Internet!</strong> Cần bật đủ cả sóng Wi-Fi và đường truyền đăng kí qua nhà cung cấp dịch vụ ISP.';
+        }
+
+        function ln(x1, y1, x2, y2, active, on, dashed) {
+          const stroke = active ? (on ? 'var(--ok)' : 'var(--active-beacon)') : 'var(--border-strong)';
+          const w = active ? 3.2 : 1.8;
+          const dash = dashed ? 'stroke-dasharray="6 4"' : '';
+          return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + w + '" ' + dash + ' stroke-linecap="round"/>';
+        }
+
+        let s = '<rect x="6" y="6" width="448" height="258" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.4"/>';
+        s += ln(94, 58, 178, 128, hiLinks.pcSw, wireOn, false);
+        s += ln(94, 206, 178, 144, hiLinks.swPr, wireOn, false);
+        s += ln(232, 136, 286, 136, hiLinks.wrSw, true, false);
+        s += ln(205, 108, 205, 58, hiLinks.swNet, ispOn, false);
+        s += ln(334, 114, 384, 62, hiLinks.lapWr, wifiOn, true);
+        s += ln(334, 158, 384, 206, hiLinks.phWr, wifiOn, true);
+
+        const nodes = [
+          { x: 18, y: 30, w: 86, h: 52, t: '🖥️ Máy tính', sub: 'Đầu cuối', c: 'var(--page-accent)' },
+          { x: 18, y: 182, w: 86, h: 52, t: '🖨️ Máy in', sub: 'Đầu cuối', c: 'var(--page-accent)' },
+          { x: 152, y: 108, w: 104, h: 56, t: '🔀 Switch', sub: 'Thiết bị kết nối', c: 'var(--active-beacon)' },
+          { x: 150, y: 18, w: 110, h: 46, t: '🌍 Internet', sub: 'Qua ISP', c: 'var(--ok)' },
+          { x: 274, y: 108, w: 88, h: 56, t: '📡 Wi-Fi', sub: 'Router K.dây', c: 'var(--active-beacon)' },
+          { x: 368, y: 28, w: 76, h: 52, t: '💻 Laptop', sub: 'Đầu cuối', c: 'var(--page-accent)' },
+          { x: 368, y: 182, w: 76, h: 52, t: '📱 Đ.thoại', sub: 'Đầu cuối', c: 'var(--page-accent)' }
+        ];
+        nodes.forEach(n => {
+          s += '<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '" rx="10" fill="var(--surface)" stroke="' + n.c + '" stroke-width="2"/>';
+          s += '<text x="' + (n.x + n.w / 2) + '" y="' + (n.y + 23) + '" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">' + n.t + '</text>';
+          s += '<text x="' + (n.x + n.w / 2) + '" y="' + (n.y + 40) + '" text-anchor="middle" fill="var(--muted)" font-size="10.5">' + n.sub + '</text>';
+        });
+        s += '<text x="230" y="254" text-anchor="middle" fill="' + (ok ? 'var(--ok)' : 'var(--active-beacon)') + '" font-size="12" font-weight="800">' + (ok ? '● GÓI TIN ĐANG TRUYỀN THÔNG SUỐT' : '✕ ĐƯỜNG TRUYỀN ĐANG BỊ NGẮT') + '</text>';
+        svg.innerHTML = s;
+        ro.innerHTML = msg;
+      }
+
+      if (window.SubjectProgress) { window.SubjectProgress.getAll(); }
+      window.ChapterEngine.init({
+        id: 'cd02',
+        code: 'Chủ đề 2',
+        title: 'Mạng máy tính và Internet',
+        principleTitle: 'Mạng nối thiết bị để chia sẻ tài nguyên; Internet là mạng của các mạng toàn cầu',
+        principle: 'Mọi <strong>mạng máy tính</strong> đều vận hành nhờ <strong>3 thành phần</strong> (Thiết bị đầu cuối · Thiết bị kết nối · Phần mềm mạng) để trao đổi dữ liệu và dùng chung thiết bị; nối các mạng khắp thế giới tạo thành <strong>Internet</strong> (Toàn cầu · Tương tác · Dễ tiếp cận · Không chủ sở hữu).',
+        bridge: {
+          prev: { label: 'Chủ đề 1 · Máy tính & Bit 0–1', href: 'chu-de-01-may-tinh-va-cong-dong.html' },
+          why: 'Khi máy tính đã biểu diễn được dữ liệu 0–1, mạng và Internet giúp truyền dữ liệu đi khắp nơi.',
+          next: { label: 'Chủ đề 3 · Web, Tìm kiếm & Email', href: 'chu-de-03-luu-tru-tim-kiem.html' }
+        },
+        lessons: (window.TIN6_CHAPTER_LESSONS && window.TIN6_CHAPTER_LESSONS.cd02) || [],
+        formulaHeading: '🙈 Bảng Tổng Hợp 3 Thành Phần Mạng & 4 Đặc Điểm Internet (Chạm mở đáp án)',
+        formulaCols: ['Nội dung', 'Kiến thức chuẩn SGK', 'Ví dụ nhận diện nhanh'],
+        formulaTable: [
+          ['Thiết bị đầu cuối', 'Điểm gửi hoặc điểm nhận thông tin', 'PC, laptop, điện thoại, máy chủ, máy in, máy quét'],
+          ['Thiết bị kết nối', 'Liên kết các thiết bị đầu cuối với nhau', 'Dây cáp, sóng Wi-Fi, Hub, Switch, Router, Wireless Router'],
+          ['Phần mềm mạng', 'Điều phối luật lệ truyền dữ liệu trên mạng', 'Ứng dụng truyền thông &amp; phần mềm điều khiển trên Switch/Router'],
+          ['4 đặc điểm chính của Internet', 'Toàn cầu · Tương tác · Dễ tiếp cận · Không chủ sở hữu', 'Kết nối qua nhà cung cấp dịch vụ Internet (ISP)']
+        ],
+        traps: [
+          { title: 'Nhầm Thiết bị đầu cuối với Thiết bị kết nối', wrong: 'Gọi máy in hoặc máy chủ là thiết bị kết nối vì nằm trong sơ đồ mạng.', right: 'Máy in, máy quét, máy chủ đều là <strong>Thiết bị đầu cuối</strong>. Chỉ cáp, sóng, Switch, Router, Hub, Access Point mới là Thiết bị kết nối.' },
+          { title: 'Nhầm đặc điểm phụ thành 4 đặc điểm chính Internet', wrong: 'Kể Tính lưu trữ hoặc Tính đa dạng thay cho Tính không chủ sở hữu.', right: '4 đặc điểm CHÍNH SGK chốt: <strong>Toàn cầu · Tương tác · Dễ tiếp cận · Không chủ sở hữu</strong>.' }
+        ],
+        essays: [
+          {
+            id: 'cd2-e1',
+            badge: 'Chuẩn SGK · Bài 4',
+            title: 'Phân tích 3 thành phần của mạng máy tính tại phòng tin học trường em (có 20 máy tính, 1 máy in dùng chung, 1 bộ chuyển mạch Switch và bộ phát Wi-Fi).',
+            hint: 'Chia thiết bị vào 2 nhóm Đầu cuối và Kết nối, không quên thành phần thứ 3 là Phần mềm mạng.',
+            steps: [
+              '<strong>1. Thiết bị đầu cuối:</strong> 20 máy tính và 1 máy in dùng chung.',
+              '<strong>2. Thiết bị kết nối:</strong> Bộ chuyển mạch (Switch), bộ định tuyến không dây (Wi-Fi), dây cáp mạng và sóng vô tuyến.',
+              '<strong>3. Phần mềm mạng:</strong> Phần mềm quản lí mạng, hệ điều hành mạng và ứng dụng chia sẻ tệp/máy in.'
+            ]
+          },
+          {
+            id: 'cd2-e2',
+            badge: 'Vận dụng 9–10đ · Bài 5',
+            title: 'Giải thích vì sao Internet được sử dụng rộng rãi và ngày càng phát triển trên toàn thế giới.',
+            hint: 'Gắn với 4 đặc điểm chính và các lợi ích thiết thực trong học tập, đời sống.',
+            steps: [
+              '<strong>1. Nhờ 4 đặc điểm ưu việt:</strong> Phủ sóng <strong>toàn cầu</strong>, <strong>dễ tiếp cận</strong> mọi lúc mọi nơi, <strong>tương tác</strong> 2 chiều tức thời và <strong>không thuộc sở hữu độc quyền</strong> của riêng ai.',
+              '<strong>2. Mang lại lợi ích to lớn:</strong> Kho tài liệu khổng lồ, học tập/làm việc trực tuyến, trao đổi nhanh chi phí thấp và hàng loạt tiện ích đời sống (đặt vé, y tế, thương mại, giải trí).'
+            ]
+          }
+        ],
+        quiz: [
+          { tag: 'Bài 4', q: 'Cần tối thiểu bao nhiêu máy tính kết nối với nhau để tạo thành một mạng máy tính?', opts: ['1 máy tính', '2 máy tính trở lên', '5 máy tính trở lên', '10 máy tính trở lên'], ans: 1, exp: 'Hai hay nhiều máy tính và thiết bị kết nối truyền thông tin cho nhau tạo thành mạng máy tính.' },
+          { tag: 'Bài 4', q: 'Thiết bị nào sau đây KHÔNG phải là thiết bị kết nối mạng?', opts: ['Bộ chuyển mạch (Switch)', 'Bộ định tuyến không dây', 'Máy quét (Scanner)', 'Đường truyền cáp mạng'], ans: 2, exp: 'Máy quét là thiết bị đầu cuối (thiết bị vào), không phải thiết bị kết nối.' },
+          { tag: 'Bài 4', q: 'Ưu điểm nổi bật của kết nối không dây so với kết nối có dây là gì?', opts: ['Không cần thiết bị phát sóng', 'Linh hoạt di chuyển thiết bị di động, dễ lắp đặt và hạn chế đứt dây', 'Không bao giờ bị nhiễu sóng', 'Chỉ dùng được cho máy tính để bàn'], ans: 1, exp: 'Kết nối không dây rất tiện cho laptop/điện thoại khi di chuyển và không phải đi dây phức tạp.' },
+          { tag: 'Bài 5', q: 'Internet được định nghĩa chính xác nhất là gì?', opts: ['Mạng nối 2 máy tính trong cùng phòng', 'Mạng nối các máy tính trong một thành phố', 'Mạng liên kết các mạng máy tính trên phạm vi toàn cầu', 'Một phần mềm soạn thảo văn bản'], ans: 2, exp: 'Internet là mạng của các mạng máy tính kết nối trên khắp thế giới.' },
+          { tag: 'Bài 5', q: 'Tính năng cho phép người dùng vừa xem vừa bình luận, trao đổi tức thời 2 chiều thể hiện đặc điểm nào của Internet?', opts: ['Tính ẩn danh', 'Tính tương tác', 'Tính không chủ sở hữu', 'Tính lưu trữ'], ans: 1, exp: 'Gửi và nhận thông tin tức thời hai chiều là Tính tương tác của Internet.' }
+        ],
+        onLabInit: function () {
+          document.querySelectorAll('[data-cd2-route]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeRoute = btn.getAttribute('data-cd2-route');
+              document.querySelectorAll('[data-cd2-route]').forEach(b => b.classList.toggle('is-active', b === btn));
+              renderNetLab();
+            });
+          });
+          ['cd2WireOn', 'cd2WifiOn', 'cd2IspOn'].forEach(id => {
+            document.getElementById(id).addEventListener('change', renderNetLab);
+          });
+          const firstBtn = document.querySelector('[data-cd2-route="pc-printer"]');
+          if (firstBtn) firstBtn.classList.add('is-active');
+          renderNetLab();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
